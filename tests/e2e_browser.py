@@ -1,5 +1,5 @@
 """
-Plays WICK in Chromium on EduGame Kit's test page (as a learning system, like Kolibri) and checks that
+Plays WICK in Chromium on Edugame Kit's test page (as a learning system, like Kolibri) and checks that
 
   * both levels play through: reading the clock (choosing an answer) and setting it (with the arrow keys,
     and by dragging a hand), with the right answer shown after a wrong one
@@ -11,7 +11,7 @@ Plays WICK in Chromium on EduGame Kit's test page (as a learning system, like Ko
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
 """
 import argparse
 import json
@@ -136,7 +136,12 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name=""):
             page.keyboard.press("Enter")                    # Enter on a hand checks
             if n in wrong:
                 try:                                            # the right answer, drawn after the check
-                    game.locator(".clock .ghost").wait_for(timeout=5000)
+                    # Shown means not display: none. At 12:00 and 6:00 both dashed hands are straight up or down,
+                    # zero-width lines that Playwright never counts as visible, so its own visibility check can't be used.
+                    game.locator(".clock .ghost").wait_for(state="attached", timeout=5000)
+                    game.wait_for_function(
+                        "() => { var g = document.querySelector('.clock .ghost'); return g && g.style.display !== 'none'; }",
+                        timeout=5000)
                 except Exception:
                     raise AssertionError("no dashed hands after a wrong setting: %r" % game.locator("body").evaluate(
                         "() => [document.activeElement && document.activeElement.outerHTML.slice(0, 120),"
