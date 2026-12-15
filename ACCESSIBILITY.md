@@ -1,0 +1,37 @@
+# Accessibility
+
+What WICK does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
+please [open an issue](../../issues/new/choose) and say what you use (a keyboard, a screen reader, a phone ...):
+we'd like to fix it.
+
+## From Edugame Kit
+
+- **Light, dark, and automatic themes**, and **text size** (Normal, Larger, and Largest), in Options (⚙).
+- **High contrast** on the header and panels: text 4.5:1 against its background, and 3:1 for the edges of things to
+  press, in both themes.
+- **A list of keys** (⌨, or the `?` key).
+- **Screen reader names** for the header's buttons, in the player's language, and panels that keep the keyboard
+  inside while they're open (Escape closes them).
+- **The player's language**, chosen in Options.
+
+## What WICK does
+
+- **Keyboard:** the clock's hands move with the arrow keys as well as by dragging, the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
+- **Screen readers:** the clock says the time it shows (its label gives the hour and minute), each hand is a slider
+  with its value in words, and right and wrong answers are read out (`EduGame.say`).
+- **Text size:** text is sized in `rem` (almost everywhere).
+- **Motion:** nothing moves by itself.
+- **Time:** there's no time limit.
+- **Touch:** the hands can be dragged with a finger.
+
+## Known gaps
+
+- **Text size:** two sizes are still in pixels, so they don't grow with the Text size option.
+
+## Not checked yet
+
+- **Screen readers:** whether each new question is read out by itself (WICK doesn't use `EduGame.prompt` yet).
+- **Colour:** whether the coloured hands and help can be told apart with colour blindness.
+
+Edugame Kit's [docs/ACCESSIBILITY.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ACCESSIBILITY.md)
+explains each of these and how to check them.

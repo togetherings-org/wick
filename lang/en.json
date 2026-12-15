@@ -17,6 +17,7 @@
   },
   "title": "WICK: Workshops in Clock Knowledge",
   "description": "Learn to read a clock with hands, one step at a time.",
+  "subtitle": "Telling the time",
   "score.right": "Right answers",
   "score.right_unit": "right",
   "score.time": "Time",

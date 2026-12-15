@@ -15,6 +15,7 @@
 - Edugame Kit 0.6.5 (was 0.5.1): the list of keys and About leave the page when they close. Kolibri Games is now
   Edugame Hub: the links and names say so, and the games page check works again. The repositories moved to
   `togetherings-org`, and the sites to faya.togetherings.org.
+- Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what WICK does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
 
 ## 0.1.0
 
