@@ -11,7 +11,11 @@
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.
-- Every update: bump `version` in `edugame.json`, add a CHANGELOG entry, run `node tests/times_test.js`,
+- Every update: add a CHANGELOG entry, run `node tests/times_test.js`,
   `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
   `tests/kolibri_play.py` in a real Kolibri and on the Edugame Hub games page (`game.where` says which).
+- **The version changes only in the first pull request after a release is published** (check the latest release
+  first), never again before the next release: a significant update bumps the minor number (0.6.0 to 0.7.0), a
+  smaller one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a
+  plain `## X.Y.Z` heading).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).
