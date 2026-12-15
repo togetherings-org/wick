@@ -11,7 +11,7 @@ Plays WICK in Chromium on EduGame Kit's test page (as a learning system, like Ko
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs EduGame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
 """
 import argparse
 import json

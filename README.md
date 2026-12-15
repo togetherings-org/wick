@@ -1,9 +1,9 @@
 # WICK: Workshops in Clock Knowledge
 
-**[Play it](https://togetherings.github.io/wick/)** · [Download WICK](https://github.com/togetherings/wick/releases/latest)
+**[Play it](https://faya.togetherings.org/wick/)** · [Download WICK](https://github.com/togetherings-org/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
-[EduGame Kit](https://github.com/togetherings/edugame-kit). It's a Scored Game: one zip works in Kolibri (with
+[EduGame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: one zip works in Kolibri (with
 Kolibri Games scoreboards), in Moodle and other SCORM 1.2 learning systems, and unzipped on RACHEL.
 
 ## How it plays
@@ -43,7 +43,7 @@ that count half hours towards the next hour). See the notes in `lang/en.json`.
 ## Working on it
 
 ```bash
-pip install git+https://github.com/togetherings/edugame-kit
+pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                     # play it on the kit's test page
 node tests/times_test.js              # times, rounds, hands, and the words for every time
 python -m tests.e2e_browser           # plays both levels in Chromium, in each language (needs Playwright)
