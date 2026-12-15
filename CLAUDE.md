@@ -18,4 +18,7 @@
   first), never again before the next release: a significant update bumps the minor number (0.6.0 to 0.7.0), a
   smaller one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a
   plain `## X.Y.Z` heading).
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

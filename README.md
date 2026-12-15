@@ -34,6 +34,11 @@ While a level is new, the clock helps: the short hand is blue and the long hand 
 how to read it. The help switches off by itself once the learner's best round on that level has 9 or more right.
 In **Options**, *Clock help* can be set to *Always* or *Never* instead.
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Languages
 
 English and French. Each language says times its own way, through words in `lang/<code>.json`: `time.0` for
