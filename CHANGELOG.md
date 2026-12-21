@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- **The icon** now sits on an orange rounded square (Edugame Kit's docs/ICONS.md), so it shows on dark pages too; the flame is amber.
 - Checks on Edugame Kit 0.4.0: they run once per pull request (not twice), a newer push stops the older run, a pull
   request that changes only documents skips the slow checks, and the game is also played on the Edugame Hub
   games page. The browser test uses the kit's `edugame.testing`.
