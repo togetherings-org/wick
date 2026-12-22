@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0
+
+- **Each level is its own package**, like Lit Typing's lessons and Flame Music's: o'clock (`hours`) and half past
+  (`half-hours`) each have a zip of their own, so each is its own resource in Kolibri, and each new level adds one.
+  A level's zip plays only that level. The game's id and the level ids (its scoreboards) don't change, so results on
+  the website and Edugame Hub's scoreboards stay together. In Kolibri, the two levels are two new resources: a
+  channel that had the old single zip adds them in its place, and results kept in the old resource stay there.
+- **The website opens on a menu of the levels** (Edugame Kit's menu page), each level at its own page, with the
+  header's link back to the menu, "Next level" going to the next level's page, Download and the kit's footer. A
+  level's page is done once passed.
+- **Edugame Kit 0.7.0:** the icon beside the name in the header, and How to play (?) in place of the list of keys.
+- **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
+  still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
+
 ## 0.1.1
 
 - **WICK is now Wick Clocks** (togetherings-org/plans#19), "Horloges Wick" in French, the same names as Edugame

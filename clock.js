@@ -49,14 +49,16 @@
       var a = point(i * 6, 100), b = point(i * 6, i % 5 ? 94 : 88);
       el("line", { "class": i % 5 ? "tick" : "tick big", x1: a.x, y1: a.y, x2: b.x, y2: b.y }, svg);
     }
+    // Numbers are sized in the clock's own units (font-size attributes, not CSS), so they keep their place on
+    // the face; they grow with the Text size option because the whole clock does (.clock-holder, in rem).
     for (var h = 1; h <= 12; h++) {
       var p = point(h * 30, 74);
-      el("text", { "class": "numeral", x: p.x, y: p.y }, svg).textContent = h;
+      el("text", { "class": "numeral", x: p.x, y: p.y, "font-size": 19 }, svg).textContent = h;
     }
     var ring = el("g", { "class": "minute-ring", "aria-hidden": "true" }, svg);
     for (var m = 0; m < 60; m += 5) {
       var q = point(m * 6, 113);
-      el("text", { x: q.x, y: q.y }, ring).textContent = (m < 10 ? "0" : "") + m;
+      el("text", { x: q.x, y: q.y, "font-size": 9.5 }, ring).textContent = (m < 10 ? "0" : "") + m;
     }
     var ghostG = el("g", { "class": "ghost", "aria-hidden": "true" }, svg);
     var ghostHour = el("line", { x1: 0, y1: 0, x2: 0, y2: -52 }, ghostG);

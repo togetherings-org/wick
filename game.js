@@ -4,7 +4,9 @@
    turns to read the clock (choose the time it shows) and to set it (move the hands to a time).
    The kept result on each level is the best round: most right answers, then the fastest.
    Clock help (coloured hands, minute numbers, the part of the hour gone by, and a few words on
-   wrong answers) is on until the learner knows the level, unless they choose otherwise in Options. */
+   wrong answers) is on until the learner knows the level, unless they choose otherwise in Options.
+   Each level is also a package of its own (edugame.json): a package build plays only its level, and on the website
+   the menu page lists the levels. */
 (function () {
   "use strict";
   var T = window.WickTimes;
@@ -16,6 +18,16 @@
   var questions = [], index = 0, right = 0, answered = false, playing = false;
   var redoFeedback = null;   // makes the feedback again when the language changes
   var lastResult = null;
+  // A package build (one level per package: Kolibri, the zips, the website's level pages) plays only its level;
+  // on the website, the next level and the menu of levels are other pages (EduGame.site()).
+  var only = EduGame.config.package && EduGame.config.package.config && EduGame.config.package.config.level;
+  var site = EduGame.site();
+  function levels() { return only ? T.LEVELS.filter(function (lv) { return lv.id === only; }) : T.LEVELS; }
+  /** The level after the current one: in this build, or (a package on the website) the next page. */
+  function following() {
+    if (only) return site && site.next ? { page: site.next } : null;
+    return T.LEVELS[T.LEVELS.indexOf(current) + 1] || null;
+  }
 
   var clock = WickClock.make($("clock"), { words: t, onenter: function () { check(); } });
 
@@ -53,14 +65,16 @@
   // ---- Levels -------------------------------------------------------------------------------
 
   function recommended() {
-    for (var i = 0; i < T.LEVELS.length; i++) if (!passed(T.LEVELS[i].id)) return T.LEVELS[i].id;
+    var list = levels();
+    for (var i = 0; i < list.length; i++) if (!passed(list[i].id)) return list[i].id;
     return null;
   }
 
   function showLevels(focusId) {
     var list = $("levelList"), next = recommended();
     list.textContent = "";
-    T.LEVELS.forEach(function (lv, i) {
+    levels().forEach(function (lv) {
+      var i = T.LEVELS.indexOf(lv);   // the level's own number, also in a package build
       var li = document.createElement("li");
       var b = document.createElement("button");
       b.type = "button";
@@ -216,37 +230,42 @@
     var id = current.id, ok = right >= T.PASS, hadOne = !!results[id];
     EduGame.finish({ right: right }, { passed: ok }).then(function (r) {
       if (r && r.kept) results[id] = r.kept;
+      if (ok && only) EduGame.complete();   // a level's package is done once passed (the website's menu ticks it)
       lastResult = { right: right, seconds: r ? r.seconds : 0, passed: ok, newBest: hadOne && !!(r && r.newBest) };
       showDone();
       screen("done");
-      var following = T.LEVELS[T.LEVELS.indexOf(current) + 1];
-      $((ok && following) ? "nextLevel" : "again").focus();
+      $((ok && following()) ? "nextLevel" : "again").focus();
       EduGame.say($("result").textContent + " " + $("passText").textContent);
     });
   }
 
   function showDone() {
     if (!lastResult) return;
-    var following = T.LEVELS[T.LEVELS.indexOf(current) + 1];
     $("result").textContent = t("result", { right: lastResult.right, total: T.QUESTIONS, time: clockTime(lastResult.seconds) });
     $("passText").textContent = lastResult.passed ? t("passed") : t("not_passed", { pass: T.PASS });
     $("newBest").hidden = !lastResult.newBest || !lastResult.passed;
-    $("nextLevel").hidden = !(lastResult.passed && following);
+    $("nextLevel").hidden = !(lastResult.passed && following());
   }
 
   // ---- Buttons and keys ---------------------------------------------------------------------
 
   $("check").addEventListener("click", check);
   $("next").addEventListener("click", next);
+  /** Back to the levels: on the website, a level's page goes to the menu of levels; elsewhere, the levels screen. */
+  function toLevels() {
+    if (only && site) EduGame.goTo(site.home);
+    else showLevels(current && current.id);
+  }
   $("quit").addEventListener("click", function () {
     EduGame.abandon();
-    showLevels(current && current.id);
+    toLevels();
   });
   $("again").addEventListener("click", function () { startLevel(current.id); });
-  $("toLevels").addEventListener("click", function () { showLevels(current && current.id); });
+  $("toLevels").addEventListener("click", toLevels);
   $("nextLevel").addEventListener("click", function () {
-    var following = T.LEVELS[T.LEVELS.indexOf(current) + 1];
-    if (following) startLevel(following.id);
+    var f = following();
+    if (f && f.page) EduGame.goTo(f.page);
+    else if (f) startLevel(f.id);
   });
 
   function digit(e) {
