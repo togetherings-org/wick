@@ -157,80 +157,93 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name=""):
     game.locator("#done:not([hidden])").wait_for()
 
 
-def check_language(browser, base, code, shots):
-    page = browser.new_page()
-    game = open_game(page, base, code)
+def check_language(context, code, shots):
+    """Both levels, each in its own package (as Kolibri and the zips have them), in language `code`."""
     w = words(code)
-    if shots:
-        page.screenshot(path=os.path.join(shots, "%s-levels.png" % code))
-    assert game.locator("button.level.next[data-level=hours]").count() == 1
 
     # Level 1, one wrong: passed with 9, which means the level is known and clock help goes off.
-    game.locator("button.level[data-level=hours]").click()
-    assert game.locator("#legend").is_visible() and game.locator(".clock.helping").count() == 1
-    play_round(page, game, code, wrong={0}, drag=True, shots=shots, name=code + "-hours")
-    store, record = saved(page)
-    assert store["cmi.core.lesson_status"] == "passed" and "cmi.core.score.raw" not in store, store
-    assert record["hours"][0] == 9 and record["hours"][2] == 1, record          # [right, time, plays]
-    assert game.locator("#nextLevel").is_visible()
-    if shots:
-        page.screenshot(path=os.path.join(shots, "%s-done.png" % code))
+    server, base = testing.serve(ROOT, package="hours")
+    try:
+        page = context.new_page()
+        game = open_game(page, base, code)
+        if shots:
+            page.screenshot(path=os.path.join(shots, "%s-levels.png" % code))
+        assert game.locator("button.level").count() == 1
+        assert game.locator("button.level.next[data-level=hours]").count() == 1
+        game.locator("button.level[data-level=hours]").click()
+        assert game.locator("#legend").is_visible() and game.locator(".clock.helping").count() == 1
+        play_round(page, game, code, wrong={0}, drag=True, shots=shots, name=code + "-hours")
+        store, record = saved(page)
+        assert store["cmi.core.lesson_status"] == "passed" and "cmi.core.score.raw" not in store, store
+        assert record["hours"][0] == 9 and record["hours"][2] == 1, record          # [right, time, plays]
+        assert game.locator("#nextLevel").is_hidden()                               # the next level is its own package
+        if shots:
+            page.screenshot(path=os.path.join(shots, "%s-done.png" % code))
+
+        # The levels screen: passed, and its help is off
+        game.locator("#toLevels").click()
+        assert game.locator("button.level.passed").count() == 1
+        assert game.locator("button.level[data-level=hours] .help-note").count() == 1
+        game.locator("button.level[data-level=hours]").click()
+        assert game.locator(".clock.helping").count() == 0 and game.locator("#legend").is_hidden()
+
+        # Options: clock help "Always" brings it back at once
+        game.locator(".eg-options-button").click()
+        game.locator(".eg-card input[name=eg-opt-help][value=on]").check()
+        game.locator(".eg-card .eg-primary").click()
+        assert game.locator(".clock.helping").count() == 1 and game.locator("#legend").is_visible()
+
+        # The list of keys holds the keyboard while it's open
+        rows = testing.check_keys_list(page, where=game)
+        assert any(r[1] == w["keys.t_choose"] for r in rows), rows    # a "read the clock" question
+
+        # Text size (#10): at Largest the whole clock grows, so its numbers do too, and it still fits a phone.
+        width = "() => document.querySelector('.clock').getBoundingClientRect().width"
+        normal = game.evaluate(width)
+        game.evaluate("document.documentElement.style.fontSize = '137.5%'")
+        assert game.evaluate(width) > normal * 1.3, "the clock doesn't grow with the Text size option"
+        if shots:
+            page.screenshot(path=os.path.join(shots, "%s-largest.png" % code))
+        page.set_viewport_size({"width": 390, "height": 800})
+        assert testing.fits(game), "%s: at Largest, the game is wider than a phone" % code
+        if shots:
+            page.screenshot(path=os.path.join(shots, "%s-phone-largest.png" % code))
+        game.evaluate("document.documentElement.style.fontSize = ''")
+        page.set_viewport_size({"width": 1000, "height": 1100})
+
+        # A phone
+        page.set_viewport_size({"width": 390, "height": 800})
+        if shots:
+            page.screenshot(path=os.path.join(shots, "%s-phone.png" % code))
+        assert testing.fits(game), code
+        game.locator("#quit").click()
+        assert testing.fits(game), code
+        page.close()
+    finally:
+        server.shutdown()
 
     # Level 2: four wrong is below the pass mark, so it's played but not kept as a result.
-    game.locator("#nextLevel").click()
-    assert game.locator(".clock.helping").count() == 1                           # a new level: help is on
-    play_round(page, game, code, wrong={0, 1, 2, 3}, shots=shots, name=code + "-half")
-    assert game.locator("#passText").inner_text() == w["not_passed"].replace("{pass}", "8")
-    assert game.locator("#nextLevel").is_hidden()
-    store, record = saved(page)
-    assert "half-hours" not in record, record
+    server, base = testing.serve(ROOT, package="half-hours")
+    try:
+        page = context.new_page()
+        game = open_game(page, base, code)
+        game.locator("button.level[data-level=half-hours]").click()
+        assert game.locator(".clock.helping").count() == 1                           # a new level: help is on
+        play_round(page, game, code, wrong={0, 1, 2, 3}, shots=shots, name=code + "-half")
+        assert game.locator("#passText").inner_text() == w["not_passed"].replace("{pass}", "8")
+        assert game.locator("#nextLevel").is_hidden()
+        store, record = saved(page)
+        assert "half-hours" not in (record or {}), record
 
-    # ... then all right
-    game.locator("#again").click()
-    play_round(page, game, code)
-    store, record = saved(page)
-    assert record["half-hours"][0] == 10, record
-
-    # The levels: both passed, and level 1 says its help is off
-    game.locator("#toLevels").click()
-    assert game.locator("button.level.passed").count() == 2
-    assert game.locator("button.level[data-level=hours] .help-note").count() == 1
-    assert game.locator("button.level[data-level=half-hours] .help-note").count() == 1
-    game.locator("button.level[data-level=hours]").click()
-    assert game.locator(".clock.helping").count() == 0 and game.locator("#legend").is_hidden()
-
-    # Options: clock help "Always" brings it back at once
-    game.locator(".eg-options-button").click()
-    game.locator(".eg-card input[name=eg-opt-help][value=on]").check()
-    game.locator(".eg-card .eg-primary").click()
-    assert game.locator(".clock.helping").count() == 1 and game.locator("#legend").is_visible()
-
-    # The list of keys holds the keyboard while it's open
-    rows = testing.check_keys_list(page, where=game)
-    assert any(r[1] == words(code)["keys.t_choose"] for r in rows), rows    # a "read the clock" question
-
-    # Text size (#10): at Largest the whole clock grows, so its numbers do too, and it still fits a phone.
-    width = "() => document.querySelector('.clock').getBoundingClientRect().width"
-    normal = game.evaluate(width)
-    game.evaluate("document.documentElement.style.fontSize = '137.5%'")
-    assert game.evaluate(width) > normal * 1.3, "the clock doesn't grow with the Text size option"
-    if shots:
-        page.screenshot(path=os.path.join(shots, "%s-largest.png" % code))
-    page.set_viewport_size({"width": 390, "height": 800})
-    assert testing.fits(game), "%s: at Largest, the game is wider than a phone" % code
-    if shots:
-        page.screenshot(path=os.path.join(shots, "%s-phone-largest.png" % code))
-    game.evaluate("document.documentElement.style.fontSize = ''")
-    page.set_viewport_size({"width": 1000, "height": 1100})
-
-    # A phone
-    page.set_viewport_size({"width": 390, "height": 800})
-    if shots:
-        page.screenshot(path=os.path.join(shots, "%s-phone.png" % code))
-    assert testing.fits(game), code
-    game.locator("#quit").click()
-    assert testing.fits(game), code
-    page.close()
+        # ... then all right
+        game.locator("#again").click()
+        play_round(page, game, code)
+        store, record = saved(page)
+        assert record["half-hours"][0] == 10, record
+        assert store["cmi.core.lesson_status"] == "passed", store
+        page.close()
+    finally:
+        server.shutdown()
 
 
 def check_package(context, shots):
@@ -310,22 +323,18 @@ def main():
     args = parser.parse_args()
     if args.screenshots:
         os.makedirs(args.screenshots, exist_ok=True)
-    server, base = testing.serve(ROOT)
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch()
-            context = browser.new_context(viewport={"width": 1000, "height": 1100})
-            errors = testing.watch(context)
-            for code in GAME.languages:
-                check_language(context, base, code, args.screenshots)
-                print("%s: OK" % code)
-            check_package(context, args.screenshots)
-            print("package: OK")
-            check_site(browser, args.screenshots)
-            print("site: OK")
-            browser.close()
-    finally:
-        server.shutdown()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(viewport={"width": 1000, "height": 1100})
+        errors = testing.watch(context)
+        for code in GAME.languages:
+            check_language(context, code, args.screenshots)
+            print("%s: OK" % code)
+        check_package(context, args.screenshots)
+        print("package: OK")
+        check_site(browser, args.screenshots)
+        print("site: OK")
+        browser.close()
     if errors:
         print("\n".join(errors))
         sys.exit("Browser errors (see above).")

@@ -1,6 +1,4 @@
 # Changelog
-- **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
-  still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
 
 ## 0.2.0
 
@@ -13,6 +11,9 @@
   header's link back to the menu, "Next level" going to the next level's page, Download and the kit's footer. A
   level's page is done once passed.
 - **Edugame Kit 0.7.0:** the icon beside the name in the header, and How to play (?) in place of the list of keys.
+- **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
+  still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
+
 ## 0.1.1
 
 - **WICK is now Wick Clocks** (togetherings-org/plans#19), "Horloges Wick" in French, the same names as Edugame
