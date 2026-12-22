@@ -24,7 +24,10 @@ function words(code) {
 
 // Level ids are scoreboards: they must match edugame.json and never change.
 assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }), Object.keys(game.scoring.boards.names));
-assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }), ["hours", "half-hours"]);
+assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }),
+  ["hours", "half-hours", "quarter-hours", "five-minutes", "any-minute", "elapsed-time"]);
+// Each level is its own package, named after its board
+assert.deepStrictEqual(game.packages.map(function (p) { return p.config.level; }), T.LEVELS.map(function (l) { return l.id; }));
 assert.strictEqual(game.scoring.fields[0].max, T.QUESTIONS);
 
 // Times and hands
@@ -48,9 +51,21 @@ assert.strictEqual(T.dragTo(0, "hour", 90), T.at(3, 0));
 assert.strictEqual(T.step(T.at(12, 55), "minute", 1), T.at(1, 0));
 assert.strictEqual(T.step(T.at(12, 0), "minute", -1), T.at(11, 55));
 assert.strictEqual(T.step(T.at(12, 30), "hour", -1), T.at(11, 30));
+// Each level's step: quarters snap to 15 minutes, any minute to 1
+assert.strictEqual(T.dragTo(T.at(4, 0), "minute", 100, 15), T.at(4, 15));
+assert.strictEqual(T.dragTo(T.at(4, 30), "minute", 222, 1), T.at(4, 37));
+assert.strictEqual(T.dragTo(0, "hour", 140, 1), T.at(4, 40));
+assert.strictEqual(T.step(T.at(4, 10), "minute", 1, 15), T.at(4, 15));
+assert.strictEqual(T.step(T.at(4, 10), "minute", -1, 15), T.at(4, 0));
+assert.strictEqual(T.step(T.at(4, 15), "minute", -1, 15), T.at(4, 0));
+assert.strictEqual(T.step(T.at(4, 45), "minute", 1, 15), T.at(5, 0));
+assert.strictEqual(T.step(T.at(4, 37), "minute", 1, 1), T.at(4, 38));
+assert.strictEqual(T.step(T.at(4, 37), "minute", 1, 5), T.at(4, 40));     // Page Up on the any-minute level
+assert.strictEqual(T.step(T.at(4, 37), "minute", -1, 5), T.at(4, 35));
+T.LEVELS.forEach(function (lv) { assert.ok([1, 5, 15].indexOf(lv.snap) >= 0, lv.id); });
 
 // Rounds: ten questions, taking turns, no time twice, only the level's times, with fair answers to choose from
-T.LEVELS.forEach(function (lv) {
+T.LEVELS.filter(function (lv) { return !lv.elapsed; }).forEach(function (lv) {
   var allowed = T.timesOf(lv);
   var seenRightAt = [0, 0, 0, 0];
   for (var seed = 1; seed <= 300; seed++) {
@@ -62,6 +77,8 @@ T.LEVELS.forEach(function (lv) {
       assert.strictEqual(q.kind, i % 2 ? "set" : "read");
       assert.ok(allowed.indexOf(q.time) >= 0, lv.id + ": " + q.time);
       if (q.kind === "read") {
+        assert.strictEqual(q.show, q.time);
+        assert.strictEqual(q.answer, q.time);
         assert.strictEqual(q.choices.length, 4);
         assert.strictEqual(new Set(q.choices).size, 4);
         assert.ok(q.choices.indexOf(q.time) >= 0);
@@ -76,10 +93,39 @@ T.LEVELS.forEach(function (lv) {
       var halves = times.filter(function (x) { return T.minuteOf(x) === 30; }).length;
       assert.strictEqual(halves, 6, "half past comes up more often than o'clock");
     }
+    // The new minutes of each level make most of its questions
+    var newMinutes = { "quarter-hours": [15, 45], "five-minutes": [5, 10, 20, 25, 35, 40, 50, 55] }[lv.id];
+    if (newMinutes) assert.strictEqual(times.filter(function (x) { return newMinutes.indexOf(T.minuteOf(x)) >= 0; }).length, 7, lv.id);
+    if (lv.id === "any-minute") assert.strictEqual(times.filter(function (x) { return T.minuteOf(x) % 5; }).length, 8, lv.id);
   }
   // the right answer is in every place, not always the same one
   seenRightAt.forEach(function (n) { assert.ok(n > 100, lv.id + ": right answer places " + seenRightAt); });
 });
+
+// The elapsed level: taking turns, "how long" (choose the length of time from the start on the clock to the end
+// in the prompt) and "later" (set the clock to the time the length of time after the start)
+var elapsed = T.level("elapsed-time");
+assert.ok(elapsed.elapsed);
+for (var seed = 1; seed <= 300; seed++) {
+  var pairs = {};
+  T.round("elapsed-time", seed).forEach(function (q, i) {
+    assert.ok(T.DURATIONS.indexOf(q.duration) >= 0, "a length of time the level asks about: " + q.duration);
+    assert.strictEqual(q.time, T.wrap(q.from + q.duration));
+    assert.strictEqual(T.minuteOf(q.from) % 5, 0);
+    assert.ok(!pairs[q.from + "+" + q.duration], "the same question twice");
+    pairs[q.from + "+" + q.duration] = true;
+    if (i % 2 === 0) {
+      assert.strictEqual(q.kind, "read"); assert.strictEqual(q.ask, "howlong");
+      assert.strictEqual(q.show, q.from); assert.strictEqual(q.answer, q.duration);
+      assert.strictEqual(q.choices.length, 4);
+      assert.strictEqual(new Set(q.choices).size, 4);
+      assert.ok(q.choices.indexOf(q.duration) >= 0);
+      q.choices.forEach(function (c) { assert.ok(c >= 5 && c % 5 === 0, "a length of time: " + c); });
+    } else {
+      assert.strictEqual(q.kind, "set"); assert.strictEqual(q.ask, "later");
+    }
+  });
+}
 
 // Every time of every level has words in every language, and no two times share them
 game.languages.forEach(function (code) {
@@ -90,6 +136,24 @@ game.languages.forEach(function (code) {
     assert.strictEqual(new Set(said).size, said.length, code + ": two times read the same");
   });
 });
+// ... and so does every length of time; every wrong answer can be explained, in words with nothing left out
+game.languages.forEach(function (code) {
+  var tr = words(code);
+  var said = T.DURATIONS.concat([5, 95, 100, 105, 150]).map(function (d) { return T.duration(d, tr); });
+  said.forEach(function (s) { assert.ok(!/[{}]/.test(s), code + ": " + s); });
+  assert.strictEqual(new Set(said).size, said.length, code + ": two lengths of time read the same");
+  T.LEVELS.forEach(function (lv) {
+    for (var seed = 1; seed <= 60; seed++) T.round(lv.id, seed).forEach(function (q) {
+      var e = T.explain(q, tr);
+      assert.ok(e && !/[{}]/.test(e), code + ": " + e);
+    });
+  });
+  for (var m = 0; m < 60; m++) {
+    var p = T.phrase(T.at(4, m), tr);
+    assert.ok(p.indexOf(m > 30 ? "5" : "4") >= 0, code + ": " + p + " names the hour it counts from or to");
+  }
+});
+
 var en = words("en"), fr = words("fr");
 assert.strictEqual(T.phrase(T.at(4, 0), en), "4 o'clock");
 assert.strictEqual(T.phrase(T.at(4, 30), en), "half past 4");
@@ -98,5 +162,21 @@ assert.strictEqual(T.digital(T.at(12, 0), en), "12:00");
 assert.strictEqual(T.phrase(T.at(1, 0), fr), "1 heure");
 assert.strictEqual(T.phrase(T.at(4, 30), fr), "4 heures et demie");
 assert.strictEqual(T.digital(T.at(4, 30), fr), "4 h 30");
+
+assert.strictEqual(T.phrase(T.at(4, 15), en), "quarter past 4");
+assert.strictEqual(T.phrase(T.at(4, 45), en), "quarter to 5");
+assert.strictEqual(T.phrase(T.at(4, 20), en), "twenty past 4");
+assert.strictEqual(T.phrase(T.at(4, 35), en), "twenty-five to 5");
+assert.strictEqual(T.phrase(T.at(4, 23), en), "23 minutes past 4");
+assert.strictEqual(T.phrase(T.at(4, 59), en), "1 minute to 5");
+assert.strictEqual(T.phrase(T.at(4, 15), fr), "4 heures et quart");
+assert.strictEqual(T.phrase(T.at(12, 45), fr), "1 heure moins le quart");     // the hour the words name decides "heure(s)"
+assert.strictEqual(T.phrase(T.at(4, 40), fr), "5 heures moins vingt");
+assert.strictEqual(T.phrase(T.at(1, 23), fr), "1 heure 23");
+assert.strictEqual(T.phrase(T.at(4, 37), fr), "5 heures moins 23");
+assert.strictEqual(T.duration(75, en), "1 hour 15 minutes");
+assert.strictEqual(T.duration(60, en), "1 hour");
+assert.strictEqual(T.duration(1, en), "1 minute");
+assert.strictEqual(T.duration(90, fr), "1 heure 30 minutes");
 
 console.log("times_test.js: all passed");

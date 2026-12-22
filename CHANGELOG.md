@@ -11,6 +11,19 @@
   header's link back to the menu, "Next level" going to the next level's page, Download and the kit's footer. A
   level's page is done once passed.
 - **Edugame Kit 0.7.0:** the icon beside the name in the header, and How to play (?) in place of the list of keys.
+- **Levels 3 to 6** (#13, #14, #15, #16), each its own package and scoreboard:
+  - **3. Quarter past and quarter to** (`quarter-hours`): the hands snap to quarters while setting the clock.
+  - **4. Five-minute steps** (`five-minutes`): five past, twenty to, and the rest, counting in fives round the edge.
+  - **5. Any minute** (`any-minute`): the hands move one minute at a time (Page Up and Page Down move five), and a
+    minute between the fives is said from parts ("23 minutes past 4", "5 heures moins 23"), not 60 separate words.
+  - **6. How long?** (`elapsed-time`): how long from the time on the clock to a time in words (choose from four
+    lengths of time), and what time it will be a length of time later (set the clock), from 10 minutes to an hour
+    and a half.
+
+  Each level's wrong answers are the mix-ups learners make (past and to, the hour the short hand is nearest, a five
+  out), and clock help explains each kind of time, counting small marks or counting on to the next o'clock. Screen
+  readers hear where the long hand is between two numbers in small marks, never the time. Levels 1 and 2 ask exactly
+  the same questions as before.
 - **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
   still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
 

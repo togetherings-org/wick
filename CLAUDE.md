@@ -7,7 +7,9 @@
 - **Level ids are scoreboards** (`hours`, `half-hours`): never change one once learners have played. A new level
   goes in `LEVELS` in `times.js`, in `scoring.boards.names` in `edugame.json`, and gets `level.*` words.
 - A time is minutes after 12:00 (0 to 719), and **12 o'clock is 0**: never test a time for truth (`if (time)`).
-- Every time a level asks about needs `time.<minute>` in every language: `tests/times_test.js` checks.
+- Every five minutes has its own words (`time.0` to `time.55`); other minutes are built from `time.past`, `time.to`,
+  `hours`, and `minutes`. Every time a level asks about needs words in every language: `tests/times_test.js` checks.
+- A level's `snap` is the hands' step while setting the clock; the elapsed level asks about `DURATIONS`.
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.

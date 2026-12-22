@@ -11,10 +11,22 @@ the first visit should finish the game, to check Kolibri counts it as done.
 # The time on the clock, read from where the hour hand points (as a learner reads the hands).
 SHOWN = ("Math.round(parseFloat(document.querySelector('.clock .hand.hour')"
          ".getAttribute('transform').split('(')[1]) * 2) % 720")
-# The time a "set the clock" question asks for: the level's time whose words make the prompt.
-ASKED = ("WickTimes.timesOf(WickTimes.level('%s')).filter(function (x) {"
-         " return EduGame.t('set.prompt', {time: WickTimes.phrase(x, EduGame.t)})"
-         " === document.getElementById('prompt').textContent; })[0]")
+# The right answer to the question on screen, found as a learner would: from the hands and the prompt's words. A
+# "read" question's answer is the time on the clock (or, on the elapsed level, how long from it to the time in the
+# prompt); a "set" question's is the time the prompt names (or the time the prompt's length of time after the clock's
+# time). Call it before moving any hand. The browser test uses it too.
+SOLVE = """(function (id) {
+  var T = WickTimes, t = EduGame.t, lv = T.level(id);
+  var prompt = document.getElementById('prompt').textContent;
+  var shown = %s;
+  var reading = !document.getElementById('choices').hidden;
+  function named(key, word) {
+    return T.timesOf(lv).filter(function (x) { var v = {}; v[word] = T.phrase(x, t); return t(key, v) === prompt; })[0];
+  }
+  if (!lv.elapsed) return reading ? shown : named('set.prompt', 'time');
+  if (reading) return T.wrap(named('howlong.prompt', 'time') - shown);
+  return T.wrap(shown + T.DURATIONS.filter(function (d) { return t('later.prompt', {duration: T.duration(d, t)}) === prompt; })[0]);
+})('%%s')""" % SHOWN.replace("%", "%%")
 
 
 def level(game):
@@ -27,13 +39,14 @@ def first_visit(game):
     game.click("button.level[data-level=%s]" % level(game))
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the round started")
     for n in range(10):
+        answer = game.js(SOLVE % level(game))
+        game.check(answer is not None, "found the answer to: %s" % game.text("#prompt"))
         if n % 2 == 0:
-            game.click("button.choice[data-time='%d']" % game.js(SHOWN))
+            game.click("button.choice[data-answer='%d']" % answer)
         else:
-            target = game.js(ASKED % level(game))
-            game.check(target is not None, "found the time asked for: %s" % game.text("#prompt"))
+            target = answer
             game.press("m")
-            for _ in range(12):
+            for _ in range(60):                       # one minute at a time on the any-minute level
                 if game.js(SHOWN) % 60 == target % 60:
                     break
                 game.press("ArrowRight")

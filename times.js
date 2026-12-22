@@ -7,17 +7,38 @@
 
   var DAY = 720;
 
+  function minutesBy(step, from) { var out = []; for (var m = from || 0; m < 60; m += step) out.push(m); return out; }
+  var FIVES = minutesBy(5);
+  var OTHER_FIVES = [5, 10, 20, 25, 35, 40, 50, 55];
+  var NOT_FIVES = minutesBy(1).filter(function (m) { return m % 5 !== 0; });
+
   // Each level's id is also its scoreboard (board) and must never change once learners have played.
-  // "minutes" lists the minute positions the level asks about; "weights" how often each comes up.
+  // "groups" are sets of minute positions, and "weights" how many of a round's ten questions come from each;
+  // "snap" is the step the hands move in while setting the clock (minutes). An "elapsed" level asks how long
+  // from one time to another, and what time it will be later, instead of reading and setting.
   var LEVELS = [
-    { id: "hours", name: "level.hours", about: "level.hours_about", minutes: [0], weights: [1] },
-    { id: "half-hours", name: "level.half_hours", about: "level.half_hours_about", minutes: [0, 30], weights: [2, 3] }
+    { id: "hours", name: "level.hours", about: "level.hours_about", groups: [[0]], weights: [1], snap: 5 },
+    { id: "half-hours", name: "level.half_hours", about: "level.half_hours_about", groups: [[0], [30]], weights: [2, 3], snap: 5 },
+    { id: "quarter-hours", name: "level.quarter_hours", about: "level.quarter_hours_about",
+      groups: [[0], [15], [30], [45]], weights: [1, 3, 2, 4], snap: 15 },
+    { id: "five-minutes", name: "level.five_minutes", about: "level.five_minutes_about",
+      groups: [[0, 15, 30, 45], OTHER_FIVES], weights: [3, 7], snap: 5 },
+    { id: "any-minute", name: "level.any_minute", about: "level.any_minute_about",
+      groups: [FIVES, NOT_FIVES], weights: [2, 8], snap: 1 },
+    { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about",
+      groups: [FIVES], weights: [1], snap: 5, elapsed: true }
   ];
+  LEVELS.forEach(function (lv) {   // every minute position the level asks about
+    lv.minutes = [].concat.apply([], lv.groups).sort(function (a, b) { return a - b; });
+  });
+
+  // The lengths of time the elapsed level asks about, in minutes.
+  var DURATIONS = minutesBy(5, 10).concat([60, 75, 90]);
 
   var QUESTIONS = 10;      // questions in a round
   var PASS = 8;            // right answers to pass a level
   var KNOWN = 9;           // right answers in the kept result before "automatic" clock help switches off
-  var SNAP = 5;            // the hands move in steps of five minutes
+  var SNAP = 5;            // the hands' step when a level doesn't say (minutes)
 
   function level(id) {
     for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i];
@@ -37,12 +58,29 @@
   }
 
   /** The words for a time, in the language of `tr` (EduGame.t). Each language says how in its own
-      words: "time.0" is used for o'clock, "time.30" for half past, and so on. {h} is the hour and
-      {next} the next one (for languages that count half hours towards the next hour); plural
-      sets choose by the hour ({n}). */
+      words: "time.0" is used for o'clock, "time.30" for half past, and so on for every five minutes;
+      other minutes use "time.past" (before half past) and "time.to" (after it). {h} is the hour and
+      {next} the next one (for times said towards the next hour); plural sets choose by {n}, the hour
+      the words name: {h} up to half past, {next} after it. {m} is the minutes past and {r} the minutes
+      to; {hours}, {next_hours}, {minutes}, and {minutes_to} are those numbers with their words
+      ("hours", "minutes"), for "time.past" and "time.to". */
   function phrase(t, tr) {
-    var h = hourOf(t), m = minuteOf(t);
-    return tr("time." + m, { n: h, h: h, next: nextHour(h), m: m });
+    var h = hourOf(t), m = minuteOf(t), next = nextHour(h);
+    var vars = { n: m > 30 ? next : h, h: h, next: next, m: m, r: 60 - m };
+    if (m % 5 === 0) return tr("time." + m, vars);
+    vars.hours = tr("hours", { n: h });
+    vars.next_hours = tr("hours", { n: next });
+    vars.minutes = tr("minutes", { n: m });
+    vars.minutes_to = tr("minutes", { n: 60 - m });
+    return tr(m < 30 ? "time.past" : "time.to", vars);
+  }
+
+  /** A length of time in words: "35 minutes", "1 hour", "1 hour 15 minutes". */
+  function duration(d, tr) {
+    var h = Math.floor(d / 60), m = d % 60;
+    if (!h) return tr("minutes", { n: m });
+    if (!m) return tr("hours", { n: h });
+    return tr("duration.both", { hours: tr("hours", { n: h }), minutes: tr("minutes", { n: m }) });
   }
 
   /** The time as a digital clock shows it: "4:30" in English. */
@@ -77,25 +115,61 @@
   }
 
   /** A round: QUESTIONS questions, taking turns to read the clock and to set it, never the
-      same time twice. Each minute position comes up in proportion to its weight. */
+      same time twice. Each group of minute positions gives as many questions as its weight says.
+      A "read" question shows `show` on the clock and has `choices`, one of them `answer`; a "set"
+      question starts the hands at `from`, and the answer is `time`. */
   function round(levelId, seed) {
     var lv = level(levelId), rnd = random(seed);
+    if (lv.elapsed) return elapsedRound(lv, rnd);
     var total = lv.weights.reduce(function (a, b) { return a + b; }, 0);
     var counts = lv.weights.map(function (w) { return Math.floor(QUESTIONS * w / total); });
     var given = counts.reduce(function (a, b) { return a + b; }, 0);
     for (var k = counts.length - 1; given < QUESTIONS; k--, given++) counts[k] += 1;
     var picked = [];
-    lv.minutes.forEach(function (m, i) {
-      var hours = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], rnd).slice(0, counts[i]);
-      hours.forEach(function (h) { picked.push(at(h, m)); });
+    lv.groups.forEach(function (group, i) {
+      var pool = [];
+      group.forEach(function (m) { for (var h = 1; h <= 12; h++) pool.push(at(h, m)); });
+      shuffle(pool, rnd).slice(0, counts[i]).forEach(function (t) { picked.push(t); });
     });
     shuffle(picked, rnd);
     return picked.map(function (t, i) {
       var q = { kind: i % 2 === 0 ? "read" : "set", time: t };
-      if (q.kind === "read") q.choices = choices(t, lv, rnd);
+      if (q.kind === "read") { q.show = t; q.answer = t; q.choices = choices(t, lv, rnd); }
       else q.from = start(t, rnd);
       return q;
     });
+  }
+
+  /** A round of the elapsed level, taking turns: "how long" (the clock shows the start, and the
+      prompt names the end: choose the length of time) and "later" (the clock shows the time now:
+      set it to the time `duration` later). Never the same start and length twice. */
+  function elapsedRound(lv, rnd) {
+    var out = [], seen = {}, starts = timesOf(lv);
+    while (out.length < QUESTIONS) {
+      var from = starts[Math.floor(rnd() * starts.length)];
+      var d = DURATIONS[Math.floor(rnd() * DURATIONS.length)];
+      if (seen[from + "+" + d]) continue;
+      seen[from + "+" + d] = true;
+      var q = { from: from, duration: d, time: wrap(from + d) };
+      if (out.length % 2 === 0) {
+        q.kind = "read"; q.ask = "howlong"; q.show = from; q.answer = d; q.choices = durationChoices(d, rnd);
+      } else {
+        q.kind = "set"; q.ask = "later";
+      }
+      out.push(q);
+    }
+    return out;
+  }
+
+  /** Four lengths of time to choose from: the right one, and three from counting slips (five or ten
+      minutes out, a quarter of an hour out, or an hour out). */
+  function durationChoices(d, rnd) {
+    var likely = [d + 10, d - 10, d + 5, d - 5, d + 60, d - 60, d + 15, d - 15].filter(function (x) {
+      return x >= 5 && x <= 150;
+    });
+    var out = [d];
+    shuffle(likely, rnd).forEach(function (x) { if (out.length < 4 && out.indexOf(x) < 0) out.push(x); });
+    return shuffle(out, rnd);
   }
 
   /** Where the hands start on a "set the clock" question: some hours away from the answer, with the
@@ -108,8 +182,17 @@
   /** Four answers to choose from: the right one and three a learner might mix it up with. */
   function choices(t, lv, rnd) {
     var h = hourOf(t), m = minuteOf(t), likely = [];
-    var minuteAsHour = m === 0 ? 12 : m / 5;          // reading the long hand as the hour
-    if (m === 0) {
+    var minuteAsHour = m === 0 ? 12 : Math.floor(m / 5) || 12;   // reading the long hand as the hour
+    if (m !== 0 && m !== 30) {
+      // Past and to mixed up (quarter past 4 read as quarter to 5's minutes), or the hour read from the
+      // number the short hand is nearest after half past; the long hand read as the hour; a step out.
+      likely.push(m > 30 ? at(h + 1, m) : at(h, 60 - m));
+      likely.push(m > 30 ? at(h, 60 - m) : at(h - 1, m), at(minuteAsHour, 0));
+      [5, -5, 1, -1, 2, -2].forEach(function (by) { likely.push(at(h, m + by)); });
+      var allowed = {};
+      timesOf(lv).forEach(function (x) { allowed[x] = true; });
+      likely = likely.filter(function (x) { return allowed[x] && x !== t; });
+    } else if (m === 0) {
       likely.push(at(minuteAsHour, 0));                // 4 o'clock read as 12 o'clock
       if (lv.minutes.indexOf(30) >= 0) likely.push(at(h, 30), at(h - 1, 30));
       likely.push(at(h + 1, 0), at(h - 1, 0));
@@ -129,27 +212,51 @@
     return shuffle(out, rnd);
   }
 
-  /** Where to put a hand dragged to `degrees` (clockwise from 12), starting from time t. The
-      minute hand carries the hour on when it passes 12, as on a real clock. */
-  function dragTo(t, hand, degrees) {
+  /** Where to put a hand dragged to `degrees` (clockwise from 12), starting from time t, in steps of
+      `snap` minutes (the level's). The minute hand carries the hour on when it passes 12, as on a real clock. */
+  function dragTo(t, hand, degrees, snap) {
+    snap = snap || SNAP;
     var a = ((degrees % 360) + 360) % 360;
-    if (hand === "hour") return wrap(Math.round(a * 2 / SNAP) * SNAP);
-    var m = Math.round(a / 6 / SNAP) * SNAP % 60, diff = m - minuteOf(t);
+    if (hand === "hour") return wrap(Math.round(a * 2 / snap) * snap);
+    var m = Math.round(a / 6 / snap) * snap % 60, diff = m - minuteOf(t);
     if (diff > 30) diff -= 60;
     if (diff < -30) diff += 60;
     return wrap(t + diff);
   }
 
-  /** Arrow keys on a hand: the minute hand moves five minutes, the hour hand an hour. */
-  function step(t, hand, by) {
-    return wrap(t + by * (hand === "hour" ? 60 : SNAP));
+  /** Arrow keys on a hand (by is 1 or -1): the hour hand moves an hour, the minute hand to the next step of
+      `snap` minutes that way (from 4:10 with quarters, on to 4:15 or back to 4:00). */
+  function step(t, hand, by, snap) {
+    snap = snap || SNAP;
+    if (hand === "hour") return wrap(t + by * 60);
+    var off = minuteOf(t) % snap;
+    return wrap(by > 0 ? t + snap - off : t - (off || snap));
+  }
+
+  /** A few words on a wrong answer while clock help is on: how to read the time (or count the time gone by). */
+  function explain(q, tr) {
+    if (q.ask) {
+      var from = phrase(q.from, tr), to = phrase(q.time, tr), all = duration(q.duration, tr);
+      var a = 60 - minuteOf(q.from);                   // minutes from the start to the next o'clock
+      if (q.duration < a) return tr("explain.elapsed_same", { from: from, to: to, duration: all });
+      if (q.duration === a) return tr("explain.elapsed_to_hour", { from: from, to: to, duration: all });
+      var o = wrap(q.from + a);
+      return tr("explain.elapsed_cross", { from: from, to: to, duration: all, o: phrase(o, tr),
+        a: duration(a, tr), b: duration(q.duration - a, tr) });
+    }
+    var t = q.time, h = hourOf(t), m = minuteOf(t), next = nextHour(h), time = phrase(t, tr);
+    if (m % 15 === 0) return tr("explain." + m, { n: m === 45 ? next : h, h: h, next: next, time: time });
+    if (m % 5 === 0) return tr(m < 30 ? "explain.past5" : "explain.to5", { n: m / 5, h: h, next: next, m: m, r: 60 - m, time: time });
+    var k = m % 5, five = m - k;
+    if (!five) return tr("explain.minutes_start", { n: k, h: h, time: time });
+    return tr("explain.minutes", { n: k, a: five / 5, five: five, m: m, h: h, time: time });
   }
 
   var api = {
-    LEVELS: LEVELS, QUESTIONS: QUESTIONS, PASS: PASS, KNOWN: KNOWN, SNAP: SNAP,
+    LEVELS: LEVELS, DURATIONS: DURATIONS, QUESTIONS: QUESTIONS, PASS: PASS, KNOWN: KNOWN, SNAP: SNAP,
     level: level, wrap: wrap, hourOf: hourOf, minuteOf: minuteOf, nextHour: nextHour, at: at,
-    angles: angles, phrase: phrase, digital: digital, round: round, choices: choices,
-    timesOf: timesOf, start: start, dragTo: dragTo, step: step
+    angles: angles, phrase: phrase, duration: duration, digital: digital, round: round, choices: choices,
+    durationChoices: durationChoices, timesOf: timesOf, start: start, dragTo: dragTo, step: step, explain: explain
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WickTimes = api;
