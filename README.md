@@ -1,6 +1,8 @@
-# WICK: Workshops in Clock Knowledge
+# Wick Clocks
 
-**[Play it](https://faya.togetherings.org/wick/)** · [Download WICK](https://github.com/togetherings-org/wick/releases/latest)
+Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0.1.1).
+
+**[Play it](https://faya.togetherings.org/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
 [Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: one zip works in Kolibri (with

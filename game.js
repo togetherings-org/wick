@@ -1,4 +1,4 @@
-/* WICK: the levels, a round of questions, and the results.
+/* Wick Clocks: the levels, a round of questions, and the results.
 
    Each level is a scoreboard of its own (its id is the board). A round is ten questions, taking
    turns to read the clock (choose the time it shows) and to set it (move the hands to a time).

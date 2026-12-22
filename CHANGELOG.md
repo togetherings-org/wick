@@ -2,6 +2,10 @@
 
 ## 0.1.1
 
+- **WICK is now Wick Clocks** (togetherings-org/plans#19), "Horloges Wick" in French, the same names as Edugame
+  Kit's. About says that Wick stands for Workshops in Clock Knowledge. Ids, saves, scoreboards, the repository, and
+  download file names don't change, so nobody's progress is lost.
+- **The icon** now sits on an orange rounded square (Edugame Kit's docs/ICONS.md), so it shows on dark pages too; the flame is amber.
 - Checks on Edugame Kit 0.4.0: they run once per pull request (not twice), a newer push stops the older run, a pull
   request that changes only documents skips the slow checks, and the game is also played on the Edugame Hub
   games page. The browser test uses the kit's `edugame.testing`.
@@ -16,6 +20,10 @@
   Edugame Hub: the links and names say so, and the games page check works again. The repositories moved to
   `togetherings-org`, and the sites to faya.togetherings.org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what WICK does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.1.0
 

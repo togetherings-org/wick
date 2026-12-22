@@ -1,6 +1,6 @@
 # Accessibility
 
-What WICK does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
+What Wick Clocks does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
 please [open an issue](../../issues/new/choose) and say what you use (a keyboard, a screen reader, a phone ...):
 we'd like to fix it.
 
@@ -14,7 +14,7 @@ we'd like to fix it.
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
 
-## What WICK does
+## What Wick Clocks does
 
 - **Keyboard:** the clock's hands move with the arrow keys as well as by dragging, the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
 - **Screen readers:** the clock says the time it shows (its label gives the hour and minute), each hand is a slider
@@ -30,7 +30,7 @@ we'd like to fix it.
 
 ## Not checked yet
 
-- **Screen readers:** whether each new question is read out by itself (WICK doesn't use `EduGame.prompt` yet).
+- **Screen readers:** whether each new question is read out by itself (Wick Clocks doesn't use `EduGame.prompt` yet).
 - **Colour:** whether the coloured hands and help can be told apart with colour blindness.
 
 Edugame Kit's [docs/ACCESSIBILITY.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ACCESSIBILITY.md)

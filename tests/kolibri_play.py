@@ -1,5 +1,5 @@
 """
-Play steps for `edugame kolibri-test`: how a learner plays WICK, so the test can check that Kolibri keeps
+Play steps for `edugame kolibri-test`: how a learner plays Wick Clocks, so the test can check that Kolibri keeps
 their result on each level. (This file is never put in the game's zip.)
 
 `game` can: click(selector), fill(selector, text), text(selector), press(*keys),
