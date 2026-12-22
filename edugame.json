@@ -16,14 +16,21 @@
     "counts": "best",
     "boards": {
       "label": "board_label",
-      "names": { "hours": "level.hours", "half-hours": "level.half_hours" },
+      "names": {
+        "hours": "level.hours", "half-hours": "level.half_hours", "quarter-hours": "level.quarter_hours",
+        "five-minutes": "level.five_minutes", "any-minute": "level.any_minute", "elapsed-time": "level.elapsed_time"
+      },
       "total": { "label": "all_levels", "count_label": "levels_passed" }
     },
     "grade": { "field": "right", "full": 10, "zero": 0 }
   },
   "packages": [
     { "id": "hours", "title": "level.hours", "description": "level.hours_about", "config": { "level": "hours" } },
-    { "id": "half-hours", "title": "level.half_hours", "description": "level.half_hours_about", "config": { "level": "half-hours" } }
+    { "id": "half-hours", "title": "level.half_hours", "description": "level.half_hours_about", "config": { "level": "half-hours" } },
+    { "id": "quarter-hours", "title": "level.quarter_hours", "description": "level.quarter_hours_about", "config": { "level": "quarter-hours" } },
+    { "id": "five-minutes", "title": "level.five_minutes", "description": "level.five_minutes_about", "config": { "level": "five-minutes" } },
+    { "id": "any-minute", "title": "level.any_minute", "description": "level.any_minute_about", "config": { "level": "any-minute" } },
+    { "id": "elapsed-time", "title": "level.elapsed_time", "description": "level.elapsed_time_about", "config": { "level": "elapsed-time" } }
   ],
   "pages": { "menu": { "page": "menu.html", "files": ["menu/*"] } },
   "exclude": [

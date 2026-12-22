@@ -4,7 +4,8 @@
    clock.set(270);            // half past four
    clock.interactive(true);   // the learner can drag the hands, or use the arrow keys on them
    clock.help(true);          // coloured hands, minute numbers, and the part of the hour gone by
-   clock.ghost(270);          // the right answer drawn over the learner's, in dashes (null hides it) */
+   clock.ghost(270);          // the right answer drawn over the learner's, in dashes (null hides it)
+   clock.snap(15);            // the step the hands move in, in minutes (the level's) */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
@@ -40,7 +41,7 @@
 
   function make(holder, opts) {
     var words = opts.words, onchange = opts.onchange || function () {};
-    var time = 0, canMove = false, helping = false, ghostTime = null, dragging = null;
+    var time = 0, canMove = false, helping = false, ghostTime = null, dragging = null, snap = T.SNAP;
 
     var svg = el("svg", { viewBox: "-125 -125 250 250", "class": "clock", role: "group" });
     el("circle", { "class": "face", r: 100 }, svg);
@@ -71,7 +72,9 @@
     function describe(t) {
       var h = T.hourOf(t), m = T.minuteOf(t);
       var hour = m === 0 ? words("desc.hour_at", { n: h }) : words("desc.hour_between", { a: h, b: T.nextHour(h) });
-      var minute = words("desc.minute_at", { n: m === 0 ? 12 : m / 5 });
+      // Between two numbers, the small marks after the last one (never the minutes themselves).
+      var minute = m % 5 ? words("desc.minute_past", { n: m % 5, a: Math.floor(m / 5) || 12 })
+        : words("desc.minute_at", { n: m === 0 ? 12 : m / 5 });
       return { hour: hour, minute: minute };
     }
 
@@ -102,7 +105,7 @@
           g.setAttribute("role", "slider");
           g.setAttribute("aria-label", words("hand." + x[1]));
           g.setAttribute("aria-valuemin", "0");
-          g.setAttribute("aria-valuemax", String(T.wrap(-T.SNAP)));
+          g.setAttribute("aria-valuemax", String(T.wrap(-snap)));
           g.setAttribute("aria-valuenow", String(time));
           g.setAttribute("aria-valuetext", x[2]);
         } else {
@@ -136,11 +139,11 @@
       // edge and the hour hand nearer the middle, so small screens don't need an exact touch.
       dragging = on ? on.getAttribute("data-hand") : (a.r < 60 ? "hour" : "minute");
       svg.setPointerCapture(e.pointerId);
-      move(T.dragTo(time, dragging, a.deg));
+      move(T.dragTo(time, dragging, a.deg, snap));
       e.preventDefault();
     });
     svg.addEventListener("pointermove", function (e) {
-      if (dragging) move(T.dragTo(time, dragging, angleAt(e).deg));
+      if (dragging) move(T.dragTo(time, dragging, angleAt(e).deg, snap));
     });
     function stop() { dragging = null; }
     svg.addEventListener("pointerup", stop);
@@ -151,9 +154,11 @@
         if (!canMove) return;
         if (e.key === "Enter" && opts.onenter) { e.preventDefault(); opts.onenter(); return; }
         var by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
-        if (!by) return;
+        // Page Up and Page Down move five minutes at a time, for levels that step one minute at a time.
+        var page = { PageUp: 1, PageDown: -1 }[e.key];
+        if (!by && !page) return;
         e.preventDefault();
-        move(T.step(time, x[1], by));
+        move(by ? T.step(time, x[1], by, snap) : T.step(time, x[1], page, Math.max(snap, 5)));
       });
     });
 
@@ -165,6 +170,7 @@
       interactive: function (on) { canMove = !!on; dragging = null; draw(); },
       help: function (on) { helping = !!on; draw(); },
       ghost: function (t) { ghostTime = t === null || t === undefined ? null : T.wrap(t); draw(); },
+      snap: function (n) { snap = n || T.SNAP; draw(); },
       focusHand: function (which) { (which === "hour" ? hourHand : minuteHand).focus(); },
       redraw: draw,
       describe: describe

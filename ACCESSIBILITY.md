@@ -17,9 +17,10 @@ we'd like to fix it.
 
 ## What Wick Clocks does
 
-- **Keyboard:** the clock's hands move with the arrow keys as well as by dragging, the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
-- **Screen readers:** the clock says the time it shows (its label gives the hour and minute), each hand is a slider
-  with its value in words, and right and wrong answers are read out (`EduGame.say`).
+- **Keyboard:** the clock's hands move with the arrow keys as well as by dragging (on the any-minute level, Page Up and Page Down move the long hand five minutes at a time), the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
+- **Screen readers:** the clock says where its hands point (the numbers, or how many small marks past a number on the
+  any-minute level), never the time itself, which is the learner's to read; each hand is a slider with its value in
+  words, and right and wrong answers and the elapsed level's questions are read out (`EduGame.say`).
 - **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough
   for it), so its numbers grow with it.
 - **Motion:** nothing moves by itself.

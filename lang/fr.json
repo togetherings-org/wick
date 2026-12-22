@@ -19,6 +19,14 @@
   "level.hours_about": "La grande aiguille montre le 12. La petite aiguille montre l'heure.",
   "level.half_hours": "Et demie",
   "level.half_hours_about": "La grande aiguille montre le 6, à mi-tour. Avec des heures pile aussi.",
+  "level.quarter_hours": "Et quart et moins le quart",
+  "level.quarter_hours_about": "La grande aiguille montre le 3 ou le 9, à un quart de tour du 12.",
+  "level.five_minutes": "De cinq en cinq",
+  "level.five_minutes_about": "Compte de cinq en cinq autour du cadran : et cinq, moins vingt, et les autres.",
+  "level.any_minute": "Toutes les minutes",
+  "level.any_minute_about": "Compte de cinq en cinq, puis un petit trait à la fois.",
+  "level.elapsed_time": "Combien de temps ?",
+  "level.elapsed_time_about": "Combien de temps d'une heure à une autre, et quelle heure il sera plus tard.",
   "best": "Meilleur résultat : {right} sur {total} en {time}",
   "not_played": "Pas encore joué",
   "passed_badge": "✓ Réussi",
@@ -35,8 +43,12 @@
   "kit.keys_menu_number": "Ouvrir le niveau qui porte ce numéro",
   "kind.read": "Lis l'horloge",
   "kind.set": "Règle l'horloge",
+  "kind.howlong": "Combien de temps ?",
+  "kind.later": "Quelle heure sera-t-il ?",
   "read.prompt": "Quelle heure montre l'horloge ?",
   "set.prompt": "Mets l'horloge à {time}.",
+  "howlong.prompt": "Combien de temps y a-t-il entre l'heure de l'horloge et {time} ?",
+  "later.prompt": "L'horloge montre l'heure qu'il est. Déplace les aiguilles pour montrer l'heure qu'il sera dans {duration}.",
   "set_hint": "Fais glisser les aiguilles, ou utilise les flèches du clavier dessus.",
   "legend.hour": "Petite aiguille : les heures",
   "legend.minute": "Grande aiguille : les minutes",
@@ -45,8 +57,24 @@
   "right": "Bravo !",
   "wrong.read": "Pas tout à fait. Il est {time}.",
   "wrong.set": "Pas tout à fait. Les aiguilles en pointillés montrent {time}.",
+  "wrong.howlong": "Pas tout à fait. C'est {duration}.",
   "explain.0": "La grande aiguille montre le 12 tout en haut : c'est une heure pile. La petite aiguille montre le {h}, donc il est {time}.",
   "explain.30": "La grande aiguille montre le 6, à mi-tour : c'est « et demie ». La petite aiguille est à mi-chemin entre le {h} et le {next}, donc il est {time}.",
+  "explain.15": "La grande aiguille montre le 3, à un quart de tour : c'est « et quart ». La petite aiguille vient de passer le {h}, donc il est {time}.",
+  "explain.45": "La grande aiguille montre le 9, aux trois quarts du tour : c'est « moins le quart ». La petite aiguille est presque sur le {next}, donc il est {time}.",
+  "explain.past5": "La grande aiguille montre le {n}. Compte de cinq en cinq du 12 jusqu'au {n} : {m} minutes. La petite aiguille vient de passer le {h}, donc il est {time}.",
+  "explain.to5": "La grande aiguille montre le {n}. Compte de cinq en cinq en reculant du 12 jusqu'au {n} : moins {r}. La petite aiguille est presque sur le {next}, donc il est {time}.",
+  "explain.minutes": {
+    "one": "La grande aiguille est 1 petit trait après le {a}. Compte de cinq en cinq jusqu'au {a}, soit {five}, puis 1 de plus : {m} minutes après l'heure pile. Donc il est {time}.",
+    "other": "La grande aiguille est {n} petits traits après le {a}. Compte de cinq en cinq jusqu'au {a}, soit {five}, puis {n} de plus : {m} minutes après l'heure pile. Donc il est {time}."
+  },
+  "explain.minutes_start": {
+    "one": "La grande aiguille est 1 petit trait après le 12 : 1 minute après l'heure pile. Donc il est {time}.",
+    "other": "La grande aiguille est {n} petits traits après le 12 : {n} minutes après l'heure pile. Donc il est {time}."
+  },
+  "explain.elapsed_same": "Compte de {from} jusqu'à {to} : la grande aiguille avance de {duration}.",
+  "explain.elapsed_to_hour": "À partir de {from}, la grande aiguille avance jusqu'au 12, à {to} : cela fait {duration}.",
+  "explain.elapsed_cross": "De {from} à {o}, il y a {a}. De {o} à {to}, il y a encore {b}. En tout, cela fait {duration}.",
   "result": "Tu as {right} bonnes réponses sur {total} en {time}.",
   "passed": "Tu as réussi ce niveau !",
   "not_passed": "Il faut {pass} bonnes réponses pour réussir ce niveau. Essaie encore !",
@@ -57,15 +85,70 @@
     "one": "{n} heure",
     "other": "{n} heures"
   },
+  "time.5": {
+    "one": "{n} heure cinq",
+    "other": "{n} heures cinq"
+  },
+  "time.10": {
+    "one": "{n} heure dix",
+    "other": "{n} heures dix"
+  },
+  "time.15": {
+    "one": "{n} heure et quart",
+    "other": "{n} heures et quart"
+  },
+  "time.20": {
+    "one": "{n} heure vingt",
+    "other": "{n} heures vingt"
+  },
+  "time.25": {
+    "one": "{n} heure vingt-cinq",
+    "other": "{n} heures vingt-cinq"
+  },
   "time.30": {
     "one": "{n} heure et demie",
     "other": "{n} heures et demie"
   },
+  "time.35": {
+    "one": "{n} heure moins vingt-cinq",
+    "other": "{n} heures moins vingt-cinq"
+  },
+  "time.40": {
+    "one": "{n} heure moins vingt",
+    "other": "{n} heures moins vingt"
+  },
+  "time.45": {
+    "one": "{n} heure moins le quart",
+    "other": "{n} heures moins le quart"
+  },
+  "time.50": {
+    "one": "{n} heure moins dix",
+    "other": "{n} heures moins dix"
+  },
+  "time.55": {
+    "one": "{n} heure moins cinq",
+    "other": "{n} heures moins cinq"
+  },
+  "time.past": "{hours} {m}",
+  "time.to": "{next_hours} moins {r}",
+  "hours": {
+    "one": "{n} heure",
+    "other": "{n} heures"
+  },
+  "minutes": {
+    "one": "{n} minute",
+    "other": "{n} minutes"
+  },
+  "duration.both": "{hours} {minutes}",
   "digital": "{h} h {mm}",
   "clock_label": "Une horloge.",
   "desc.hour_at": "La petite aiguille montre le {n}.",
   "desc.hour_between": "La petite aiguille est entre le {a} et le {b}.",
   "desc.minute_at": "La grande aiguille montre le {n}.",
+  "desc.minute_past": {
+    "one": "La grande aiguille est 1 petit trait après le {a}.",
+    "other": "La grande aiguille est {n} petits traits après le {a}."
+  },
   "hand.hour": "Aiguille des heures (petite)",
   "hand.minute": "Aiguille des minutes (grande)",
   "option.help": "Aide pour l'horloge",
@@ -85,11 +168,13 @@
   "keys.t_minute": "Prendre l'aiguille des minutes",
   "keys.k_arrows": "Flèches",
   "keys.t_arrows": "Tourner l'aiguille prise",
+  "keys.k_page": "Page préc., Page suiv.",
+  "keys.t_page": "Tourner la grande aiguille de cinq minutes",
   "keys.k_check": "Entrée",
   "keys.t_check": "Vérifier, puis continuer",
   "keys.hint_set": "H ou M : Prendre une aiguille · Flèches : La tourner · Entrée : Vérifier · ? : Liste des touches",
   "about": [
-    "Horloges Wick apprend à lire l'heure sur une horloge à aiguilles, pas à pas : d'abord les heures pile, puis les demi-heures. Wick veut dire « Workshops in Clock Knowledge » (ateliers pour lire l'heure).",
+    "Horloges Wick apprend à lire l'heure sur une horloge à aiguilles, pas à pas : les heures pile, les demi-heures, et quart et moins le quart, de cinq en cinq, et toutes les minutes, puis les durées. Wick veut dire « Workshops in Clock Knowledge » (ateliers pour lire l'heure).",
     "Chaque partie a 10 questions. Certaines te demandent de lire l'horloge, d'autres de la mettre à l'heure en déplaçant les aiguilles. L'aide colore les aiguilles et montre les minutes autour du cadran, jusqu'à ce que tu connaisses le niveau."
   ]
 }

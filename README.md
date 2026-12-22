@@ -11,14 +11,18 @@ systems, and unzipped on RACHEL. The website opens on a menu of the levels.
 
 ## How it plays
 
-Each level is a round of 10 questions that take turns:
+Each of levels 1 to 5 is a round of 10 questions that take turns:
 
 - **Read the clock:** choose the time the clock shows, from four answers. The wrong answers are the mix-ups
   learners really make, such as reading the long hand as the hour, or the next hour for half past.
 - **Set the clock:** move the hands to a time. Drag either hand, or tap the face (near the edge for the long hand,
   near the middle for the short one). With a keyboard, press M or H to take a hand and turn it with the arrow
   keys, then press Enter. The hands move together, as on a real clock: turning the long hand past 12 moves the
-  short hand on.
+  short hand on. They move in the level's steps: five minutes, quarters on level 3, and single minutes on level 5
+  (where Page Up and Page Down move five minutes at a time).
+
+Level 6 takes turns in the same way with time gone by: **how long** from the time on the clock to a time in words
+(choose from four lengths of time), and **what time it will be** a length of time later (set the clock).
 
 Get 8 of 10 right to pass a level. Each level has its own scoreboard, kept by most right answers, then the fastest
 time, and a total scoreboard counts the levels passed.
@@ -27,8 +31,10 @@ time, and a total scoreboard counts the levels passed.
 |---|---|---|
 | 1. O'clock | `hours` | 1 o'clock to 12 o'clock |
 | 2. Half past | `half-hours` | half past, with some o'clock times mixed in |
-
-Planned next: quarter past and quarter to, five-minute steps, any minute, and how much time has gone by.
+| 3. Quarter past and quarter to | `quarter-hours` | quarter past and quarter to, with o'clock and half past |
+| 4. Five-minute steps | `five-minutes` | five past, twenty to, and the rest, with the quarters and halves |
+| 5. Any minute | `any-minute` | any minute (23 minutes past 4, 23 minutes to 5), with some five-minute times |
+| 6. How long? | `elapsed-time` | 10 minutes to an hour and a half, from five-minute times |
 
 ### Clock help
 
