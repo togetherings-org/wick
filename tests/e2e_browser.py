@@ -280,9 +280,11 @@ def check_explained(context, shots):
         game.locator("#play:not([hidden])").wait_for()
         for n in range(10):
             answer = solve(game, "any-minute")
-            if n % 2 == 0 and answer % 5:
+            if n % 2 == 0 and answer % 5 and answer % 60 > 5:
+                # The long hand's words: small marks after a number, not the minutes (below 5 they're the same number)
                 label = game.locator(".clock").get_attribute("aria-label")
-                assert "small mark" in label and str(answer % 60) not in label.split(" "), label
+                long_hand = label[label.index(words("en")["desc.minute_past"]["other"].split("{")[0]):]
+                assert "small mark" in long_hand and str(answer % 60) not in long_hand.rstrip(".").split(" "), label
                 game.locator("button.choice:not([data-answer='%d'])" % answer).first.click()
                 text = game.locator("#explain").inner_text()
                 assert "small mark" in text, text
