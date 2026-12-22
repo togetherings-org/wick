@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- WICK is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
+- Wick Clocks (WICK until 0.1.1; Wick stands for Workshops in Clock Knowledge) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
   docs/MAKING_GAMES.md, docs/SCORING.md and docs/HELPER.md before changing scoring or saving.
 - The game folder is the repository's top folder; `exclude` in `edugame.json` keeps docs and tests out of the zip.
 - Plain JavaScript (ES5 style, no libraries, no build step). `times.js` has no drawing and runs in Node for tests.

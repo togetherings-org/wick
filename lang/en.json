@@ -15,7 +15,14 @@
     "keys.hint_read": "Shown for a few seconds the first time a key is used.",
     "about": "The About panel (ⓘ in the header): what the game is, in a few short paragraphs."
   },
-  "title": "WICK: Workshops in Clock Knowledge",
+  "_names": {
+    "Game": [
+      "Wick Clocks",
+      "Wick",
+      "Workshops in Clock Knowledge"
+    ]
+  },
+  "title": "Wick Clocks",
   "description": "Learn to read a clock with hands, one step at a time.",
   "subtitle": "Telling the time",
   "score.right": "Right answers",
@@ -88,7 +95,7 @@
   "keys.t_check": "Check, then go on",
   "keys.hint_set": "H or M: Take a hand · Arrows: Move it · Enter: Check · ?: List of keys",
   "about": [
-    "WICK teaches how to read a clock with hands, one step at a time: first o'clock, then half past.",
+    "Wick Clocks teaches how to read a clock with hands, one step at a time: first o'clock, then half past. Wick stands for Workshops in Clock Knowledge.",
     "Each round has 10 questions. Some ask you to read the clock, and some ask you to set it by moving the hands. Clock help colours the hands and shows the minutes round the edge until you know the level."
   ]
 }

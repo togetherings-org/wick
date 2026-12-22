@@ -2,6 +2,9 @@
 
 ## 0.1.1
 
+- **WICK is now Wick Clocks** (togetherings-org/plans#19), "Horloges Wick" in French, the same names as Edugame
+  Kit's. About says that Wick stands for Workshops in Clock Knowledge. Ids, saves, scoreboards, the repository, and
+  download file names don't change, so nobody's progress is lost.
 - **The icon** now sits on an orange rounded square (Edugame Kit's docs/ICONS.md), so it shows on dark pages too; the flame is amber.
 - Checks on Edugame Kit 0.4.0: they run once per pull request (not twice), a newer push stops the older run, a pull
   request that changes only documents skips the slow checks, and the game is also played on the Edugame Hub

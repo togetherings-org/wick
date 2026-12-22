@@ -3,7 +3,7 @@
     "name": "Français",
     "dir": "ltr"
   },
-  "title": "WICK : ateliers pour lire l'heure",
+  "title": "Horloges Wick",
   "description": "Apprends à lire l'heure sur une horloge à aiguilles, pas à pas.",
   "subtitle": "Lire l’heure",
   "score.right": "Bonnes réponses",
@@ -82,7 +82,7 @@
   "keys.t_check": "Vérifier, puis continuer",
   "keys.hint_set": "H ou M : Prendre une aiguille · Flèches : La tourner · Entrée : Vérifier · ? : Liste des touches",
   "about": [
-    "WICK apprend à lire l'heure sur une horloge à aiguilles, pas à pas : d'abord les heures pile, puis les demi-heures.",
+    "Horloges Wick apprend à lire l'heure sur une horloge à aiguilles, pas à pas : d'abord les heures pile, puis les demi-heures. Wick veut dire « Workshops in Clock Knowledge » (ateliers pour lire l'heure).",
     "Chaque partie a 10 questions. Certaines te demandent de lire l'horloge, d'autres de la mettre à l'heure en déplaçant les aiguilles. L'aide colore les aiguilles et montre les minutes autour du cadran, jusqu'à ce que tu connaisses le niveau."
   ]
 }

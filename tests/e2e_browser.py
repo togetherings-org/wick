@@ -1,5 +1,5 @@
 """
-Plays WICK in Chromium on Edugame Kit's test page (as a learning system, like Kolibri) and checks that
+Plays Wick Clocks in Chromium on Edugame Kit's test page (as a learning system, like Kolibri) and checks that
 
   * both levels play through: reading the clock (choosing an answer) and setting it (with the arrow keys,
     and by dragging a hand), with the right answer shown after a wrong one
@@ -239,7 +239,7 @@ def main():
     if errors:
         print("\n".join(errors))
         sys.exit("Browser errors (see above).")
-    print("WICK browser test passed.")
+    print("Wick Clocks browser test passed.")
 
 
 if __name__ == "__main__":
