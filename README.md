@@ -5,8 +5,9 @@ Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0
 **[Play it](https://faya.togetherings.org/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
-[Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: one zip works in Kolibri (with
-Edugame Hub scoreboards), in Moodle and other SCORM 1.2 learning systems, and unzipped on RACHEL.
+[Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each level is a zip of its own
+(a package), and each zip works in Kolibri (with Edugame Hub scoreboards), in Moodle and other SCORM 1.2 learning
+systems, and unzipped on RACHEL. The website opens on a menu of the levels.
 
 ## How it plays
 
@@ -54,7 +55,7 @@ pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                     # play it on the kit's test page
 node tests/times_test.js              # times, rounds, hands, and the words for every time
 python -m tests.e2e_browser           # plays both levels in Chromium, in each language (needs Playwright)
-edugame build . -o dist               # the zip
+edugame build . -o dist               # a zip for each level (edugame build . --package hours: just one)
 edugame kolibri-test .                # plays it in a real Kolibri (needs pip install kolibri playwright)
 ```
 
@@ -63,6 +64,7 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `times.js` | the levels, questions, answers to choose from, and where the hands point (no drawing) |
 | `clock.js` | the clock face: an SVG drawing, dragging, and the arrow keys |
 | `game.js` | the levels screen, a round, and the results |
+| `menu.html`, `menu/` | the website's menu of levels (made by `edugame menu`; never in a zip) |
 | `lang/` | every word the game shows |
 
 On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Edugame Hub

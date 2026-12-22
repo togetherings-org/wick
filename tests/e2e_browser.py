@@ -8,6 +8,7 @@ Plays Wick Clocks in Chromium on Edugame Kit's test page (as a learning system, 
   * clock help switches off once a level is known, and Options can turn it back on
   * the game plays in French, the list of keys opens and holds the keyboard, nothing is wider than a phone
     (390 px), and the browser shows no errors or warnings
+  * a level's own package plays only that level, and the website's menu lists both levels, each at its own page
 
     python -m tests.e2e_browser [--screenshots DIR]
 
@@ -218,6 +219,77 @@ def check_language(browser, base, code, shots):
     page.close()
 
 
+def check_package(context, shots):
+    """A level's own package (its Kolibri resource and zip): only that level, with its own number."""
+    server, base = testing.serve(ROOT, package="half-hours")
+    try:
+        page = context.new_page()
+        game = testing.open_game(page, base, lang="en")
+        game.locator("button.level").first.wait_for()
+        assert game.locator("button.level").count() == 1
+        assert game.locator("button.level[data-level=half-hours] .num").inner_text() == "2"
+        assert game.locator(".eg-header .eg-icon").count() == 1                       # the icon beside the name
+        if shots:
+            page.screenshot(path=os.path.join(shots, "package-half-hours.png"))
+        page.close()
+    finally:
+        server.shutdown()
+
+
+def check_site(browser, shots):
+    """The website: the menu lists both levels, and each level's page has only its level and the link to the menu."""
+    import functools
+    import shutil
+    import tempfile
+    import threading
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    from edugame import pages
+
+    work = tempfile.mkdtemp(prefix="wick-site-")
+    pages.build_pages(GAME, os.path.join(work, "site"), repo="togetherings-org/wick")
+
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=os.path.join(work, "site")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/" % server.server_address[1]
+    try:
+        for scheme in ("light", "dark"):
+            page = browser.new_context(viewport={"width": 1000, "height": 900}, locale="en-US",
+                                       color_scheme=scheme).new_page()
+            page.goto(base)
+            page.wait_for_url("**/en/")
+            items = page.locator(".eg-menu-item")
+            items.first.wait_for()
+            assert items.count() == 2, items.count()
+            page.locator("[data-eg=get] h2:has-text('Download Wick Clocks')").wait_for()
+            if shots:
+                page.screenshot(path=os.path.join(shots, "site-menu-%s.png" % scheme), full_page=True)
+            items.first.click()
+            page.wait_for_url("**/en/hours/")
+            page.locator("button.level[data-level=hours]").wait_for()
+            assert page.locator("button.level").count() == 1
+            assert page.locator(".eg-menu-link").inner_text().strip() == "Levels"
+            if shots:
+                page.screenshot(path=os.path.join(shots, "site-level-%s.png" % scheme), full_page=True)
+            page.locator(".eg-menu-link").click()
+            page.wait_for_url("**/en/")
+            page.close()
+        phone = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True).new_page()
+        phone.goto(base + "en/half-hours/")
+        phone.locator("button.level[data-level=half-hours]").wait_for()
+        assert phone.evaluate("document.documentElement.scrollWidth") <= 390
+        if shots:
+            phone.screenshot(path=os.path.join(shots, "site-level-phone.png"), full_page=True)
+        phone.close()
+    finally:
+        server.shutdown()
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots")
@@ -233,6 +305,10 @@ def main():
             for code in GAME.languages:
                 check_language(context, base, code, args.screenshots)
                 print("%s: OK" % code)
+            check_package(context, args.screenshots)
+            print("package: OK")
+            check_site(browser, args.screenshots)
+            print("site: OK")
             browser.close()
     finally:
         server.shutdown()
