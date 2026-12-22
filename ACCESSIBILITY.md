@@ -20,14 +20,15 @@ we'd like to fix it.
 - **Keyboard:** the clock's hands move with the arrow keys as well as by dragging, the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
 - **Screen readers:** the clock says the time it shows (its label gives the hour and minute), each hand is a slider
   with its value in words, and right and wrong answers are read out (`EduGame.say`).
-- **Text size:** text is sized in `rem` (almost everywhere).
+- **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough
+  for it), so its numbers grow with it.
 - **Motion:** nothing moves by itself.
 - **Time:** there's no time limit.
 - **Touch:** the hands can be dragged with a finger.
 
 ## Known gaps
 
-- **Text size:** two sizes are still in pixels, so they don't grow with the Text size option.
+- None known yet.
 
 ## Not checked yet
 

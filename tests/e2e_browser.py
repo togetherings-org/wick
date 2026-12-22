@@ -209,6 +209,20 @@ def check_language(browser, base, code, shots):
     rows = testing.check_keys_list(page, where=game)
     assert any(r[1] == words(code)["keys.t_choose"] for r in rows), rows    # a "read the clock" question
 
+    # Text size (#10): at Largest the whole clock grows, so its numbers do too, and it still fits a phone.
+    width = "() => document.querySelector('.clock').getBoundingClientRect().width"
+    normal = game.evaluate(width)
+    game.evaluate("document.documentElement.style.fontSize = '137.5%'")
+    assert game.evaluate(width) > normal * 1.3, "the clock doesn't grow with the Text size option"
+    if shots:
+        page.screenshot(path=os.path.join(shots, "%s-largest.png" % code))
+    page.set_viewport_size({"width": 390, "height": 800})
+    assert testing.fits(game), "%s: at Largest, the game is wider than a phone" % code
+    if shots:
+        page.screenshot(path=os.path.join(shots, "%s-phone-largest.png" % code))
+    game.evaluate("document.documentElement.style.fontSize = ''")
+    page.set_viewport_size({"width": 1000, "height": 1100})
+
     # A phone
     page.set_viewport_size({"width": 390, "height": 800})
     if shots:
