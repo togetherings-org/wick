@@ -29,13 +29,12 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.7.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.0
     with:
       tests: node tests/times_test.js      # times, rounds, hands, and the words for every time
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # both levels, in English and French
       games-page: true                     # also play it on the Edugame Hub games page
     #   each-language: true                # also one zip per language (for games in several languages)
-    #   release-bundles: true              # games with packages: a release gets a zip of zips per language
     #   kolibri: false                     # to skip playing it in a real Kolibri
     #   kolibri-packages: 1                # for a game with packages: play only the first in Kolibri (default all)
 
