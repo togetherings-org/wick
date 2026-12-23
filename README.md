@@ -2,7 +2,7 @@
 
 Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0.1.1).
 
-**[Play it](https://faya.togetherings.org/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest)
+**[Play it](https://faya.games/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
 [Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each level is a zip of its own

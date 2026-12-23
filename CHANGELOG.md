@@ -26,6 +26,7 @@
   the same questions as before.
 - **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
   still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
+- The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 
 ## 0.1.1
 
