@@ -1,8 +1,10 @@
-# Wick Clocks
+# <img src="icon.svg" alt="" width="32" height="32"> Wick Clocks
+
+Learn to read a clock with hands, one step at a time.
+
+**[Play it](https://faya.games/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest) · [What's next](https://faya.games/plans/#wick)
 
 Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0.1.1).
-
-**[Play it](https://faya.togetherings.org/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
 [Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each level is a zip of its own
@@ -76,3 +78,7 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Edugame Hub
 games page) on every pull request and every change to `main`, and attaches the zip to each release. A pull request
 that changes only documents skips the slow checks. The **GitHub Pages** workflow publishes the web page from `main`.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).
