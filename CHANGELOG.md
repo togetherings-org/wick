@@ -27,9 +27,14 @@
 - **Text size:** the clock grows with the Text size option (Larger, Largest), so its numbers do too; on a phone it
   still fits the screen. The numbers are sized in the clock's own units, no longer in pixels. (#10)
 - The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
-- **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
+- **Edugame Kit 0.11.0** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
   A release gets one zip for all the levels, and one for each language, in place of a zip for each level.
 - The README starts with the icon beside the name, and links to what's next.
+- **A rooster for Wick Clocks**, as SVGs with five faces (`art/rooster/`): smiling, surprised, excited, confused, and
+  winking. The game doesn't show them yet, so they aren't in its zips.
+- **New logos:** the icon is a copper pocket watch just before sunrise, and there's a wide picture for Kolibri
+  (`art/wide.svg`), with the watch and its chain beside the name. The "i" is a candle marked with lines, as candles once
+  were to tell the time, in a copper chamberstick. A mantel clock (`art/mantel-clock.svg`) is there for the game to use later.
 
 ## 0.1.1
 
