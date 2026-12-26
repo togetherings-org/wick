@@ -13,7 +13,10 @@
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.
-- Every update: add a CHANGELOG entry, run `node tests/times_test.js`,
+- **Wide pictures** (`art/wide/`, and `art/planned/` for lessons not made yet) are drawn by `python tools/pictures.py`:
+  never edit them by hand, and show the owner before changing how they look. docs/PICTURES.md has the rules (the pictures
+  look north, so the sun rises on the right and sets on the left). The lesson plan is issue #26.
+- Every update: add a CHANGELOG entry, run `node tests/times_test.js`, `python tools/pictures.py --check`,
   `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
   `tests/kolibri_play.py` in a real Kolibri and on the Edugame Hub games page (`game.where` says which).
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.

@@ -62,6 +62,7 @@ that count half hours towards the next hour). See the notes in `lang/en.json`.
 pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                     # play it on the kit's test page
 node tests/times_test.js              # times, rounds, hands, and the words for every time
+python tools/pictures.py --check      # every lesson has its picture, and it's up to date
 python -m tests.e2e_browser           # plays both levels in Chromium, in each language (needs Playwright)
 edugame build . -o dist               # a zip for each level (edugame build . --package hours: just one)
 edugame kolibri-test .                # plays it in a real Kolibri (needs pip install kolibri playwright)
@@ -77,6 +78,8 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (not in the game yet) |
 | `icon.svg` | the icon: a pocket watch just before sunrise |
 | `art/wide.svg` | the wide (16:9) picture for Kolibri, with the name (`icon_wide` in `edugame.json`) |
+| `art/wide/`, `art/planned/` | each lesson's wide picture, and those for lessons that aren't made yet ([docs/PICTURES.md](docs/PICTURES.md)) |
+| `tools/pictures.py` | draws the lessons' pictures |
 | `art/mantel-clock.svg` | a mantel clock (not in the game yet) |
 
 The rooster's faces are all the same size and in the same place, so one can be swapped for another. The smiling face was
@@ -84,6 +87,7 @@ made with Google's Gemini for Wick Clocks, then redrawn as shapes; the other fac
 
 In the pictures, the letters are shapes, so they need no font. The name was drawn from Caprasimo, and the clocks' Roman
 numerals from Gloock, both under the [SIL Open Font License 1.1](https://openfontlicense.org). The flame is the Togetherings one.
+The globe's coastlines are from [Natural Earth](https://www.naturalearthdata.com) (public domain).
 
 On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Edugame Hub
 games page) on every pull request and every change to `main`, and attaches the zip to each release. A pull request

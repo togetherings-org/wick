@@ -35,6 +35,9 @@
 - **New logos:** the icon is a copper pocket watch just before sunrise, and there's a wide picture for Kolibri
   (`art/wide.svg`), with the watch and its chain beside the name. The "i" is a candle marked with lines, as candles once
   were to tell the time, in a copper chamberstick. A mantel clock (`art/mantel-clock.svg`) is there for the game to use later.
+- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the new lesson plan (#26): the six
+  levels are lessons 5 to 9 and 12. Pictures for the ten lessons and three reviews still to be made wait in
+  `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
 
 ## 0.1.1
 
