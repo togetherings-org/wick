@@ -30,6 +30,8 @@
 - **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
   A release gets one zip for all the levels, and one for each language, in place of a zip for each level.
 - The README starts with the icon beside the name, and links to what's next.
+- **A rooster for Wick Clocks**, as SVGs with five faces (`art/rooster/`): smiling, surprised, excited, confused, and
+  winking. The game doesn't show them yet, so they aren't in its zips.
 
 ## 0.1.1
 

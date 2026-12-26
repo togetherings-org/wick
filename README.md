@@ -74,6 +74,10 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `game.js` | the levels screen, a round, and the results |
 | `menu.html`, `menu/` | the website's menu of levels (made by `edugame menu`; never in a zip) |
 | `lang/` | every word the game shows |
+| `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (not in the game yet) |
+
+The rooster's faces are all the same size and in the same place, so one can be swapped for another. The smiling face was
+made with Google's Gemini for Wick Clocks, then redrawn as shapes; the other faces were made from it.
 
 On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Edugame Hub
 games page) on every pull request and every change to `main`, and attaches the zip to each release. A pull request

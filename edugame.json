@@ -38,6 +38,7 @@
     "CHANGELOG.md",
     "CLAUDE.md",
     "tests/*",
+    "art/*",
     "dist/*",
     "_site/*",
     "screenshots/*",
