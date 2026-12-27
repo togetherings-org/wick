@@ -516,8 +516,9 @@ def check_hands(context, shots):
         clock.scroll_into_view_if_needed()
         area = clock.bounding_box()
         away = math.radians(before % 60 * 6 + 180)             # near the middle, away from the long hand: the short hand
-        for go, turn in ((page.mouse.down, 0), (page.mouse.up, math.pi / 2)):
-            page.mouse.move(area["x"] + area["width"] / 2 + 35 * math.sin(away + turn), area["y"] + area["height"] / 2 - 35 * math.cos(away + turn))
+        across = math.radians(before / 2 + 180)                # to the other side of the clock from where it is
+        for go, turn in ((page.mouse.down, away), (page.mouse.up, across)):
+            page.mouse.move(area["x"] + area["width"] / 2 + 35 * math.sin(turn), area["y"] + area["height"] / 2 - 35 * math.cos(turn))
             go()
         assert game.evaluate(time) != before and (game.evaluate(time) - before) % 60 == 0, (before, game.evaluate(time))
         game.locator("#practiceShow").click()
