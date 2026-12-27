@@ -127,7 +127,9 @@
     if (!L.lesson(id) || current.review) { startRound(id); return; }
     bird("waiting");
     screen("learn");
-    learn.open(id, again || passed(id) ? 0 : pages[id]);
+    // Only opening a lesson saves nothing: the page is saved once the learner moves to another
+    pages[id] = again || passed(id) ? 0 : pages[id] || 0;
+    learn.open(id, pages[id]);
     scene.learn();
   }
 
