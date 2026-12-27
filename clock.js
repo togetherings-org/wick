@@ -5,8 +5,14 @@
    clock.interactive(true);   // the learner can drag the hands, or use the arrow keys on them
    clock.help(true);          // coloured hands, minute numbers, and the part of the hour gone by
    clock.ghost(270);          // the right answer drawn over the learner's, in dashes (null hides it)
-   clock.since(180);          // shades from a time to the time shown, and draws where the long hand was (null: not)
-   clock.snap(15);            // the step the hands move in, in minutes (the level's) */
+   clock.snap(15);            // the step the hands move in, in minutes (the level's)
+   clock.whole(true);         // the hour hand goes from hour to hour, and leaves the minutes alone
+   clock.since(180);          // clock help shades from a time to the time shown, and shows where the long hand was
+   clock.seconds(35);         // a thin hand for the seconds (null hides it)
+   clock.interactive("second");   // only that hand moves ("hour", "minute", or "second")
+   opts: numerals "roman" or "roman4" (IIII for 4), hidden (a number to show as "?"), ring: false (clock help without
+   the minutes round the edge, when they'd give the answer), bare: true (a face without hands), and carry: true (the
+   thin hand takes the minutes on when it passes 12). */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
@@ -26,10 +32,9 @@
 
   // The part of the hour gone by: a slice from 12 (or from where the minute hand was) round to the minute hand.
   function slice(deg, from) {
-    from = from || 0;
     if (deg <= 0) return "";
     if (deg >= 360) deg = 359.99;
-    var a = point(from, 100), p = point(from + deg, 100);
+    var a = point(from || 0, 100), p = point((from || 0) + deg, 100);
     return "M0 0 L" + a.x + " " + a.y + " A100 100 0 " + (deg > 180 ? 1 : 0) + " 1 " + p.x + " " + p.y + " Z";
   }
 
@@ -43,8 +48,10 @@
 
   function make(holder, opts) {
     var words = opts.words, onchange = opts.onchange || function () {};
-    var time = 0, canMove = false, helping = false, ghostTime = null, dragging = null, snap = T.SNAP, since = null;
-    var roman = opts.numerals === "roman" ? ["I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"] : null;
+    var time = 0, canMove = false, helping = false, ghostTime = null, dragging = null, snap = T.SNAP;
+    var since = null, secs = null, ghostSecs = null, whole = false, numerals = opts.numerals || "arabic", labels = [];
+    function name(n) { return T.numeral(n, numerals); }
+    function moves(which) { return canMove === which || (canMove === true && which !== "second"); }
 
     var svg = el("svg", { viewBox: "-125 -125 250 250", "class": "clock", role: "group" });
     el("circle", { "class": "face", r: 100 }, svg);
@@ -57,8 +64,15 @@
     // the face; they grow with the Text size option because the whole clock does (.clock-holder, in rem).
     for (var h = 1; h <= 12; h++) {
       var p = point(h * 30, 74);
-      el("text", { "class": "numeral", x: p.x, y: p.y, "font-size": roman ? 15 : 19 }, svg).textContent = roman ? roman[h - 1] : h;
+      labels[h] = el("text", { "class": "numeral", x: p.x, y: p.y, "font-size": 19 }, svg);
     }
+    function writeNumbers() {
+      labels.forEach(function (e, h) {
+        e.textContent = h === opts.hidden ? "?" : name(h);
+        e.setAttribute("font-size", numerals === "arabic" || h === opts.hidden ? 19 : 17);
+      });
+    }
+    writeNumbers();
     var ring = el("g", { "class": "minute-ring", "aria-hidden": "true" }, svg);
     for (var m = 0; m < 60; m += 5) {
       var q = point(m * 6, 113);
@@ -67,33 +81,47 @@
     var ghostG = el("g", { "class": "ghost", "aria-hidden": "true" }, svg);
     var ghostHour = el("line", { x1: 0, y1: 0, x2: 0, y2: -52 }, ghostG);
     var ghostMinute = el("line", { x1: 0, y1: 0, x2: 0, y2: -84 }, ghostG);
+    var ghostSecond = el("line", { "class": "ghost-second", x1: 0, y1: 0, x2: 0, y2: -88 }, ghostG);
     var was = el("line", { "class": "was", x1: 0, y1: 0, x2: 0, y2: -84, "aria-hidden": "true" }, svg);
     var hourHand = hand(svg, "hour", 52, 9);
     var minuteHand = hand(svg, "minute", 84, 5);
+    var secondHand = hand(svg, "second", 88, 2);
     el("circle", { "class": "cap", r: 6 }, svg);
     holder.appendChild(svg);
 
     function describe(t) {
       var h = T.hourOf(t), m = T.minuteOf(t);
-      var hour = m === 0 ? words("desc.hour_at", { n: h }) : words("desc.hour_between", { a: h, b: T.nextHour(h) });
+      var hour = m === 0 ? words("desc.hour_at", { n: name(h) }) : words("desc.hour_between", { a: name(h), b: name(T.nextHour(h)) });
       // Between two numbers, the small marks after the last one (never the minutes themselves).
-      var minute = m % 5 ? words("desc.minute_past", { n: m % 5, a: Math.floor(m / 5) || 12 })
-        : words("desc.minute_at", { n: m === 0 ? 12 : m / 5 });
-      return { hour: hour, minute: minute };
+      function at(which, x) {
+        return x % 5 ? words("desc." + which + "_past", { n: x % 5, a: name(Math.floor(x / 5) || 12) })
+          : words("desc." + which + "_at", { n: name(x / 5 || 12) });
+      }
+      return { hour: hour, minute: at("minute", m), second: secs === null ? "" : at("second", secs) };
     }
 
     function draw() {
-      var ang = T.angles(time);
+      var ang = T.angles(time), s = secs || 0;
+      ang.minute += s / 10;                    // the long hand creeps on to the next mark as the seconds go by
+      ang.hour += s / 120;
       hourHand.setAttribute("transform", "rotate(" + ang.hour + ")");
       minuteHand.setAttribute("transform", "rotate(" + ang.minute + ")");
-      was.style.display = since === null ? "none" : "";
-      if (since !== null) {
-        var first = T.angles(since).minute, passed = T.wrap(time - since) * 6;
+      secondHand.setAttribute("transform", "rotate(" + s * 6 + ")");
+      secondHand.style.display = secs === null ? "none" : "";
+      gone.setAttribute("d", helping && !opts.bare ? slice(secs === null ? ang.minute : s * 6) : "");
+      was.style.display = helping && since !== null ? "" : "none";
+      if (helping && since !== null) {
+        var first = T.minuteOf(since) * 6;
         was.setAttribute("transform", "rotate(" + first + ")");
-        gone.setAttribute("d", slice(passed, first));
-      } else gone.setAttribute("d", helping ? slice(ang.minute) : "");
-      svg.setAttribute("class", "clock" + (helping ? " helping" : "") + (canMove ? " moving" : ""));
-      ghostG.style.display = ghostTime === null ? "none" : "";
+        gone.setAttribute("d", slice(T.wrap(time - since) * 6, first));
+      }
+      svg.setAttribute("class", "clock" + (helping ? " helping" : "") + (canMove ? " moving" : "")
+        + (typeof canMove === "string" ? " only only-" + canMove : "") + (opts.ring === false ? " no-ring" : "")
+        + (opts.bare ? " bare" : "") + (numerals === "arabic" ? "" : " roman"));
+      ghostG.style.display = ghostTime === null && ghostSecs === null ? "none" : "";
+      ghostHour.style.display = ghostMinute.style.display = ghostTime === null ? "none" : "";
+      ghostSecond.style.display = ghostSecs === null ? "none" : "";
+      if (ghostSecs !== null) ghostSecond.setAttribute("transform", "rotate(" + ghostSecs * 6 + ")");
       if (ghostTime !== null) {
         var g = T.angles(ghostTime);
         ghostHour.setAttribute("transform", "rotate(" + g.hour + ")");
@@ -106,16 +134,16 @@
     // itself (reading it is the learner's job).
     function label() {
       var d = describe(time);
-      svg.setAttribute("aria-label", words("clock_label") + " " + d.hour + " " + d.minute);
-      [[hourHand, "hour", d.hour], [minuteHand, "minute", d.minute]].forEach(function (x) {
-        var g = x[0];
-        if (canMove) {
+      svg.setAttribute("aria-label", words("clock_label") + (opts.bare ? "" : " " + d.hour + " " + d.minute + (d.second && " " + d.second)));
+      [[hourHand, "hour", d.hour], [minuteHand, "minute", d.minute], [secondHand, "second", d.second]].forEach(function (x) {
+        var g = x[0], second = x[1] === "second";
+        if (moves(x[1])) {
           g.setAttribute("tabindex", "0");
           g.setAttribute("role", "slider");
           g.setAttribute("aria-label", words("hand." + x[1]));
           g.setAttribute("aria-valuemin", "0");
-          g.setAttribute("aria-valuemax", String(T.wrap(-snap)));
-          g.setAttribute("aria-valuenow", String(time));
+          g.setAttribute("aria-valuemax", second ? "59" : String(T.wrap(-snap)));
+          g.setAttribute("aria-valuenow", String(second ? secs : time));
           g.setAttribute("aria-valuetext", x[2]);
         } else {
           ["tabindex", "role", "aria-label", "aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext"]
@@ -129,7 +157,21 @@
       if (t === time) return;
       time = t;
       draw();
-      onchange(time);
+      onchange(time, secs);
+    }
+    /** Moves the thin hand `by` seconds. */
+    function moveSecond(by) {
+      if (!by) return;
+      var all = secs + by;
+      secs = (all + 60) % 60;
+      if (opts.carry && all !== secs) time = T.wrap(time + (all > secs ? 1 : -1));
+      draw();
+      onchange(time, secs);
+    }
+    function drag(deg) {
+      if (dragging !== "second") { move(T.dragTo(time, dragging, deg, snap, whole)); return; }
+      var by = (Math.round(deg / 6) + 120) % 60 - secs;
+      moveSecond(by > 30 ? by - 60 : by < -30 ? by + 60 : by);
     }
 
     function angleAt(e) {
@@ -146,27 +188,28 @@
       var on = e.target.closest ? e.target.closest("[data-hand]") : null;
       // Pressing a hand takes that hand; pressing elsewhere on the face takes the minute hand near the
       // edge and the hour hand nearer the middle, so small screens don't need an exact touch.
-      dragging = on ? on.getAttribute("data-hand") : (a.r < 60 ? "hour" : "minute");
+      dragging = typeof canMove === "string" ? canMove : on ? on.getAttribute("data-hand") : (a.r < 60 ? "hour" : "minute");
       svg.setPointerCapture(e.pointerId);
-      move(T.dragTo(time, dragging, a.deg, snap));
+      drag(a.deg);
       e.preventDefault();
     });
     svg.addEventListener("pointermove", function (e) {
-      if (dragging) move(T.dragTo(time, dragging, angleAt(e).deg, snap));
+      if (dragging) drag(angleAt(e).deg);
     });
     function stop() { dragging = null; }
     svg.addEventListener("pointerup", stop);
     svg.addEventListener("pointercancel", stop);
 
-    [[hourHand, "hour"], [minuteHand, "minute"]].forEach(function (x) {
+    [[hourHand, "hour"], [minuteHand, "minute"], [secondHand, "second"]].forEach(function (x) {
       x[0].addEventListener("keydown", function (e) {
-        if (!canMove) return;
+        if (!moves(x[1])) return;
         if (e.key === "Enter" && opts.onenter) { e.preventDefault(); opts.onenter(); return; }
         var by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
         // Page Up and Page Down move five minutes at a time, for levels that step one minute at a time.
         var page = { PageUp: 1, PageDown: -1 }[e.key];
         if (!by && !page) return;
         e.preventDefault();
+        if (x[1] === "second") { moveSecond(by || page * 5); return; }
         move(by ? T.step(time, x[1], by, snap) : T.step(time, x[1], page, Math.max(snap, 5)));
       });
     });
@@ -176,12 +219,21 @@
       svg: svg,
       set: function (t) { time = T.wrap(t); draw(); },
       get: function () { return time; },
-      interactive: function (on) { canMove = !!on; dragging = null; draw(); },
+      interactive: function (on) { canMove = on || false; dragging = null; draw(); },
       help: function (on) { helping = !!on; draw(); },
-      ghost: function (t) { ghostTime = t === null || t === undefined ? null : T.wrap(t); draw(); },
-      since: function (t) { since = t === null || t === undefined ? null : T.wrap(t); draw(); },
+      ghost: function (t, s) {
+        ghostTime = t === null || t === undefined ? null : T.wrap(t);
+        ghostSecs = s === undefined ? null : s;
+        draw();
+      },
       snap: function (n) { snap = n || T.SNAP; draw(); },
-      focusHand: function (which) { (which === "hour" ? hourHand : minuteHand).focus(); },
+      since: function (t) { since = t === null || t === undefined ? null : T.wrap(t); draw(); },
+      whole: function (on) { whole = !!on; },
+      seconds: function (s) { secs = s === undefined ? null : s; draw(); },
+      numerals: function (style) { numerals = style; writeNumbers(); draw(); },
+      focusHand: function (which) {
+        if (moves(which)) (which === "hour" ? hourHand : which === "minute" ? minuteHand : secondHand).focus();
+      },
       redraw: draw,
       describe: describe
     };

@@ -20,15 +20,19 @@ we'd like to fix it.
 - **Keyboard:** the clock's hands move with the arrow keys as well as by dragging (on the any-minute level, Page Up and Page Down move the long hand five minutes at a time), the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
 - **Screen readers:** the clock says where its hands point (the numbers, or how many small marks past a number on the
   any-minute level), never the time itself, which is the learner's to read; each hand is a slider with its value in
-  words, and right and wrong answers and the elapsed level's questions are read out (`EduGame.say`).
-- **Learn pages and quizzes** (the lessons that have them, and the reviews): everything works with Tab, Enter, and the arrow keys, and 1 to 4
+  words, and right and wrong answers are read out (`EduGame.say`).
+- **Clocks in the Learn pages:** their hands move with the arrow keys too, and the time under a clock is read out once the hand
+  rests. In a task, H, M, and S take a hand. A clock with Roman numerals is described with them ("points to IX"), since reading
+  them is the learner's job.
+- **Learn pages and quizzes:** everything works with Tab, Enter, and the arrow keys, and 1 to 4
   choose an answer. A new page or question moves the keyboard to its title or question. Every drawing has a description (timetables are real tables,
   with headings, and the map says which cities are light and which are dark), and
   the sliders say in words what they show. A digital clock's description says its time, since reading its digits aloud is what
   a sighted learner does too. Right and wrong answers have words, a border, and a line through, not only a colour.
 - **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough
   for it), so its numbers grow with it.
-- **Motion:** nothing moves by itself; the drawings change only when the learner moves a slider or presses a button.
+- **Motion:** nothing moves by itself; the drawings change only when the learner moves something or presses a button. In the lesson on
+  seconds, "Let it run" moves the thin hand once a second, and the same button stops it.
 - **Time:** there's no time limit. Feeling 10 seconds is only something to try: it isn't scored, and it can be skipped.
 - **Touch:** the hands can be dragged with a finger.
 

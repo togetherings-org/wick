@@ -48,22 +48,29 @@
   Each lesson has short **Learn** pages with something to look at or move, and a few tasks to try right there. They aren't
   scored, a wrong answer can be tried again, and **Show me** gives the answer. Then comes a **quiz** of ten new questions, and
   8 right passes the lesson. The page a learner reached is kept.
+- **Learn pages for lessons 5 to 9** (#22, #26), in English and French: 23 short pages on reading a clock with hands, each with a
+  clock to move or watch and two or three tasks to try, then the same quiz as before.
+- **Two new lessons and a review** finish the unit on analog clocks:
+  - **10. Seconds** (`seconds`): a third, thin hand, what comes after 59 seconds, reading all three hands, and setting the seconds.
+  - **11. Roman numerals** (`roman-numerals`): how the numbers work, up to 100, and then on a clock, where 4 is often IIII.
+  - **Review II: reading analog clocks** (`review-2`): ten questions, two or three of them with Roman numerals.
+- **Setting a clock is easier:** dragging the short hand goes from hour to hour, and no longer moves the long hand away from
+  where the learner put it.
 - **The third unit, Using time** (#26), in English and French, with Learn pages, practice, and a quiz in each lesson:
-  - **How long?** (`elapsed-time`) now teaches before it asks: counting round the clock, stopping at the o'clock, whole hours
-    first, what time it will be, and from one digital time to another. Its quiz asks about digital times too, and some clocks
-    have Roman numerals. Results from before are kept.
-  - **Timetables** (`timetables`): reading one, the next bus, how long to wait, stops and buses, and a school timetable.
-  - **Planning backwards** (`planning-backwards`): starting from the end, going back past the o'clock, adding up what's to be
-    done, leaving time to spare, and the last bus that gets you there.
-  - **Time around the world** (`time-zones`): day and night on a map learners can move, time zones, working out the time
+  - **12. How long?** (`elapsed-time`) now teaches before it asks: counting round the clock, stopping at the o'clock, whole
+    hours first, what time it will be, and from one digital time to another. Its quiz asks about digital times too, and some
+    clocks have Roman numerals. Results from before are kept.
+  - **13. Timetables** (`timetables`): reading one, the next bus, how long to wait, stops and buses, and a school timetable.
+  - **14. Planning backwards** (`planning-backwards`): starting from the end, going back past the o'clock, adding up what's to
+    be done, leaving time to spare, and the last bus that gets you there.
+  - **15. Time around the world** (`time-zones`): day and night on a map learners can move, time zones, working out the time
     somewhere else, UTC, and when it's already tomorrow.
-  - **Clock changes** (`clock-changes`): why some places move their clocks for summer, forward and back, where it's done, how
-    the time between two places changes, and the shorter and the longer night.
+  - **16. Clock changes** (`clock-changes`): why some places move their clocks for summer, forward and back, where it's done,
+    how the time between two places changes, and the shorter and the longer night.
   - **Review III: using time** (`review-3`): ten questions from all five.
-- **The six levels are now lessons 5 to 10,** in units called Reading analog clocks and Using time, and the game says
+- **The six levels are now lessons 5 to 9 and 12,** in units called Reading analog clocks and Using time, and the game says
   "lesson" where it said "level". Their ids, and so everyone's results, stay the same.
-- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Pictures for the
-  lessons and reviews still to be made wait in `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
+- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
 
 ## 0.1.1
 

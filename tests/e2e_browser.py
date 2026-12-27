@@ -8,10 +8,11 @@ Plays Wick Clocks in Chromium on Edugame Kit's test page (as a learning system, 
   * clock help switches off once a level is known, and Options can turn it back on
   * the game plays in French, the list of keys opens and holds the keyboard, nothing is wider than a phone
     (390 px), and the browser shows no errors or warnings
-  * the other levels with a clock play through in their own packages (quarters, five-minute steps, and any minute with
-    the hands moving a minute at a time), and a wrong answer is explained while clock help is on
-  * the lessons with Learn pages (lessons.js, using-time.js) open on their Learn pages, whose tasks can be tried again after a wrong answer and
-    shown, then their quiz; the review is a quiz, and says what to look at again; in English and French
+  * levels 3 to 6 play through in their own packages (quarters, five-minute steps, and any minute, with the
+    hands moving a minute at a time), and a wrong answer is explained while clock help is on
+  * the lessons (lessons.js, analog.js, using-time.js) open on their Learn pages, whose tasks can be tried again after a wrong answer and
+    shown, then their quiz; the reviews are quizzes, and say what to look at again; in English and French
+  * a clock's hands move in the Learn pages and tasks, with the keyboard and by dragging, the seconds too
   * a level's own package plays only that level, and the website's menu lists every level, each at its own page
 
     python -m tests.e2e_browser [--screenshots DIR]
@@ -20,6 +21,7 @@ Needs Edugame Kit (pip install git+https://github.com/togetherings-org/edugame-k
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -31,8 +33,6 @@ from tests.kolibri_play import SOLVE, do_task
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = projects.load(ROOT)
-LESSONS = ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm",
-           "elapsed-time", "timetables", "planning-backwards", "time-zones", "clock-changes")
 
 def words(code):
     with open(os.path.join(ROOT, "lang", "en.json"), encoding="utf-8") as f:
@@ -43,16 +43,24 @@ def words(code):
 
 
 def solve(game, level):
-    """The right answer to the question on screen (a time, or on the elapsed level a length of time to choose), found
+    """The right answer to the question on screen (a time), found
     from the hands and the prompt's words as the Kolibri play steps find it. Call it before moving a hand."""
     answer = game.evaluate(SOLVE % level)
     assert answer is not None, game.locator("#prompt").inner_text()
     return answer
 
 
+def to_round(game, level):
+    """Opens a level whose quiz is a round of reading and setting the clock, past its Learn pages."""
+    game.locator("button.level[data-level='%s']" % level).click()
+    game.locator("#learn:not([hidden])").wait_for()
+    game.locator("#learnSkip").click()
+    game.locator("#play:not([hidden])").wait_for()
+
+
 def shown_time(game):
     """The time on the clock, read from where the hour hand points."""
-    turn = game.locator(".clock .hand.hour").get_attribute("transform")
+    turn = game.locator("#clock .clock .hand.hour").get_attribute("transform")
     return round(float(turn.split("(")[1].rstrip(")")) * 2) % 720
 
 
@@ -90,12 +98,11 @@ def set_with_keys(page, game, target, page_keys=False):
 
 def drag_hand(page, game, hand, degrees):
     """Drags a hand round to `degrees` (clockwise from 12) with the mouse."""
-    import math
-    box = game.locator(".clock").bounding_box()
+    box = game.locator("#clock .clock").bounding_box()
     cx, cy, r = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, box["width"] / 2
     # where the hand's knob is now, then where it should go
     length = 84 / 125 * r if hand == "minute" else 52 / 125 * r
-    knob = game.locator(".clock .hand.%s .hand-knob" % hand).bounding_box()
+    knob = game.locator("#clock .clock .hand.%s .hand-knob" % hand).bounding_box()
     page.mouse.move(knob["x"] + knob["width"] / 2, knob["y"] + knob["height"] / 2)
     page.mouse.down()
     for step in range(1, 9):
@@ -114,17 +121,17 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name="", leve
         answer = solve(game, level)
         if kind == "read":
             if n in wrong:
-                pick = game.locator("button.choice:not([data-answer='%d'])" % answer).first
+                pick = game.locator("#choices button.choice:not([data-answer='%d'])" % answer).first
             else:
-                pick = game.locator("button.choice[data-answer='%d']" % answer)
+                pick = game.locator("#choices button.choice[data-answer='%d']" % answer)
             if n == 2 and n not in wrong:
                 number = pick.get_attribute("data-number")
                 page.keyboard.press(number)                 # 1 to 4 choose too
             else:
                 pick.click()
-            game.locator("button.choice.right[data-answer='%d']" % answer).wait_for()
+            game.locator("#choices button.choice.right[data-answer='%d']" % answer).wait_for()
             if n in wrong:
-                assert game.locator("button.choice.wrong").count() == 1
+                assert game.locator("#choices button.choice.wrong").count() == 1
         else:
             target = answer
             if n in wrong:
@@ -141,9 +148,9 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name="", leve
                 try:                                            # the right answer, drawn after the check
                     # Shown means not display: none. At 12:00 and 6:00 both dashed hands are straight up or down,
                     # zero-width lines that Playwright never counts as visible, so its own visibility check can't be used.
-                    game.locator(".clock .ghost").wait_for(state="attached", timeout=5000)
+                    game.locator("#clock .clock .ghost").wait_for(state="attached", timeout=5000)
                     game.wait_for_function(
-                        "() => { var g = document.querySelector('.clock .ghost'); return g && g.style.display !== 'none'; }",
+                        "() => { var g = document.querySelector('#clock .clock .ghost'); return g && g.style.display !== 'none'; }",
                         timeout=5000)
                 except Exception:
                     raise AssertionError("no dashed hands after a wrong setting: %r" % game.locator("body").evaluate(
@@ -172,8 +179,8 @@ def check_language(context, code, shots):
             page.screenshot(path=os.path.join(shots, "%s-levels.png" % code))
         assert game.locator("button.level").count() == 1
         assert game.locator("button.level.next[data-level=hours]").count() == 1
-        game.locator("button.level[data-level=hours]").click()
-        assert game.locator("#legend").is_visible() and game.locator(".clock.helping").count() == 1
+        to_round(game, "hours")
+        assert game.locator("#legend").is_visible() and game.locator("#clock .clock.helping").count() == 1
         play_round(page, game, code, wrong={0}, drag=True, shots=shots, name=code + "-hours")
         store, record = saved(page)
         assert store["cmi.core.lesson_status"] == "passed" and "cmi.core.score.raw" not in store, store
@@ -186,21 +193,21 @@ def check_language(context, code, shots):
         game.locator("#toLevels").click()
         assert game.locator("button.level.passed").count() == 1
         assert game.locator("button.level[data-level=hours] .help-note").count() == 1
-        game.locator("button.level[data-level=hours]").click()
-        assert game.locator(".clock.helping").count() == 0 and game.locator("#legend").is_hidden()
+        to_round(game, "hours")
+        assert game.locator("#clock .clock.helping").count() == 0 and game.locator("#legend").is_hidden()
 
         # Options: clock help "Always" brings it back at once
         game.locator(".eg-options-button").click()
         game.locator(".eg-card input[name=eg-opt-help][value=on]").check()
         game.locator(".eg-card .eg-primary").click()
-        assert game.locator(".clock.helping").count() == 1 and game.locator("#legend").is_visible()
+        assert game.locator("#clock .clock.helping").count() == 1 and game.locator("#legend").is_visible()
 
         # The list of keys holds the keyboard while it's open
         rows = testing.check_keys_list(page, where=game)
         assert any(r[1] == w["keys.t_choose"] for r in rows), rows    # a "read the clock" question
 
         # Text size (#10): at Largest the whole clock grows, so its numbers do too, and it still fits a phone.
-        width = "() => document.querySelector('.clock').getBoundingClientRect().width"
+        width = "() => document.querySelector('#clock .clock').getBoundingClientRect().width"
         normal = game.evaluate(width)
         game.evaluate("document.documentElement.style.fontSize = '137.5%'")
         assert game.evaluate(width) > normal * 1.3, "the clock doesn't grow with the Text size option"
@@ -229,8 +236,8 @@ def check_language(context, code, shots):
     try:
         page = context.new_page()
         game = open_game(page, base, code)
-        game.locator("button.level[data-level=half-hours]").click()
-        assert game.locator(".clock.helping").count() == 1                           # a new level: help is on
+        to_round(game, "half-hours")
+        assert game.locator("#clock .clock.helping").count() == 1                           # a new level: help is on
         play_round(page, game, code, wrong={0, 1, 2, 3}, shots=shots, name=code + "-half", level="half-hours")
         assert game.locator("#passText").inner_text() == w["not_passed"].replace("{pass}", "8")
         assert game.locator("#nextLevel").is_hidden()
@@ -249,15 +256,15 @@ def check_language(context, code, shots):
 
 
 def check_new_level(context, level, code, shots, page_keys=False):
-    """The other levels with a clock, each in its own package: one round with the first answer wrong (explained, with clock help
+    """Levels 3 to 6, each in its own package: one round with the first answer wrong (explained, with clock help
     on), then the rest right: passed with 9 and kept on the level's board."""
     server, base = testing.serve(ROOT, package=level)
     try:
         page = context.new_page()
         game = open_game(page, base, code)
         assert game.locator("button.level").count() == 1
-        game.locator("button.level[data-level='%s']" % level).click()
-        assert game.locator(".clock.helping").count() == 1
+        to_round(game, level)
+        assert game.locator("#clock .clock.helping").count() == 1
         game.locator("#play:not([hidden])").wait_for()
         play_round(page, game, code, wrong={0}, shots=shots, name="%s-%s" % (code, level), level=level,
                    page_keys=page_keys)
@@ -276,23 +283,23 @@ def check_explained(context, shots):
     try:
         page = context.new_page()
         game = open_game(page, base, "en")
-        game.locator("button.level[data-level='any-minute']").click()
+        to_round(game, "any-minute")
         game.locator("#play:not([hidden])").wait_for()
         for n in range(10):
             answer = solve(game, "any-minute")
             if n % 2 == 0 and answer % 5 and answer % 60 > 5:
                 # The long hand's words: small marks after a number, not the minutes (below 5 they're the same number)
-                label = game.locator(".clock").get_attribute("aria-label")
+                label = game.locator("#clock .clock").get_attribute("aria-label")
                 long_hand = label[label.index(words("en")["desc.minute_past"]["other"].split("{")[0]):]
                 assert "small mark" in long_hand and str(answer % 60) not in long_hand.rstrip(".").split(" "), label
-                game.locator("button.choice:not([data-answer='%d'])" % answer).first.click()
+                game.locator("#choices button.choice:not([data-answer='%d'])" % answer).first.click()
                 text = game.locator("#explain").inner_text()
                 assert "small mark" in text, text
                 if shots:
                     page.screenshot(path=os.path.join(shots, "en-any-minute-explained.png"))
                 break
             if n % 2 == 0:
-                game.locator("button.choice[data-answer='%d']" % answer).click()
+                game.locator("#choices button.choice[data-answer='%d']" % answer).click()
             else:
                 set_with_keys(page, game, answer, page_keys=True)
                 page.keyboard.press("Enter")
@@ -315,9 +322,8 @@ class Steps:
     def click(self, selector):
         self.game.locator(selector).click()
 
-    def press(self, *keys):
-        for key in keys:
-            self.game.page.keyboard.press(key)
+    def press(self, key):
+        self.game.page.keyboard.press(key)
 
 
 def wrong_choice(game, box):
@@ -373,11 +379,23 @@ def check_lesson(context, level, code, shots):
                 page.keyboard.press("ArrowRight")
                 assert slider.get_attribute("aria-valuetext") != before, before
             if game.locator("#learnFigure .fig-tick button").count():
-                shown = "() => [].map.call(document.querySelectorAll('#learnFigure svg'), e => e.getAttribute('aria-label')).join()"
-                before = game.evaluate(shown)
-                other = game.locator("#learnFigure .fig-tick button:not([aria-pressed=true])").first
-                other.click()
-                assert game.evaluate(shown) != before
+                label = ("[].map.call(document.querySelectorAll('#learnFigure svg'), (e) => e.getAttribute('aria-label')).join()"
+                         " + document.querySelector('#learnFigure').textContent")
+                before = game.evaluate(label)
+                game.locator("#learnFigure .fig-tick button:not([aria-pressed=true])").first.click()
+                game.wait_for_function("(before) => (%s) !== before" % label, arg=before, timeout=5000)
+                if game.evaluate("!!WickLessons.lesson('%s').pages[%d].figure.run" % (level, n)):      # it stops when told to
+                    game.locator("#learnFigure .fig-tick button").first.click()
+                    assert game.locator("#learnFigure .fig-tick button").first.inner_text() == w["run.start"]
+            hand = game.locator("#learnFigure .clock [role=slider]")
+            if hand.count():                                                   # a clock's hands move too, and its words with them
+                before = hand.last.get_attribute("aria-valuenow")
+                said = game.locator("#learnFigure .fig-said")
+                words_before = said.inner_text() if said.count() else None
+                hand.last.focus()
+                page.keyboard.press("ArrowRight")
+                assert hand.last.get_attribute("aria-valuenow") != before, before
+                assert words_before is None or said.inner_text() != words_before, words_before
             tasks = int(game.evaluate("WickLessons.lesson('%s').pages[%d].practice.length" % (level, n)))
             for k in range(tasks):
                 assert game.locator("#practiceShow").is_hidden() and game.locator("#practiceNext").is_hidden()
@@ -399,6 +417,10 @@ def check_lesson(context, level, code, shots):
             assert game.locator("#practiceDone").inner_text() == ""
             game.locator("#learnNext").click()
 
+        if not game.evaluate("!!WickLessons.lesson('%s').quiz" % level):       # its quiz is a round (check_new_level plays it)
+            assert game.locator("#clockArea").is_visible() and game.locator("#kind").text_content() == w["kind.read"]
+            page.close()
+            return
         # The quiz: 3 wrong is below the pass mark; 1 wrong passes, and is kept
         if shots:
             page.screenshot(path=os.path.join(shots, "%s-%s-quiz.png" % (code, level)), full_page=True)
@@ -416,9 +438,9 @@ def check_lesson(context, level, code, shots):
         assert record[level][0] == 9 and store["cmi.core.lesson_status"] == "passed", store
         if shots:
             page.screenshot(path=os.path.join(shots, "%s-%s-done.png" % (code, level)))
-        # Clock help is about the clock with hands: Options has it only in the lesson with one
+        # Clock help is about the clock with hands: Options has it only in the lessons with one
         game.locator(".eg-options-button").click()
-        assert game.locator(".eg-card input[name=eg-opt-help]").count() == (3 if level == "elapsed-time" else 0)
+        assert (game.locator(".eg-card input[name=eg-opt-help]").count() > 0) == (level in ("seconds", "roman-numerals", "elapsed-time"))
         page.keyboard.press("Escape")
         page.close()
 
@@ -446,10 +468,10 @@ def check_lesson(context, level, code, shots):
         server.shutdown()
 
 
-def check_review(context, level, code, shots):
+def check_review(context, code, shots, review="review-1"):
     """The review: only a quiz, with a star for its number, and what to look at again after a round that doesn't pass."""
     w = words(code)
-    server, base = testing.serve(ROOT, package=level)
+    server, base = testing.serve(ROOT, package=review)
     try:
         page = context.new_page()
         game = open_game(page, base, code)
@@ -460,12 +482,70 @@ def check_review(context, level, code, shots):
         assert game.locator("#lookAgain").inner_text().startswith(w["quiz.look_again"].split("{")[0])
         assert game.locator("#relearn").is_hidden()
         if shots:
-            page.screenshot(path=os.path.join(shots, "%s-%s-done.png" % (code, level)))
+            page.screenshot(path=os.path.join(shots, "%s-%s-done.png" % (code, review)))
         game.locator("#again").click()
         play_quiz(game)
         assert game.locator("#lookAgain").is_hidden()
         store, record = saved(page)
-        assert record[level][0] == 10 and store["cmi.core.lesson_status"] == "passed", store
+        assert record[review][0] == 10 and store["cmi.core.lesson_status"] == "passed", store
+        page.close()
+    finally:
+        server.shutdown()
+
+
+def check_hands(context, shots):
+    """Tasks that move a clock's hands: a wrong try can be tried again in practice, with the keyboard still on the hand;
+    in a quiz the right answer is drawn in dashes. Dragging the short hand leaves the minutes alone."""
+    server, base = testing.serve(ROOT, package="quarter-hours")
+    try:
+        page = context.new_page()
+        game = open_game(page, base, "en")
+        game.locator("button.level").click()
+        for _ in range(4):
+            game.locator("#learnNext").click()
+        box = game.locator("#practiceTask")
+        assert box.get_attribute("data-kind") == "hands"
+        page.keyboard.press("m")
+        page.keyboard.press("ArrowRight")
+        page.keyboard.press("Enter")                                               # hours away from the answer: wrong
+        assert game.locator("#practiceFeedback").inner_text() == words("en")["practice.try_again"]
+        assert game.evaluate("document.activeElement.getAttribute('data-hand')") == "minute"
+        time = "+document.querySelector('.task-hands').getAttribute('data-time')"
+        before = game.evaluate(time)
+        clock = game.locator(".task-hands .clock")
+        clock.scroll_into_view_if_needed()
+        area = clock.bounding_box()
+        away = math.radians(before % 60 * 6 + 180)             # near the middle, away from the long hand: the short hand
+        for go, turn in ((page.mouse.down, 0), (page.mouse.up, math.pi / 2)):
+            page.mouse.move(area["x"] + area["width"] / 2 + 35 * math.sin(away + turn), area["y"] + area["height"] / 2 - 35 * math.cos(away + turn))
+            go()
+        assert game.evaluate(time) != before and (game.evaluate(time) - before) % 60 == 0, (before, game.evaluate(time))
+        game.locator("#practiceShow").click()
+        assert game.evaluate(time) == int(box.get_attribute("data-answer"))
+        page.close()
+    finally:
+        server.shutdown()
+    server, base = testing.serve(ROOT, package="seconds")
+    try:
+        page = context.new_page()
+        game = open_game(page, base, "en")
+        game.locator("button.level").click()
+        game.locator("#learnSkip").click()
+        for _ in range(10):
+            if game.locator("#task").get_attribute("data-kind") == "hands":
+                page.keyboard.press("s")
+                want = int(game.locator("#task").get_attribute("data-answer"))
+                page.keyboard.press("ArrowRight" if want != 1 else "ArrowLeft")
+                page.keyboard.press("Enter")
+                assert "dashed hand" in game.locator("#feedback").inner_text()
+                assert game.locator("#task .ghost-second").evaluate("(e) => e.style.display") == ""
+                if shots:
+                    page.screenshot(path=os.path.join(shots, "en-seconds-wrong.png"))
+                break
+            do_task(Steps(game))
+            game.locator("#next").click()
+        else:
+            raise AssertionError("no question set the thin hand")
         page.close()
     finally:
         server.shutdown()
@@ -516,7 +596,7 @@ def check_site(browser, shots):
             page.wait_for_url("**/en/")
             items = page.locator(".eg-menu-item")
             items.first.wait_for()
-            assert items.count() == 16, items.count()                               # every level
+            assert items.count() == 19, items.count()                               # every level
             page.locator("[data-eg=get] h2:has-text('Download Wick Clocks')").wait_for()
             if shots:
                 page.screenshot(path=os.path.join(shots, "site-menu-%s.png" % scheme), full_page=True)
@@ -545,7 +625,7 @@ def check_site(browser, shots):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots")
-    parser.add_argument("--only", choices=["lessons"], help="only the lessons with Learn pages, and the reviews")
+    parser.add_argument("--only", choices=["lessons"], help="only the Learn pages, quizzes of tasks, and reviews")
     args = parser.parse_args()
     if args.screenshots:
         os.makedirs(args.screenshots, exist_ok=True)
@@ -557,12 +637,16 @@ def main():
             check_language(context, code, args.screenshots)
             print("%s: OK" % code)
         for code in GAME.languages:
-            for level in LESSONS:
+            for level in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "hours", "half-hours",
+                          "quarter-hours", "five-minutes", "any-minute", "seconds", "roman-numerals", "elapsed-time", "timetables",
+                          "planning-backwards", "time-zones", "clock-changes"):
                 check_lesson(context, level, code, args.screenshots)
                 print("%s (%s): OK" % (level, code))
-            for level in ("review-1", "review-3"):
-                check_review(context, level, code, args.screenshots)
-                print("%s (%s): OK" % (level, code))
+            for review in ("review-1", "review-2", "review-3"):
+                check_review(context, code, args.screenshots, review)
+                print("%s (%s): OK" % (review, code))
+        check_hands(context, args.screenshots)
+        print("hands: OK")
         if args.only == "lessons":
             browser.close()
             sys.exit("\n".join(errors) if errors else 0)

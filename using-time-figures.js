@@ -1,5 +1,5 @@
 /* The drawings in the "Using time" lessons (using-time.js). figures.js says how a drawing works; this adds to it:
-     {type: "clock", time: 180, start: 180, numerals: "roman"}  a clock with hands. With `start`, the time gone by since
+     {type: "passing", time: 200, start: 180}                a clock with hands, and how much time has gone by
      {type: "jumps", stops: [835, 860], as: "24", back: true}   times, and how long from each to the next
      {type: "table", caption, head, rows}                       a timetable, or another table: its cells are words
      {type: "both", parts: [...]}                               drawings one under the other
@@ -9,7 +9,15 @@
      {type: "daylight"}                                         how long it's light in summer and in winter */
 (function () {
   "use strict";
-  var F = window.WickFigures, L = window.WickLessons, U = window.WickUsingTime, make = F.make;
+  var F = window.WickFigures, L = window.WickLessons, U = window.WickUsingTime;
+
+  function make(tag, cls, parent, words) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (words !== undefined) e.textContent = words;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
 
   // The land, one unit to a degree, from 180 degrees west and 80 degrees north. From Natural Earth (public domain),
   // made simpler, with no borders. The map is flat, with every hour's difference 15 units wide.
@@ -32,15 +40,12 @@
 
   // ---- A clock with hands ---------------------------------------------------------------------------
 
-  function clock(holder, f, tr) {
-    var c = WickClock.make(make("div", "clock-holder fig-clock", holder), { words: tr, numerals: f.numerals });
-    c.help(F.help());
+  function passing(holder, f, tr) {
+    var c = WickClock.make(make("div", "fig-clock", holder), { words: tr });
+    c.help(true);
+    c.since(f.start);
     c.set(f.time);
-    // Shaded from where the time started, not from 12: here the question is how long, not what part of the hour
-    c.since(f.start === undefined ? f.time : f.start);
-    if (f.start !== undefined) {
-      make("p", "fig-said", holder, tr("fig.gone_by", { time: gone(f, tr) }));
-    }
+    make("p", "fig-said", holder, tr("fig.gone_by", { time: gone(f, tr) }));
   }
   function gone(f, tr) { return L.text({ minutes: (f.time - f.start + 720) % 720 }, tr); }
 
@@ -120,7 +125,10 @@
         ? tr("fig.map_place", { city: tr("city." + c), degrees: Math.abs(at[1]), side: tr(at[1] < 0 ? "fig.west" : "fig.east") })
         : tr(isLight(c, f.time) ? "fig.map_light" : "fig.map_dark", { city: tr("city." + c) }));
     });
-    var s = F.svg(holder, "fig-map", "0 0 360 136", inside, label.join(" "));
+    var s = make("div", "fig-svg fig-map", holder);
+    // The markup is all from this file and using-time.js's numbers, never words from anywhere else.
+    s.innerHTML = '<svg viewBox="0 0 360 136" role="img" focusable="false">' + inside + "</svg>";
+    s.firstChild.setAttribute("aria-label", label.join(" "));
     [].forEach.call(s.querySelectorAll("text"), function (e, i) { e.textContent = tr("city." + f.cities[i]); });
     if (!f.clocks) return;
     var list = make("ul", "fig-cities", holder);
@@ -172,13 +180,42 @@
     });
   }
 
-  F.add({ clock: clock, jumps: jumps, table: table, both: both, buses: buses, map: map, shift: shift, seasons: seasons, daylight: daylight }, {
-    clock: ["fig.move_clock", 180, 240, 5, "time", gone],
-    buses: ["fig.move_clock", 570, 665, 5, "now", function (f, tr) { return L.sayTime(f.now, "24", tr) + ", " + tr("fig.next_bus") + " " + L.sayTime(next(f), "24", tr); }],
-    map: ["fig.move_day", 0, 1425, 15, "time", function (f, tr) {
-      return L.sayTime(f.time, "24", tr) + " UTC. " + f.cities.map(function (c) {
-        return f.clocks ? tr("city." + c) + " " + local(f, c, tr) + "." : tr(isLight(c, f.time) ? "fig.map_light" : "fig.map_dark", { city: tr("city." + c) });
-      }).join(" ");
-    }]
-  });
+  // ---- Adding them, with a slider for those the learner can move ------------------------------------------------------------
+
+  /** slider: [the word for it, smallest, largest, step, the figure's part it is, what it says]. It's there with `play`. What
+      the learner does is kept on the figure, so it's drawn the same in another language. */
+  function add(type, draw, slider) {
+    F.add(type, function (holder, figure, tr) {
+      var box = make("div", "fig fig-type-" + type, holder);
+      draw(box, figure, tr, figure);
+      if (!figure.play) return;
+      var label = make("label", "fig-slider", holder);
+      make("span", null, label, tr(slider[0]));
+      var input = make("input", null, label);
+      input.type = "range"; input.min = slider[1]; input.max = slider[2]; input.step = slider[3]; input.value = figure[slider[4]];
+      function words() { input.setAttribute("aria-valuetext", slider[5](figure, tr)); }
+      words();
+      input.addEventListener("input", function () {
+        figure[slider[4]] = Number(input.value);
+        box.textContent = "";
+        draw(box, figure, tr, figure);
+        words();
+      });
+    });
+  }
+  add("passing", passing, ["fig.move_clock", 180, 240, 5, "time", gone]);
+  add("jumps", jumps);
+  add("table", table);
+  add("both", both);
+  add("buses", buses, ["fig.move_clock", 570, 665, 5, "now", function (f, tr) {
+    return L.sayTime(f.now, "24", tr) + ", " + tr("fig.next_bus") + " " + L.sayTime(next(f), "24", tr);
+  }]);
+  add("map", map, ["fig.move_day", 0, 1425, 15, "time", function (f, tr) {
+    return L.sayTime(f.time, "24", tr) + " UTC. " + f.cities.map(function (c) {
+      return f.clocks ? tr("city." + c) + " " + local(f, c, tr) + "." : tr(isLight(c, f.time) ? "fig.map_light" : "fig.map_dark", { city: tr("city." + c) });
+    }).join(" ");
+  }]);
+  add("shift", shift);
+  add("seasons", seasons);
+  add("daylight", daylight);
 })();

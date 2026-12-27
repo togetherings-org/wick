@@ -27,13 +27,14 @@ assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }), Object.keys(
 assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }),
   ["measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "review-1",
    "hours", "half-hours", "quarter-hours", "five-minutes", "any-minute",
+   "seconds", "roman-numerals", "review-2",
    "elapsed-time", "timetables", "planning-backwards", "time-zones", "clock-changes", "review-3"]);
 // Each level is its own package, named after its board
 assert.deepStrictEqual(game.packages.map(function (p) { return p.config.level; }), T.LEVELS.map(function (l) { return l.id; }));
 assert.strictEqual(game.scoring.fields[0].max, T.QUESTIONS);
 
 // Lessons are numbered in order, and reviews have no number
-assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.number; }), [1, 2, 3, 4, null, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, null]);
+assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.number; }), [1, 2, 3, 4, null, 5, 6, 7, 8, 9, 10, 11, null, 12, 13, 14, 15, 16, null]);
 // The rest is about the levels with a clock with hands (tests/lessons_test.js has the others)
 var CLOCKS = T.LEVELS.filter(function (l) { return !l.lesson; });
 
@@ -54,6 +55,16 @@ assert.strictEqual(T.dragTo(T.at(12, 20), "minute", 330), T.at(11, 55));
 // The hour hand: the minutes follow where it points
 assert.strictEqual(T.dragTo(0, "hour", 135), T.at(4, 30));
 assert.strictEqual(T.dragTo(0, "hour", 90), T.at(3, 0));
+// ... unless it goes from hour to hour: then the minutes stay, and the nearest place for the hand wins
+assert.strictEqual(T.dragTo(T.at(12, 0), "hour", 135, 5, true), T.at(5, 0));
+assert.strictEqual(T.dragTo(T.at(12, 0), "hour", 128, 5, true), T.at(4, 0));
+assert.strictEqual(T.dragTo(T.at(12, 45), "hour", 141, 15, true), T.at(4, 45));
+assert.strictEqual(T.dragTo(T.at(3, 45), "hour", 20, 15, true), T.at(12, 45));
+assert.strictEqual(T.dragTo(T.at(3, 10), "hour", 359, 5, true), T.at(12, 10));
+// Roman numerals, and the clock faces' own 4
+assert.deepStrictEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(T.roman), ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]);
+assert.deepStrictEqual([14, 24, 39, 40, 44, 49, 90, 99, 100].map(T.roman), ["XIV", "XXIV", "XXXIX", "XL", "XLIV", "XLIX", "XC", "XCIX", "C"]);
+assert.deepStrictEqual([T.numeral(4), T.numeral(4, "roman"), T.numeral(4, "roman4"), T.numeral(9, "roman4")], ["4", "IV", "IIII", "IX"]);
 // Arrow keys
 assert.strictEqual(T.step(T.at(12, 55), "minute", 1), T.at(1, 0));
 assert.strictEqual(T.step(T.at(12, 0), "minute", -1), T.at(11, 55));

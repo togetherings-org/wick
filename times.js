@@ -15,8 +15,8 @@
   // Each level's id is also its scoreboard (board) and must never change once learners have played.
   // "groups" are sets of minute positions, and "weights" how many of a round's ten questions come from each;
   // "snap" is the step the hands move in while setting the clock (minutes).
-  // Levels with `lesson` have their pages and questions in lessons.js and using-time.js instead. Ones with `clock` too
-  // show a clock with hands, so they have clock help. A review has no number.
+  // Levels with `lesson` have a quiz of tasks in place of a round (lessons.js, analog.js, and
+  // using-time.js), and those with `hands` too show a clock with hands. Every level but a review opens on Learn pages. A review has no number.
   var LEVELS = [
     { id: "measuring-time", name: "level.measuring_time", about: "level.measuring_time_about", lesson: true },
     { id: "digital-clocks", name: "level.digital_clocks", about: "level.digital_clocks_about", lesson: true },
@@ -31,12 +31,15 @@
       groups: [[0, 15, 30, 45], OTHER_FIVES], weights: [3, 7], snap: 5 },
     { id: "any-minute", name: "level.any_minute", about: "level.any_minute_about",
       groups: [FIVES, NOT_FIVES], weights: [2, 8], snap: 1 },
-    { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about", lesson: true, clock: true },
+    { id: "seconds", name: "level.seconds", about: "level.seconds_about", lesson: true, hands: true },
+    { id: "roman-numerals", name: "level.roman_numerals", about: "level.roman_numerals_about", lesson: true, hands: true },
+    { id: "review-2", name: "level.review_2", about: "level.review_2_about", lesson: true, hands: true, review: true },
+    { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about", lesson: true, hands: true },
     { id: "timetables", name: "level.timetables", about: "level.timetables_about", lesson: true },
     { id: "planning-backwards", name: "level.planning_backwards", about: "level.planning_backwards_about", lesson: true },
     { id: "time-zones", name: "level.time_zones", about: "level.time_zones_about", lesson: true },
     { id: "clock-changes", name: "level.clock_changes", about: "level.clock_changes_about", lesson: true },
-    { id: "review-3", name: "level.review_3", about: "level.review_3_about", lesson: true, review: true, clock: true }
+    { id: "review-3", name: "level.review_3", about: "level.review_3_about", lesson: true, hands: true, review: true }
   ];
   var number = 0;
   LEVELS.forEach(function (lv) {
@@ -92,6 +95,21 @@
     if (!h) return tr("minutes", { n: m });
     if (!m) return tr("hours", { n: h });
     return tr("duration.both", { hours: tr("hours", { n: h }), minutes: tr("minutes", { n: m }) });
+  }
+
+  /** A number in Roman numerals (1 to 399). */
+  function roman(n) {
+    var out = "";
+    [[100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(function (x) {
+      while (n >= x[0]) { out += x[1]; n -= x[0]; }
+    });
+    return out;
+  }
+
+  /** An hour as a clock face writes it: "arabic" (4), "roman" (IV), or "roman4" (IIII, as many clocks do). */
+  function numeral(h, style) {
+    if (!style || style === "arabic") return String(h);
+    return h === 4 && style === "roman4" ? "IIII" : roman(h);
   }
 
   /** The time as a digital clock shows it: "4:30" in English. */
@@ -202,10 +220,12 @@
   }
 
   /** Where to put a hand dragged to `degrees` (clockwise from 12), starting from time t, in steps of
-      `snap` minutes (the level's). The minute hand carries the hour on when it passes 12, as on a real clock. */
-  function dragTo(t, hand, degrees, snap) {
+      `snap` minutes (the level's). The minute hand carries the hour on when it passes 12, as on a real clock. With
+      `whole`, the hour hand goes from hour to hour and the minutes stay as they are, so it can't undo the long hand. */
+  function dragTo(t, hand, degrees, snap, whole) {
     snap = snap || SNAP;
     var a = ((degrees % 360) + 360) % 360;
+    if (hand === "hour" && whole) return wrap(Math.round((a * 2 - minuteOf(t)) / 60) * 60 + minuteOf(t));
     if (hand === "hour") return wrap(Math.round(a * 2 / snap) * snap);
     var m = Math.round(a / 6 / snap) * snap % 60, diff = m - minuteOf(t);
     if (diff > 30) diff -= 60;
@@ -235,7 +255,7 @@
   var api = {
     LEVELS: LEVELS, QUESTIONS: QUESTIONS, PASS: PASS, KNOWN: KNOWN, SNAP: SNAP,
     level: level, wrap: wrap, hourOf: hourOf, minuteOf: minuteOf, nextHour: nextHour, at: at,
-    angles: angles, phrase: phrase, duration: duration, digital: digital, round: round, choices: choices,
+    angles: angles, roman: roman, numeral: numeral, phrase: phrase, duration: duration, digital: digital, round: round, choices: choices,
     durationChoices: durationChoices, timesOf: timesOf, start: start, dragTo: dragTo, step: step, explain: explain
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

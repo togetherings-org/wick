@@ -1,8 +1,8 @@
 /* Wick Clocks: the levels (players see "lessons"), a round of questions, and the results.
 
-   Lessons (lessons.js, using-time.js) open on their Learn pages (learn.js), and their round is a quiz
-   of tasks (tasks.js). A review opens on its quiz. The rest of this comment is about the levels that are
-   only a round with the clock.
+   Every lesson opens on its Learn pages (learn.js; what they say is in lessons.js, analog.js, and using-time.js). A
+   level with `lesson` has a quiz of tasks (tasks.js), and a review opens on its quiz. The rest of this comment is about
+   the levels whose quiz is a round of reading and setting the clock.
 
    Each level is a scoreboard of its own (its id is the board). A round is ten questions, taking
    turns to read the clock (choose the time it shows) and to set it (move the hands to a time).
@@ -34,11 +34,12 @@
   }
 
   var L = window.WickLessons;
-  var task = WickTasks.make($("task"), { words: t, onanswer: function (ok, value) { question().chosen = value; answer(ok); } });
-  WickFigures.help = function () { return learning || helpOn(current.id); };     // Learn pages always have clock help
+  var task = WickTasks.make($("task"), { words: t, help: function () { return helpOn(current.id); },
+    onanswer: function (ok, value) { question().chosen = value; answer(ok); } });
   var learning = false, pages = {};      // the Learn page the learner is on, and the page reached in each lesson
   var learn = WickLearn.make({
     words: t,
+    help: function () { return EduGame.option("help") !== "off"; },
     onquiz: function (id) { startRound(id); },
     onpage: function (id, page) {
       if (pages[id] === page) return;
@@ -50,7 +51,7 @@
   var clock = WickClock.make($("clock"), { words: t, onenter: function () { check(); } });
 
   // Clock help is about the clock with hands, so a package without one doesn't have the option.
-  if (!only || !T.level(only).lesson || T.level(only).clock) EduGame.addOption({
+  if (!only || handsOn(T.level(only))) EduGame.addOption({
     key: "help", label: "option.help", "default": "auto", keep: "learner",
     choices: [
       { value: "auto", label: "option.help_auto" },
@@ -65,13 +66,15 @@
     learning = name === "learn";
   }
 
+  /** Whether a level has a clock with hands (and so clock help). */
+  function handsOn(lv) { return !lv.lesson || !!lv.hands; }
   function known(id) { return !!(results[id] && results[id].right >= T.KNOWN); }
   function passed(id) { return !!(results[id] && results[id].right >= T.PASS); }
 
   function helpOn(id) {
     var choice = EduGame.option("help");
     if (choice === "on") return true;
-    if (choice === "off") return false;
+    if (choice === "off" || T.level(id).review) return false;      // a review is without help, unless it's always on
     return !known(id);
   }
 
@@ -111,7 +114,7 @@
       ];
       if (passed(lv.id)) parts.push(["badge done-badge", t("passed_badge")]);
       else if (lv.id === next) parts.push(["badge next-badge", t("next_badge")]);
-      if ((!lv.lesson || lv.clock) && EduGame.option("help") === "auto" && known(lv.id)) parts.push(["help-note", t("help_off_known")]);
+      if (handsOn(lv) && !lv.review && EduGame.option("help") === "auto" && known(lv.id)) parts.push(["help-note", t("help_off_known")]);
       parts.forEach(function (p) {
         var s = document.createElement("span");
         s.className = p[0];
@@ -136,7 +139,7 @@
   /** Opens a level: a lesson's Learn pages (where the learner was, or its first page), or a round. */
   function startLevel(id, again) {
     var lv = T.level(id);
-    if (!lv.lesson || lv.review) { startRound(id); return; }
+    if (!L.lesson(id) || lv.review) { startRound(id); return; }
     current = lv;
     screen("learn");
     learn.open(id, again || passed(id) ? 0 : pages[id]);
@@ -146,6 +149,7 @@
     current = T.level(id);
     snap = current.snap || T.SNAP;
     clock.snap(snap);
+    clock.whole(true);
     EduGame.start({ board: id }).then(function () {
       questions = current.lesson ? L.quiz(id) : T.round(id);
       index = 0;
@@ -208,6 +212,7 @@
     $("kind").textContent = t("quiz.kind");
     $("prompt").textContent = L.text(q.prompt, t);
     $("subject").textContent = L.text(q.subject, t);
+    $("subject").className = "subject" + (q.big ? " big" : "");
     $("choices").hidden = $("setting").hidden = true;
     task.show(q);
     // For tests, and play steps: what the right answer is
@@ -277,8 +282,9 @@
   function taskFeedback(q, ok) {
     $("feedback").className = "feedback " + (ok ? "good" : "bad");
     $("feedback").textContent = ok ? t("right") : t("quiz.wrong") + (q.kind === "set"
-      ? " " + t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) }) : q.kind === "hands"
-      ? " " + t("quiz.dashed", { time: L.text({ time: q.answer, as: "hands" }, t) }) : "");
+      ? " " + t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) }) : "");
+    if (!ok && q.kind === "hands") $("feedback").textContent = q.second ? t("wrong.set_second", { seconds: t("seconds", { n: q.answer }) })
+      : t("wrong.set", { time: phrase(q.answer) });
     $("explain").textContent = ok ? "" : L.text(q.explain, t);
   }
 
@@ -316,7 +322,7 @@
     $("lookAgain").hidden = !look.length;
     $("lookAgain").textContent = look.length ? L.text({ w: "quiz.look_again",
       v: { lessons: look.map(function (lv) { return lv.number + ". " + t(lv.name); }).join("; ") } }, t) : "";
-    $("relearn").hidden = !current.lesson || !!current.review;
+    $("relearn").hidden = !L.lesson(current.id) || !!current.review;
     $("result").textContent = t("result", { right: lastResult.right, total: T.QUESTIONS, time: clockTime(lastResult.seconds) });
     $("passText").textContent = lastResult.passed ? t("passed") : t("not_passed", { pass: T.PASS });
     $("newBest").hidden = !lastResult.newBest || !lastResult.passed;
@@ -351,17 +357,29 @@
     return m ? Number(m[1]) : 0;
   }
 
-  /** The clock whose hands the keys take: the round's, or the one in a lesson's task. */
-  function hands() { return learning ? learn : current.lesson ? task : clock; }
-
   EduGame.addKeys({
     id: "learn", title: "keys.learn", hint: "keys.hint_read",
-    when: function () { return learning || (playing && !!current.lesson); },
+    when: function () { return !movingHands() && (learning || (playing && !!current.lesson)); },
     keys: [
       { keys: ["1", "2", "3", "4"], label: "keys.k_choose", does: "keys.t_choose",
         when: function () { return learning ? learn.choosing() : !answered && question().kind === "choose"; },
         run: function (e) { (learning ? learn : task).pick(digit(e) - 1); } },
       { keys: ["Enter"], label: "keys.k_next", does: "keys.t_press", hint: false },
+      { help: true }
+    ]
+  });
+  // A task that moves a clock's hands, in a Learn page or a quiz
+  function movingHands() { return learning ? learn.moving() : playing && !!current.lesson && !answered && question().kind === "hands"; }
+  function takeHand(which) { return function () { (learning ? learn : task).focusHand(which); }; }
+  EduGame.addKeys({
+    id: "hands", title: "keys.set", hint: "keys.hint_set", when: movingHands,
+    keys: [
+      { keys: ["h"], label: "keys.k_hour", does: "keys.t_hour", run: takeHand("hour") },
+      { keys: ["m"], label: "keys.k_minute", does: "keys.t_minute", run: takeHand("minute") },
+      { keys: ["s"], label: "keys.k_second", does: "keys.t_second", hint: false, run: takeHand("second") },
+      { keys: ["ArrowLeft", "ArrowRight"], label: "keys.k_arrows", does: "keys.t_arrows", hint: false },
+      { keys: ["PageUp", "PageDown"], label: "keys.k_page", does: "keys.t_page", hint: false },
+      { keys: ["Enter"], label: "keys.k_check", does: "keys.t_check", hint: false },
       { help: true }
     ]
   });
@@ -377,14 +395,14 @@
   });
   EduGame.addKeys({
     id: "set", title: "keys.set", hint: "keys.hint_set",
-    when: function () { return learning ? learn.hands() : playing && (current.lesson ? question().kind === "hands" : question().kind === "set"); },
+    when: function () { return playing && question().kind === "set"; },
     keys: [
-      { keys: ["h"], label: "keys.k_hour", does: "keys.t_hour", when: function () { return learning || !answered; },
-        run: function () { hands().focusHand("hour"); } },
-      { keys: ["m"], label: "keys.k_minute", does: "keys.t_minute", when: function () { return learning || !answered; },
-        run: function () { hands().focusHand("minute"); } },
+      { keys: ["h"], label: "keys.k_hour", does: "keys.t_hour", when: function () { return !answered; },
+        run: function () { clock.focusHand("hour"); } },
+      { keys: ["m"], label: "keys.k_minute", does: "keys.t_minute", when: function () { return !answered; },
+        run: function () { clock.focusHand("minute"); } },
       { keys: ["ArrowLeft", "ArrowRight"], label: "keys.k_arrows", does: "keys.t_arrows", hint: false,
-        when: function () { return learning || !answered; } },
+        when: function () { return !answered; } },
       { keys: ["PageUp", "PageDown"], label: "keys.k_page", does: "keys.t_page", hint: false,
         when: function () { return !answered && snap < 5; } },
       { keys: ["Enter"], label: "keys.k_check", does: "keys.t_check", hint: false },
@@ -416,6 +434,7 @@
   EduGame.on("optionchange", function (e) {
     if (e.key !== "help") return;
     if (playing) { showQuestion(); if (answered && redoFeedback) redoFeedback(); }
+    else if (learning) learn.redraw();
     else if ($("done").hidden) showLevels();
   });
 })();

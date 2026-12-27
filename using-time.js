@@ -8,8 +8,10 @@
 (function (root) {
   "use strict";
   var L = typeof module !== "undefined" && module.exports ? require("./lessons.js") : root.WickLessons;
-  var k = L.kit, w = k.w, at = k.at, between = k.between, one = k.one, shuffle = k.shuffle, choose = k.choose, times = k.times,
-    numbers = k.numbers, setClock = k.setClock, T = k.T;
+  var T = typeof module !== "undefined" && module.exports ? require("./times.js") : root.WickTimes;
+  if (typeof module !== "undefined" && module.exports) require("./analog.js");      // its lessons come first
+  var w = L.words, at = L.at, between = L.between, one = L.one, shuffle = L.shuffle, choose = L.choose, times = L.times,
+    numbers = L.numbers, setClock = L.setClock;
 
   function long(m) { return { minutes: m }; }
   /** Lengths of time to choose from, the right one first: up to four, shortest first. */
@@ -21,26 +23,26 @@
   function table(caption, head, rows) { return { type: "table", caption: caption, head: head, rows: rows }; }
 
   // ---- How long? --------------------------------------------------------------------------------
-  // On a clock with hands, times are times.js's: minutes after 12:00, 0 to 719.
+  // On a clock with hands, times are times.js's: minutes after 12:00, 0 to 719, as in analog.js.
 
   // A few clocks have Roman numerals, for practice with both.
-  function numerals(rnd) { return rnd() < .3 ? "roman" : undefined; }
+  function numerals(rnd) { return rnd() < .3 ? one(rnd, ["roman", "roman4"]) : undefined; }
   function start(rnd, minutes) { return T.at(between(rnd, 1, 12), one(rnd, minutes)); }
   function howlong(rnd, from, d) {
     var to = T.wrap(from + d);
-    return choose(w("ask.howlong", { time: at(to, "hands") }), lengths([d].concat(shuffle(rnd, T.durationChoices(d, rnd).map(Number)))), String(d),
-      onward(from, d), { figure: { type: "clock", time: from, numerals: numerals(rnd) } });
+    return choose(w("ask.howlong", { time: at(to, "phrase") }), lengths([d].concat(shuffle(rnd, T.durationChoices(d, rnd).map(Number)))), String(d),
+      onward(from, d), { figure: { type: "clock", time: from, since: from, numerals: numerals(rnd) } });
   }
   /** Why it's that long: counting on to the next o'clock, over any whole hours, and then the minutes. */
   function onward(from, d) {
-    var to = T.wrap(from + d), a = 60 - T.minuteOf(from), v = { from: at(from, "hands"), to: at(to, "hands"), all: long(d) };
+    var to = T.wrap(from + d), a = 60 - T.minuteOf(from), v = { from: at(from, "phrase"), to: at(to, "phrase"), all: long(d) };
     if (d % 60 === 0) { v.n = d / 60; return w("why.long_hours", v); }
     if (d > 60) {
-      v.on = at(T.wrap(from + d - d % 60), "hands"); v.hours = long(d - d % 60); v.rest = long(d % 60);
+      v.on = at(T.wrap(from + d - d % 60), "phrase"); v.hours = long(d - d % 60); v.rest = long(d % 60);
       return w("why.long_over", v);
     }
     if (d <= a) return w("why.long_same", v);
-    v.o = at(T.wrap(from + a), "hands"); v.a = long(a); v.b = long(d - a);
+    v.o = at(T.wrap(from + a), "phrase"); v.a = long(a); v.b = long(d - a);
     return w("why.long_cross", v);
   }
 
@@ -170,7 +172,7 @@
     longer: function (rnd) { return howlong(rnd, start(rnd, [0, 5, 10, 15, 20, 30, 40]), one(rnd, [60, 65, 70, 75, 80, 90, 120, 135, 150])); },
     later: function (rnd) {
       var from = start(rnd, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]), d = one(rnd, [10, 15, 20, 25, 30, 40, 45, 60, 75, 90]);
-      return { kind: "hands", from: from, answer: T.wrap(from + d), numerals: numerals(rnd), prompt: w("ask.later", { d: long(d) }),
+      return { kind: "hands", snap: 5, since: true, from: from, answer: T.wrap(from + d), numerals: numerals(rnd), prompt: w("ask.later", { d: long(d) }),
         explain: onward(from, d), figure: null, subject: null, choices: null };
     },
     between: function (rnd) {
@@ -273,7 +275,7 @@
         sun = (utc + CITIES[c][1] * 4 + 1440) % 1440;       // the time by the sun, which the map's light goes by
       } while (day ? sun < 480 || sun > 960 : sun > 240 && sun < 1200);
       return choose(w("ask.daynight", { city: city(c) }), [{ value: "day", text: w("sky.day") }, { value: "night", text: w("sky.night") }], day ? "day" : "night",
-        w(day ? "why.day" : "why.night", { city: city(c) }), { figure: { type: "map", time: utc, cities: [c] } });
+        w(day ? "why.city_day" : "why.city_night", { city: city(c) }), { figure: { type: "map", time: utc, cities: [c] } });
     },
     ahead: function (rnd) {
       var p = two(rnd, 3, 14), later = p.d > 0 ? p.b : p.a, sooner = p.d > 0 ? p.a : p.b;
@@ -309,12 +311,12 @@
     idea: function (rnd) { return fact(rnd, "idea", ["why", "how", "standard", "near"]); },
     where: function (rnd) { return fact(rnd, "where", ["everyone", "south", "check"]); },
     change: function (rnd) {
-      var t = between(rnd, 1, 22) * 60 + k.someMinutes(rnd), on = rnd() < .5, right = t + (on ? 60 : -60);
+      var t = between(rnd, 1, 22) * 60 + L.someMinutes(rnd), on = rnd() < .5, right = t + (on ? 60 : -60);
       return choose(w(on ? "ask.change_on" : "ask.change_back", { time: at(t, "24") }), times(rnd, [right, t + (on ? -60 : 60), t, L.wrap(t + (on ? 120 : -120))], "24"), String(right),
         w(on ? "why.change_on" : "why.change_back", { time: at(t, "24"), then: at(right, "24") }), { figure: { type: "digital", time: t, as: "24" } });
     },
     setchange: function (rnd) {
-      var t = between(rnd, 1, 22) * 60 + k.someMinutes(rnd), on = rnd() < .5, right = t + (on ? 60 : -60);
+      var t = between(rnd, 1, 22) * 60 + L.someMinutes(rnd), on = rnd() < .5, right = t + (on ? 60 : -60);
       var q = setClock(rnd, right, "24", w(on ? "ask.setchange_on" : "ask.setchange_back"), w(on ? "why.change_on" : "why.change_back", { time: at(t, "24"), then: at(right, "24") }));
       q.from = t;                                       // the clock as it was before the change
       return q;
@@ -337,12 +339,12 @@
   function from_(s) { return w("from." + s); }
   function sign(n) { return (n < 0 ? "\u2212" : "+") + Math.abs(n); }
 
-  L.add([
+  L.add({ make: MAKE, lessons: [
     { id: "elapsed-time",
       pages: [
-        { id: "round", figure: { type: "clock", time: 200, start: 180, play: true }, practice: ["howlong", "howlong"] },
-        { id: "onto", figure: { type: "jumps", as: "hands", stops: [220, 240, 255] }, practice: ["cross", "cross"] },
-        { id: "hours", figure: { type: "jumps", as: "hands", stops: [150, 210, 270, 285] }, practice: ["longer", "longer"] },
+        { id: "round", figure: { type: "passing", time: 200, start: 180, play: true }, practice: ["howlong", "howlong"] },
+        { id: "onto", figure: { type: "jumps", as: "phrase", stops: [220, 240, 255] }, practice: ["cross", "cross"] },
+        { id: "hours", figure: { type: "jumps", as: "phrase", stops: [150, 210, 270, 285] }, practice: ["longer", "longer"] },
         { id: "later", figure: null, practice: ["later", "later"] },
         { id: "between", figure: { type: "jumps", as: "24", stops: [690, 750, 780] }, practice: ["between", "between"] }
       ],
@@ -389,7 +391,7 @@
       quiz: { idea: 2, where: 2, change: 1, setchange: 1, season: 2, night: 2 } },
     { id: "review-3", review: true,
       quiz: { cross: 1, later: 1, nextbus: 1, ride: 1, backpast: 1, steps: 1, zone: 1, otherday: 1, setchange: 1, season: 1 } }
-  ], MAKE);
+  ] });
 
   var api = { CITIES: CITIES, DAYS: DAYS, sign: sign };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
