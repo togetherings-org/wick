@@ -78,9 +78,7 @@ def play_lesson(game, id):
             game.check(game.wait_for("!document.getElementById('practiceNext').hidden"), "the practice task was right")
             if game.js("document.getElementById('practiceDone').textContent") == "":
                 game.click("#practiceNext")
-        for _ in range(10):
-            if not game.js("document.getElementById('play').hidden"):
-                break
+        for _ in range(game.js("WickLessons.lesson('%s').pages.length" % id)):      # the last page's button starts the quiz
             game.click("#learnNext")
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the quiz started")
     for _ in range(10):
