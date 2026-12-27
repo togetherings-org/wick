@@ -16,7 +16,13 @@
   // "groups" are sets of minute positions, and "weights" how many of a round's ten questions come from each;
   // "snap" is the step the hands move in while setting the clock (minutes). An "elapsed" level asks how long
   // from one time to another, and what time it will be later, instead of reading and setting.
+  // Levels with `lesson` don't use this clock: their pages and questions are in lessons.js. A review has no number.
   var LEVELS = [
+    { id: "measuring-time", name: "level.measuring_time", about: "level.measuring_time_about", lesson: true },
+    { id: "digital-clocks", name: "level.digital_clocks", about: "level.digital_clocks_about", lesson: true },
+    { id: "24-hour-clock", name: "level.24_hour_clock", about: "level.24_hour_clock_about", lesson: true },
+    { id: "am-and-pm", name: "level.am_and_pm", about: "level.am_and_pm_about", lesson: true },
+    { id: "review-1", name: "level.review_1", about: "level.review_1_about", lesson: true, review: true },
     { id: "hours", name: "level.hours", about: "level.hours_about", groups: [[0]], weights: [1], snap: 5 },
     { id: "half-hours", name: "level.half_hours", about: "level.half_hours_about", groups: [[0], [30]], weights: [2, 3], snap: 5 },
     { id: "quarter-hours", name: "level.quarter_hours", about: "level.quarter_hours_about",
@@ -28,7 +34,11 @@
     { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about",
       groups: [FIVES], weights: [1], snap: 5, elapsed: true }
   ];
-  LEVELS.forEach(function (lv) {   // every minute position the level asks about
+  var number = 0;
+  LEVELS.forEach(function (lv) {
+    lv.number = lv.review ? null : (number += 1);
+    if (lv.lesson) return;
+    // every minute position the level asks about
     lv.minutes = [].concat.apply([], lv.groups).sort(function (a, b) { return a - b; });
   });
 

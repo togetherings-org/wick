@@ -18,6 +18,8 @@
     "boards": {
       "label": "board_label",
       "names": {
+        "measuring-time": "level.measuring_time", "digital-clocks": "level.digital_clocks", "24-hour-clock": "level.24_hour_clock",
+        "am-and-pm": "level.am_and_pm", "review-1": "level.review_1",
         "hours": "level.hours", "half-hours": "level.half_hours", "quarter-hours": "level.quarter_hours",
         "five-minutes": "level.five_minutes", "any-minute": "level.any_minute", "elapsed-time": "level.elapsed_time"
       },
@@ -26,12 +28,17 @@
     "grade": { "field": "right", "full": 10, "zero": 0 }
   },
   "packages": [
-    { "id": "hours", "icon_wide": "art/wide/hours.svg", "title": "level.hours", "description": "level.hours_about", "config": { "level": "hours" } },
-    { "id": "half-hours", "icon_wide": "art/wide/half-hours.svg", "title": "level.half_hours", "description": "level.half_hours_about", "config": { "level": "half-hours" } },
-    { "id": "quarter-hours", "icon_wide": "art/wide/quarter-hours.svg", "title": "level.quarter_hours", "description": "level.quarter_hours_about", "config": { "level": "quarter-hours" } },
-    { "id": "five-minutes", "icon_wide": "art/wide/five-minutes.svg", "title": "level.five_minutes", "description": "level.five_minutes_about", "config": { "level": "five-minutes" } },
-    { "id": "any-minute", "icon_wide": "art/wide/any-minute.svg", "title": "level.any_minute", "description": "level.any_minute_about", "config": { "level": "any-minute" } },
-    { "id": "elapsed-time", "icon_wide": "art/wide/elapsed-time.svg", "title": "level.elapsed_time", "description": "level.elapsed_time_about", "config": { "level": "elapsed-time" } }
+    { "id": "measuring-time", "icon_wide": "art/wide/measuring-time.svg", "title": "level.measuring_time", "description": "level.measuring_time_about", "config": { "level": "measuring-time", "menu": { "group": "intro" } } },
+    { "id": "digital-clocks", "icon_wide": "art/wide/digital-clocks.svg", "title": "level.digital_clocks", "description": "level.digital_clocks_about", "config": { "level": "digital-clocks", "menu": { "group": "intro" } } },
+    { "id": "24-hour-clock", "icon_wide": "art/wide/24-hour-clock.svg", "title": "level.24_hour_clock", "description": "level.24_hour_clock_about", "config": { "level": "24-hour-clock", "menu": { "group": "intro" } } },
+    { "id": "am-and-pm", "icon_wide": "art/wide/am-and-pm.svg", "title": "level.am_and_pm", "description": "level.am_and_pm_about", "config": { "level": "am-and-pm", "menu": { "group": "intro" } } },
+    { "id": "review-1", "icon_wide": "art/wide/review-1.svg", "title": "level.review_1", "description": "level.review_1_about", "config": { "level": "review-1", "menu": { "group": "intro", "review": true } } },
+    { "id": "hours", "icon_wide": "art/wide/hours.svg", "title": "level.hours", "description": "level.hours_about", "config": { "level": "hours", "menu": { "group": "reading" } } },
+    { "id": "half-hours", "icon_wide": "art/wide/half-hours.svg", "title": "level.half_hours", "description": "level.half_hours_about", "config": { "level": "half-hours", "menu": { "group": "reading" } } },
+    { "id": "quarter-hours", "icon_wide": "art/wide/quarter-hours.svg", "title": "level.quarter_hours", "description": "level.quarter_hours_about", "config": { "level": "quarter-hours", "menu": { "group": "reading" } } },
+    { "id": "five-minutes", "icon_wide": "art/wide/five-minutes.svg", "title": "level.five_minutes", "description": "level.five_minutes_about", "config": { "level": "five-minutes", "menu": { "group": "reading" } } },
+    { "id": "any-minute", "icon_wide": "art/wide/any-minute.svg", "title": "level.any_minute", "description": "level.any_minute_about", "config": { "level": "any-minute", "menu": { "group": "reading" } } },
+    { "id": "elapsed-time", "icon_wide": "art/wide/elapsed-time.svg", "title": "level.elapsed_time", "description": "level.elapsed_time_about", "config": { "level": "elapsed-time", "menu": { "group": "using" } } }
   ],
   "pages": { "menu": { "page": "menu.html", "files": ["menu/*"] } },
   "exclude": [

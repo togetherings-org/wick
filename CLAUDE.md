@@ -5,18 +5,23 @@
 - The game folder is the repository's top folder; `exclude` in `edugame.json` keeps docs and tests out of the zip.
 - Plain JavaScript (ES5 style, no libraries, no build step). `times.js` has no drawing and runs in Node for tests.
 - **Level ids are scoreboards** (`hours`, `half-hours`): never change one once learners have played. A new level
-  goes in `LEVELS` in `times.js`, in `scoring.boards.names` in `edugame.json`, and gets `level.*` words.
+  goes in `LEVELS` in `times.js`, in the lesson plan's order, in `scoring.boards.names` in `edugame.json`, and gets `level.*` words.
 - A time is minutes after 12:00 (0 to 719), and **12 o'clock is 0**: never test a time for truth (`if (time)`).
 - Every five minutes has its own words (`time.0` to `time.55`); other minutes are built from `time.past`, `time.to`,
   `hours`, and `minutes`. Every time a level asks about needs words in every language: `tests/times_test.js` checks.
 - A level's `snap` is the hands' step while setting the clock; the elapsed level asks about `DURATIONS`.
+- **Lessons without a clock with hands** (`lesson: true` in `LEVELS`: lessons 1 to 4, and the review) are in `lessons.js`:
+  their Learn pages, the tasks to practise on each page, and how many of each kind their quiz asks. It has no drawing, and
+  `tests/lessons_test.js` checks every kind of task in every language. `figures.js` draws, `tasks.js` runs one task,
+  `learn.js` runs the Learn pages, and `game.js` runs the quiz. A time there is minutes after **midnight** (0 to 1439).
+  Everything a quiz asks is practised on a page first. Players see "lesson", never "level".
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.
 - **Wide pictures** (`art/wide/`, and `art/planned/` for lessons not made yet) are drawn by `python tools/pictures.py`:
   never edit them by hand, and show the owner before changing how they look. docs/PICTURES.md has the rules (the pictures
   look north, so the sun rises on the right and sets on the left). The lesson plan is issue #26.
-- Every update: add a CHANGELOG entry, run `node tests/times_test.js`, `python tools/pictures.py --check`,
+- Every update: add a CHANGELOG entry, run `node tests/times_test.js`, `node tests/lessons_test.js`, `python tools/pictures.py --check`,
   `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
   `tests/kolibri_play.py` in a real Kolibri and on the Edugame Hub games page (`game.where` says which).
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.

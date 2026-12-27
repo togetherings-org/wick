@@ -31,7 +31,7 @@ jobs:
     name: Kit
     uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.11.0
     with:
-      tests: node tests/times_test.js && python tools/pictures.py --check      # times and their words; the lessons' pictures
+      tests: node tests/times_test.js && node tests/lessons_test.js && python tools/pictures.py --check      # times and their words; the lessons' pictures
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # both levels, in English and French
       games-page: true                     # also play it on the Edugame Hub games page
     #   each-language: true                # also one zip per language (for games in several languages)

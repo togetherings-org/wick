@@ -1,0 +1,101 @@
+/* The Learn pages, the tasks, and their drawings (figures.js). The page's own colours are in style.css. */
+.learn-text { text-align: start; max-width: 32rem; margin: 0 auto .5rem; }
+.learn-text p { margin: .4rem 0; }
+#learnTitle { margin-top: .6rem; }
+.practice { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: .8rem; margin: 1rem 0; }
+.practice .kind { margin: 0; }
+.practice-prompt { font-size: 1.15rem; font-weight: 600; margin: .4rem 0; }
+.practice-prompt:focus { outline: none; }
+.practice .feedback:empty, .practice .explain:empty, .practice .small-text:empty { display: none; }
+.subject { font-size: 1.15rem; margin: .2rem auto .6rem; padding: .5rem .8rem; border-inline-start: 4px solid var(--accent); background: var(--bg);
+  display: table; text-align: start; }
+.learn-buttons { justify-content: space-between; }
+.learn-buttons #learnNext { margin-inline-start: auto; }
+
+/* Tasks */
+button.choice.task-c, .task-choices button.choice { align-items: center; justify-content: center; min-height: 3rem; }
+.choices.one-column { grid-template-columns: 1fr; }
+.task-choices .words { font-size: 1.1rem; }
+.task-order button.choice { flex-direction: row; justify-content: flex-start; gap: .8rem; text-align: start; }
+.task-order .place { flex: none; width: 2rem; height: 2rem; border: 2px dashed var(--edge); border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; }
+.task-order .placed .place, .task-order .right .place { background: var(--accent); border: 2px solid var(--accent); color: var(--on-accent); }
+.task-check { margin-top: .4rem; }
+button:disabled.task-check { opacity: .55; }
+.task-set { max-width: 17rem; margin: .5rem auto; }
+.task-turns { display: grid; grid-template-columns: 1.9fr 1fr 1fr; gap: .4rem; padding: 0 9%; }
+.task-turns button.turn { min-width: 0; padding: .3rem 0; font-size: 1.4rem; line-height: 1.2; font-weight: 700; min-height: 2.75rem; }
+.task-took:empty { display: none; }
+.practice .task-took { display: none; }
+
+/* Drawings */
+.fig { margin: .4rem auto; }
+.fig-svg { margin: 0 auto; }
+.fig-svg svg { display: block; width: 100%; height: auto; }
+.fig-glass { width: 7.5rem; }
+.fig-candle { width: 8.5rem; }
+.fig-sundial { width: min(78vw, 17rem); }
+.fig-digital { width: 14rem; max-width: 100%; }
+.fig-digital-half { width: 16.4rem; }
+.fig-day { width: 100%; max-width: 30rem; }
+.fig-scale { width: 100%; max-width: 24rem; }
+.fig-pair { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: .4rem 0; }
+.fig-pair .fig-svg { margin: 0; }
+.fig-pair .fig-digital { width: min(11.5rem, calc(46% - .3rem)); }
+.fig-pair .fig-digital-half { width: min(13.5rem, calc(54% - .3rem)); }
+.fig-pair-same .fig-digital { width: min(12.5rem, calc(50% - .3rem)); }
+.fig-pair .fig-digital:only-child { width: 13rem; }
+.fig-turns { font-size: 1.7rem; line-height: 1.2; color: var(--accent); }
+.fig-turn { margin: 0 .15rem; }
+.fig-said { font-size: 1.2rem; font-weight: 600; margin: .2rem 0; }
+.fig-slider { display: block; max-width: 28rem; margin: .4rem auto; font-weight: 600; }
+.fig-slider input { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.fig-slider input:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.fig-tick { margin: .4rem 0; }
+.fig-units { list-style: none; margin: .5rem auto; padding: 0; display: grid; gap: .4rem; max-width: 22rem; }
+.fig-units li { display: grid; grid-template-columns: 2.4rem 1fr 1.5rem 1.2rem 4.5rem; align-items: baseline; gap: .3rem; background: var(--card); border: 2px solid var(--line);
+  border-radius: 10px; padding: .3rem .8rem; text-align: start; }
+.fig-units b { font-size: 1.3rem; text-align: end; }
+.fig-units i { font-style: normal; text-align: center; }
+
+.f-metal { fill: #c96f41; stroke: #391812; stroke-width: 3; }
+.f-ring { fill: none; stroke: #c96f41; stroke-width: 5; }
+.f-wood { fill: #7d3a20; stroke: #391812; stroke-width: 4; }
+.f-screen { fill: #1a0f0b; stroke: #391812; stroke-width: 3; }
+.f-on { fill: #ffb53d; }
+.f-off { fill: #33200f; }
+.f-half { font: 700 19px system-ui, sans-serif; text-anchor: middle; }
+.f-half.f-off { fill: #6b4a2c; }
+.f-glass { fill: #dcebe9; }
+.f-line { fill: none; stroke: #391812; stroke-width: 3.5; stroke-linejoin: round; }
+.f-sand { fill: #e5a52f; }
+.f-wax { fill: #fbeed6; stroke: #391812; stroke-width: 3; stroke-linejoin: round; }
+.f-band { stroke: #b5541c; stroke-width: 3; }
+.f-burnt { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.f-wick { stroke: #5a3416; stroke-width: 2.5; stroke-linecap: round; }
+.f-flame { fill: #f08a24; }
+.f-flame-in { fill: #ffe08a; }
+.f-stone { fill: #a99a86; stroke: #391812; stroke-width: 3; }
+.f-stone-in { fill: #efe4d2; }
+.f-mark { stroke: #391812; stroke-width: 2.5; }
+.f-num { font: 700 12.5px system-ui, sans-serif; fill: #391812; text-anchor: middle; dominant-baseline: central; }
+.f-shadow { fill: #4a3a30; opacity: .78; }
+.f-stick { fill: #c96f41; stroke: #391812; stroke-width: 2.5; }
+.f-sun { fill: #f5a81c; stroke: #a85e00; stroke-width: 1.5; }
+.f-sun-glow { fill: #f5a81c; opacity: .25; }
+.f-sky-night { stop-color: #10283a; }
+.f-sky-dawn { stop-color: #e8945a; }
+.f-sky-day { stop-color: #6db8d6; }
+.f-star, .f-moon { fill: #fff3d6; }
+.f-tick { stroke: var(--text); stroke-width: 2; }
+.f-hour { font: 600 13px system-ui, sans-serif; fill: var(--text); text-anchor: middle; }
+.f-pointer { fill: var(--accent); }
+.f-half-line { stroke: #391812; stroke-width: 2; stroke-dasharray: 5 4; }
+.f-half-name { font: 700 14px system-ui, sans-serif; fill: #fff; stroke: #10283a; stroke-width: 3px; paint-order: stroke; text-anchor: middle; }
+.f-bar-0 { fill: #0072b2; } .f-bar-1 { fill: #b5541c; } .f-bar-2 { fill: #009e73; }
+.f-row { font: 600 14px system-ui, sans-serif; fill: var(--text); text-anchor: end; }
+
+@media (max-width: 420px) {
+  .practice { padding: .6rem; }
+  .practice-prompt { font-size: 1.08rem; }
+}
