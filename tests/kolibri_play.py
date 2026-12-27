@@ -9,7 +9,7 @@ the first visit should finish the game, to check Kolibri counts it as done.
 """
 
 # The time on the clock, read from where the hour hand points (as a learner reads the hands).
-SHOWN = ("Math.round(parseFloat(document.querySelector('.clock .hand.hour')"
+SHOWN = ("Math.round(parseFloat(document.querySelector('#clock .hand.hour')"
          ".getAttribute('transform').split('(')[1]) * 2) % 720")
 # The right answer to the question on screen, found as a learner would: from the hands and the prompt's words. A
 # "read" question's answer is the time on the clock (or, on the elapsed level, how long from it to the time in the
@@ -34,7 +34,7 @@ def level(game):
     return getattr(game, "package", None) or "hours"
 
 
-# The lessons without a clock with hands (lessons.js): the right answer is on the task's element, as data-answer.
+# The lessons with a quiz of tasks (lessons.js, analog.js), and every practice task: the right answer is on the task's element, as data-answer.
 # Which of a digital clock's buttons to press next, or null when it shows the answer.
 TURN = """(function (box) {
   var now = +box.querySelector('.task-set').getAttribute('data-time'), want = +box.getAttribute('data-answer');
@@ -62,24 +62,42 @@ def do_task(game, box="#task"):
                 break
             game.click("%s button[data-turn='%s']" % (box, turn))
         game.click(box + " .task-check")
+    elif kind == "hands":                             # take each hand with its key, and turn it with the arrows
+        time = "+document.querySelector('%s .task-hands').getAttribute('data-time')" % box
+        want = int(answer)
+        if game.js("document.querySelector('%s .clock').classList.contains('only-second')" % box):
+            turns = [("s", 60, lambda t: t == want)]
+        else:
+            turns = [("m", 60, lambda t: t % 60 == want % 60), ("h", 12, lambda t: t == want)]
+        for key, most, there in turns:
+            game.press(key)
+            for _ in range(most):
+                if there(game.js(time)):
+                    break
+                game.press("ArrowRight")
+        game.click(box + " .task-check")
     else:                                             # feel some seconds: start, then stop
         game.click(box + " .task-feel")
         game.click(box + " .task-feel")
 
 
+def play_pages(game, id):
+    """A lesson's Learn pages, with the first page's tasks tried, on to its quiz."""
+    game.check(game.wait_for("!document.getElementById('learn').hidden"), "the Learn pages opened")
+    for _ in range(2):
+        do_task(game, "#practiceTask")
+        game.check(game.wait_for("!document.getElementById('practiceNext').hidden"), "the practice task was right")
+        if game.js("document.getElementById('practiceDone').textContent") == "":
+            game.click("#practiceNext")
+    for _ in range(game.js("WickLessons.lesson('%s').pages.length" % id)):      # the last page's button starts the quiz
+        game.click("#learnNext")
+
+
 def play_lesson(game, id):
-    """A lesson's Learn pages, with the first page's tasks tried, then its quiz, every answer right."""
-    review = id.startswith("review")
+    """A lesson's Learn pages, then its quiz of tasks, every answer right."""
     game.click("button.level[data-level='%s']" % id)
-    if not review:
-        game.check(game.wait_for("!document.getElementById('learn').hidden"), "the Learn pages opened")
-        for _ in range(2):
-            do_task(game, "#practiceTask")
-            game.check(game.wait_for("!document.getElementById('practiceNext').hidden"), "the practice task was right")
-            if game.js("document.getElementById('practiceDone').textContent") == "":
-                game.click("#practiceNext")
-        for _ in range(game.js("WickLessons.lesson('%s').pages.length" % id)):      # the last page's button starts the quiz
-            game.click("#learnNext")
+    if not id.startswith("review"):
+        play_pages(game, id)
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the quiz started")
     for _ in range(10):
         do_task(game)
@@ -88,7 +106,7 @@ def play_lesson(game, id):
 
 
 def is_lesson(id):
-    return id in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm") or id.startswith("review")
+    return id in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "seconds", "roman-numerals") or id.startswith("review")
 
 
 def first_visit(game):
@@ -98,12 +116,14 @@ def first_visit(game):
         return
     # The zip's level, every answer right: read the clock by choosing, set it with the keys.
     game.click("button.level[data-level='%s']" % level(game))
+    if level(game) != "elapsed-time":
+        play_pages(game, level(game))
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the round started")
     for n in range(10):
         answer = game.js(SOLVE % level(game))
         game.check(answer is not None, "found the answer to: %s" % game.text("#prompt"))
         if n % 2 == 0:
-            game.click("button.choice[data-answer='%d']" % answer)
+            game.click("#choices button.choice[data-answer='%d']" % answer)
         else:
             target = answer
             game.press("m")

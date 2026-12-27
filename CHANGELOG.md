@@ -48,7 +48,15 @@
   Each lesson has short **Learn** pages with something to look at or move, and a few tasks to try right there. They aren't
   scored, a wrong answer can be tried again, and **Show me** gives the answer. Then comes a **quiz** of ten new questions, and
   8 right passes the lesson. The page a learner reached is kept.
-- **The six levels are now lessons 5 to 10,** in units called Reading analog clocks and Using time, and the game says
+- **Learn pages for lessons 5 to 9** (#22, #26), in English and French: 23 short pages on reading a clock with hands, each with a
+  clock to move or watch and two or three tasks to try, then the same quiz as before.
+- **Two new lessons and a review** finish the unit on analog clocks:
+  - **10. Seconds** (`seconds`): a third, thin hand, what comes after 59 seconds, reading all three hands, and setting the seconds.
+  - **11. Roman numerals** (`roman-numerals`): how the numbers work, up to 100, and then on a clock, where 4 is often IIII.
+  - **Review II: reading analog clocks** (`review-2`): ten questions, two or three of them with Roman numerals.
+- **Setting a clock is easier:** dragging the short hand goes from hour to hour, and no longer moves the long hand away from
+  where the learner put it. (How long? works as it did.)
+- **The six levels are now lessons 5 to 9 and 12,** in units called Reading analog clocks and Using time, and the game says
   "lesson" where it said "level". Their ids, and so everyone's results, stay the same.
 - **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Pictures for the
   lessons and reviews still to be made wait in `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).

@@ -200,9 +200,13 @@
     day: ["fig.move_day", 0, 1425, 15, "time"]
   };
 
+  // Figures from another file, which run themselves: add("clock", function (holder, figure, tr) {})
+  var MORE = {};
+
   function draw(holder, figure, tr) {
     holder.textContent = "";
     if (!figure) return;
+    if (MORE[figure.type]) { MORE[figure.type](holder, figure, tr); return; }
     var f = {}, k;
     for (k in figure) if (Object.prototype.hasOwnProperty.call(figure, k)) f[k] = figure[k];
     var box = make("div", "fig fig-type-" + f.type, holder), said = null;
@@ -246,5 +250,5 @@
     again();
   }
 
-  window.WickFigures = { draw: draw };
+  window.WickFigures = { draw: draw, add: function (type, fn) { MORE[type] = fn; } };
 })();

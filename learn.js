@@ -11,7 +11,7 @@
   function make(opts) {
     var tr = opts.words, lesson = null, page = 0, index = 0, current = null, seen = {}, feedback = null, finished = false;
     var figure = null;                         // this page's figure, kept while the page is open
-    var tasks = WickTasks.make($("practiceTask"), { words: tr, onanswer: answered });
+    var tasks = WickTasks.make($("practiceTask"), { words: tr, onanswer: answered, help: opts.help });
 
     function here() { return lesson.pages[page]; }
 
@@ -74,6 +74,7 @@
       $("practicePrompt").textContent = L.text(current.prompt, tr);
       $("practiceSubject").textContent = L.text(current.subject, tr);
       $("practiceSubject").hidden = !current.subject;
+      $("practiceSubject").className = "subject" + (current.big ? " big" : "");
       tasks.show(current, { retry: true });
       // For tests, and play steps: what the right answer is
       $("practiceTask").setAttribute("data-kind", current.kind);
@@ -124,7 +125,8 @@
     });
     $("learnSkip").addEventListener("click", function () { opts.onquiz(lesson.id); });
 
-    return { open: open, redraw: draw, pick: function (i) { tasks.pick(i); },
+    return { open: open, redraw: draw, pick: function (i) { tasks.pick(i); }, focusHand: function (which) { tasks.focusHand(which); },
+      moving: function () { return !!current && current.kind === "hands" && !(current.state && current.state.done); },
       choosing: function () { return !!current && current.kind === "choose" && !(current.state && current.state.done); } };
   }
 
