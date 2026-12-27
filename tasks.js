@@ -2,7 +2,8 @@
    digital clock, or feel how long some seconds are.
 
    var task = WickTasks.make(element, {words: EduGame.t, onanswer: function (right) {}, help: function () {}});
-   help says whether clocks with hands have clock help.
+   help says whether clocks with hands have clock help. stand: a function that gives the element for what a task is about (its
+   drawing, or the clock to set), when that isn't in the task's box, or null.
    task.show(aTask, {retry: true});   // retry: a wrong answer can be tried again (practice); without it, one try (a quiz)
    task.reveal();                     // show the right answer
    task.pick(0);                      // choose the first answer, for the number keys
@@ -12,7 +13,7 @@
   var L = window.WickLessons;
 
   function make(box, opts) {
-    var tr = opts.words, task = null, retry = false;
+    var tr = opts.words, task = null, retry = false, stand = null;      // stand: that element, for this task
 
     function el(tag, cls, parent, words) {
       var e = document.createElement(tag);
@@ -40,7 +41,7 @@
 
     function choices() {
       var s = task.state, row = el("div", "choices task-choices", box);
-      if (task.choices.length === 3 || task.choices.some(function (c) { return say(c.text).length > 22; })) row.className += " one-column";
+      row.className += (task.choices.length === 3 ? " three" : task.choices.length === 4 ? " four" : "") + (task.choices.some(function (c) { return say(c.text).length > 22; }) ? " long" : "");
       task.choices.forEach(function (c, i) {
         var b = button("choice", row, "", function () { pick(i); });
         el("span", "words", b, say(c.text));
@@ -65,8 +66,8 @@
 
     function order(focus) {
       var s = task.state, picked = s.done ? task.answer : s.picked;
-      el("p", "muted small-text", box, tr("order.hint"));
-      var row = el("div", "choices task-choices one-column task-order", box);
+      el("p", "hint", box, tr("order.hint"));
+      var row = el("div", "choices task-choices long task-order", box);
       task.choices.forEach(function (c) {
         var place = picked.indexOf(c.value);
         var b = button("choice" + (s.done ? " right" : place >= 0 ? " placed" : ""), row, "", function () {
@@ -82,7 +83,7 @@
         if (focus === c.value) b.focus();
       });
       if (!s.done) {
-        var check = button("task-check", box, tr("check"), function () { answered(s.picked.slice()); });
+        var check = button("task-check main", box, tr("check"), function () { answered(s.picked.slice()); });
         check.disabled = s.picked.length < task.choices.length;
       }
     }
@@ -90,13 +91,13 @@
     // ---- Set a digital clock ------------------------------------------------------------------------
 
     function setting(focus) {
-      var s = task.state, wrap = el("div", "task-set", box);
+      var s = task.state, wrap = el("div", "task-set", stand || box);
       wrap.setAttribute("data-time", String(s.time));      // for tests, and play steps
       var parts = [["hour", "turn.hour"], ["tens", "turn.tens"], ["ones", "turn.ones"]];
       function row(by, sign, key) {
         var r = el("div", "task-turns", wrap);
         parts.forEach(function (p) {
-          var b = button("small turn turn-" + p[0], r, sign, function () {
+          var b = button("turn turn-" + p[0], r, sign, function () {
             s.time = L.turn(s.time, p[0], by, task.as);
             draw(p[0] + by);
             EduGame.say(L.sayTime(s.time, task.as, tr));
@@ -110,14 +111,14 @@
       row(1, "+", "turn.up");
       WickFigures.draw(el("div", null, wrap), { type: "digital", time: s.time, as: task.as }, tr);
       row(-1, "−", "turn.down");
-      if (!s.done) button("task-check", box, tr("check"), function () { answered(s.time); });
+      if (!s.done) button("task-check main", box, tr("check"), function () { answered(s.time); });
     }
 
     // ---- Move a clock's hands ---------------------------------------------------------------------------
 
     var clock = null;
     function hands(focus) {
-      var s = task.state, holder = el("div", "task-hands", box), check;
+      var s = task.state, holder = el("div", "task-hands", stand || box), check;
       function note() { holder.setAttribute("data-time", String(s.time)); }     // for tests, and play steps
       function done() { answered(s.time); }
       clock = WickClock.make(holder, { words: tr, numerals: task.numerals, ring: task.ring, onenter: done,
@@ -133,8 +134,8 @@
         return;
       }
       clock.interactive(task.second ? "second" : true);
-      el("p", "muted small-text", box, tr(task.second ? "hint.second" : "set_hint"));
-      check = button("task-check", box, tr("check"), done);
+      el("p", "hint", box, tr(task.second ? "hint.second" : "set_hint"));
+      check = button("task-check main", box, tr("check"), done);
       if (focus === "check") check.focus();
       else if (focus) clock.focusHand(focus);
     }
@@ -168,14 +169,17 @@
 
     function draw(focus) {
       // Trying again keeps the keyboard where it was
-      var on = document.activeElement, hand = on && box.contains(on) && task && task.kind === "hands"
+      var on = document.activeElement, hand = on && (box.contains(on) || (stand && stand.contains(on))) && task && task.kind === "hands"
         ? on.getAttribute("data-hand") || "check" : null;
       box.textContent = "";
+      if (stand) stand.textContent = "";
       clock = null;
       if (!task) return;
+      box.classList.toggle("with-figure", !!task.figure && !stand && task.kind === "choose");
       if (task.figure) {
         if (task.figure.type === "clock") task.figure.off = !helping();
-        WickFigures.draw(el("div", null, box), task.figure, tr);
+        if (stand && task.figure.type !== "clock") WickFigures.draw(stand, task.figure, tr);
+        else WickFigures.draw(el("div", null, box), task.figure, tr, stand);
       }
       if (task.kind === "choose") choices();
       else if (task.kind === "order") order(focus);
@@ -187,6 +191,7 @@
     return {
       show: function (t, o) {
         task = t;
+        stand = opts.stand ? opts.stand(t) : null;
         retry = !!(o && o.retry);
         if (task && !task.state) task.state = { tried: [], picked: [], time: task.from, done: false };
         draw();

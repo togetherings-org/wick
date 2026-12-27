@@ -7,6 +7,29 @@
   "icon": "icon.svg",
   "icon_wide": "art/wide.svg",
   "color": "#b5541c",
+  "fonts": { "text": "atkinson", "credits": ["Caprasimo (The Caprasimo Project Authors)"] },
+  "look": {
+    "style": "bold",
+    "colors": {
+      "light": {
+        "page": "#1c4350", "on_page": "#fff3dc", "ring": "#e0955f", "paper": "#fffaf0", "card": "#fffaf0", "ink": "#391812", "title": "#391812",
+        "quiet": "#6a4a3c", "edge": "#391812", "plain": ["#fffdf6", "#fffdf6"], "next": ["#f7b487", "#e58d58"], "on_next": "#391812", "head": ["#173a46", "#173a46"], "head_edge": "#e0955f",
+        "done": ["#e7f2c2", "#e7f2c2"], "done_edge": "#391812", "hover": "#ffe9b8", "on_hover": "#391812", "tag": "#391812", "on_tag": "#fff3dc",
+        "right": "#dcefb4", "on_right": "#23501f", "wrong": "#f7d3c8", "on_wrong": "#8f1f16"
+      },
+      "dark": {
+        "page": "#0b1a22", "on_page": "#fff3dc", "ring": "#e0955f", "paper": "#2b1a13", "card": "#2b1a13", "ink": "#fdebcf", "title": "#fdebcf",
+        "quiet": "#cdb096", "edge": "#d08a5c", "plain": ["#3b261c", "#3b261c"], "next": ["#f7b487", "#e58d58"], "on_next": "#391812", "head": ["#173a46", "#173a46"], "head_edge": "#e0955f",
+        "done": ["#26391d", "#26391d"], "done_edge": "#d08a5c", "hover": "#5e3826", "on_hover": "#fdebcf", "tag": "#fdebcf", "on_tag": "#391812",
+        "right": "#2b4a22", "on_right": "#d9f5c0", "wrong": "#551f18", "on_wrong": "#ffd3c8"
+      }
+    },
+    "title_font": { "file": "fonts/title.woff2", "family": "Wick title" },
+    "badge": { "small": "art/badge.svg", "big": "art/badge.svg" },
+    "mascot": {
+      "waiting": "art/rooster/smiling.svg", "right": "art/rooster/excited.svg", "wrong": "art/rooster/confused.svg", "lost": "art/rooster/smiling.svg"
+    }
+  },
   "scoring": {
     "fields": [
       { "key": "right", "label": "score.right", "unit": "score.right_unit", "order": "desc", "min": 0, "max": 10, "total": "sum" },
@@ -51,7 +74,12 @@
     { "id": "clock-changes", "icon_wide": "art/wide/clock-changes.svg", "title": "level.clock_changes", "description": "level.clock_changes_about", "config": { "level": "clock-changes", "menu": { "group": "using" } } },
     { "id": "review-3", "icon_wide": "art/wide/review-3.svg", "title": "level.review_3", "description": "level.review_3_about", "config": { "level": "review-3", "menu": { "group": "using", "review": true } } }
   ],
-  "pages": { "menu": { "page": "menu.html", "files": ["menu/*"] } },
+  "pages": {
+    "menu": {
+      "page": "menu.html", "files": ["menu/*"], "number_keys": false,
+      "groups": [{ "id": "intro" }, { "id": "reading" }, { "id": "using" }]
+    }
+  },
   "exclude": [
     "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",

@@ -1,4 +1,4 @@
-/* Wick Clocks: the levels (players see "lessons"), a round of questions, and the results.
+/* Wick Clocks: a level (players see "lesson"), its round of questions, and the results.
 
    Every lesson opens on its Learn pages (learn.js; what they say is in lessons.js, analog.js, and using-time.js). A
    level with `lesson` has a quiz of tasks (tasks.js), and a review opens on its quiz. The rest of this comment is about
@@ -9,8 +9,8 @@
    The kept result on each level is the best round: most right answers, then the fastest.
    Clock help (coloured hands, minute numbers, the part of the hour gone by, and a few words on
    wrong answers) is on until the learner knows the level, unless they choose otherwise in Options.
-   Each level is also a package of its own (edugame.json): a package build plays only its level, and on the website
-   the menu page lists the levels. */
+   Each level is a package of its own (edugame.json), which plays only its level: there's no page to start from. On the website
+   the menu page (menu.html) lists the levels, and elsewhere (Kolibri) each is a resource of its own. */
 (function () {
   "use strict";
   var T = window.WickTimes;
@@ -22,24 +22,44 @@
   var questions = [], index = 0, right = 0, answered = false, playing = false;
   var redoFeedback = null;   // makes the feedback again when the language changes
   var lastResult = null;
-  // A package build (one level per package: Kolibri, the zips, the website's level pages) plays only its level;
-  // on the website, the next level and the menu of levels are other pages (EduGame.site()).
+  // Each package is one level. Without a package (the game's folder, while working on it) it's the first level.
   var only = EduGame.config.package && EduGame.config.package.config && EduGame.config.package.config.level;
   var site = EduGame.site();
-  function levels() { return only ? T.LEVELS.filter(function (lv) { return lv.id === only; }) : T.LEVELS; }
-  /** The level after the current one: in this build, or (a package on the website) the next page. */
-  function following() {
-    if (only) return site && site.next ? { page: site.next } : null;
-    return T.LEVELS[T.LEVELS.indexOf(current) + 1] || null;
-  }
+  /** The level after the current one, when there's a page for it (on the website). */
+  function following() { return only && site && site.next ? { page: site.next } : null; }
 
   var L = window.WickLessons;
+  var scene = WickScene.make({ sky: $("scene"), candle: $("candle") });
+
+  /** Moves the keyboard, when the learner has just tapped or pressed a key: Kolibri's frame refuses it otherwise. */
+  function focus(e) { if (!navigator.userActivation || navigator.userActivation.isActive) e.focus(); }
+
+  /** The rooster's face, and what's in its bubble: only how an answer went ("Right!" or "Not quite."). */
+  function bird(mood, words) {
+    if (EduGame.look) {
+      EduGame.look.face($("mascot"), mood);
+      EduGame.look.answer($("feedback"), words || "", mood);
+    } else $("feedback").textContent = words || "";
+    $("bubble").hidden = !words;
+  }
+  /** What stands beside the card, if anything: style.css makes room for it. */
+  function shown(type) {
+    if (document.body.getAttribute("data-shown") !== type) document.body.setAttribute("data-shown", type);
+    scene.fit();
+  }
+
   var task = WickTasks.make($("task"), { words: t, help: function () { return helpOn(current.id); },
+    stand: function (q) { return q.figure || q.kind === "set" || q.kind === "hands" ? $("stand") : null; },
     onanswer: function (ok, value) { question().chosen = value; answer(ok); } });
   var learning = false, pages = {};      // the Learn page the learner is on, and the page reached in each lesson
   var learn = WickLearn.make({
     words: t,
     help: function () { return EduGame.option("help") !== "off"; },
+    bird: bird,
+    focus: focus,
+    stand: $("stand"),
+    onshelf: function () { return current.unit === "reading"; },
+    placed: function (type) { shown(current.unit === "reading" && type === "clock" ? "clock" : "none"); },
     onquiz: function (id) { startRound(id); },
     onpage: function (id, page) {
       if (pages[id] === page) return;
@@ -61,9 +81,22 @@
   });
 
   function screen(name) {
-    ["levels", "learn", "play", "done"].forEach(function (id) { $(id).hidden = id !== name; });
+    ["learn", "play", "done"].forEach(function (id) { $(id).hidden = id !== name; });
     playing = name === "play";
     learning = name === "learn";
+    document.body.setAttribute("data-unit", current.unit);
+    document.body.setAttribute("data-view", name);
+    $("clockArea").hidden = !playing || !!current.lesson;
+    if (!playing || !current.lesson) $("stand").textContent = "";
+    $("progress").textContent = "";
+    // Where Back goes: the website's own link to the lessons is in the header by itself, but leaving a quiz ends its round.
+    // Elsewhere, a quiz goes back to the Learn pages.
+    if (!playing || (!site && current.review)) EduGame.setBack(null);
+    else EduGame.setBack({ label: only && site ? "back_to_levels" : "learn.again", run: function () {
+      EduGame.abandon();
+      if (only && site) EduGame.goTo(site.home); else startLevel(current.id);
+    } });
+    scene.unit(current.unit);
   }
 
   /** Whether a level has a clock with hands (and so clock help). */
@@ -86,63 +119,16 @@
   function phrase(time) { return T.phrase(time, t); }
   var snap = T.SNAP;          // the current level's step for the hands
 
-  // ---- Levels -------------------------------------------------------------------------------
-
-  function recommended() {
-    var list = levels();
-    for (var i = 0; i < list.length; i++) if (!passed(list[i].id)) return list[i].id;
-    return null;
-  }
-
-  function showLevels(focusId) {
-    var list = $("levelList"), next = recommended();
-    list.textContent = "";
-    levels().forEach(function (lv) {
-      var number = lv.review ? "★" : String(lv.number);   // the level's own number, also in a package build
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "level" + (passed(lv.id) ? " passed" : "") + (lv.id === next ? " next" : "");
-      if (!lv.review) b.setAttribute("data-number", number);
-      b.setAttribute("data-level", lv.id);
-      var r = results[lv.id];
-      var parts = [
-        ["num", number],
-        ["name", t(lv.name)],
-        ["about", t(lv.about)],
-        ["status", r ? t("best", { right: r.right, total: T.QUESTIONS, time: clockTime(r.time) }) : t("not_played")]
-      ];
-      if (passed(lv.id)) parts.push(["badge done-badge", t("passed_badge")]);
-      else if (lv.id === next) parts.push(["badge next-badge", t("next_badge")]);
-      if (handsOn(lv) && !lv.review && EduGame.option("help") === "auto" && known(lv.id)) parts.push(["help-note", t("help_off_known")]);
-      parts.forEach(function (p) {
-        var s = document.createElement("span");
-        s.className = p[0];
-        s.textContent = p[1];
-        b.appendChild(s);
-      });
-      b.addEventListener("click", function () { startLevel(lv.id); });
-      li.appendChild(b);
-      list.appendChild(li);
-    });
-    screen("levels");
-    if (focusId) {
-      var f = list.querySelector('[data-level="' + focusId + '"]');
-      if (f) f.focus();
-    }
-  }
-
-  EduGame.arrowNav($("levelList"), "button.level", { numbers: true });
-
   // ---- A round ------------------------------------------------------------------------------
 
-  /** Opens a level: a lesson's Learn pages (where the learner was, or its first page), or a round. */
+  /** Opens a level: a lesson's Learn pages (where the learner was, or its first page), or a review's quiz. */
   function startLevel(id, again) {
-    var lv = T.level(id);
-    if (!L.lesson(id) || lv.review) { startRound(id); return; }
-    current = lv;
+    current = T.level(id);
+    if (!L.lesson(id) || current.review) { startRound(id); return; }
+    bird("waiting");
     screen("learn");
     learn.open(id, again || passed(id) ? 0 : pages[id]);
+    scene.learn();
   }
 
   function startRound(id) {
@@ -165,10 +151,9 @@
     var q = question(), help = helpOn(current.id), lesson = !!current.lesson;
     $("task").hidden = !lesson;
     $("subject").hidden = !lesson || !q.subject;
-    $("clockArea").hidden = lesson;
-    if (lesson) { showTask(q); return; }
     $("progress").textContent = t("progress", { n: index + 1, total: T.QUESTIONS, right: right });
-    $("kind").textContent = t(q.kind === "read" ? "kind.read" : "kind.set");
+    $("kind").textContent = t(current.name);
+    if (lesson) { showTask(q); return; }
     $("prompt").textContent = q.kind === "read" ? t("read.prompt") : t("set.prompt", { time: phrase(q.time) });
     $("legend").hidden = !help;
     clock.help(help);
@@ -204,17 +189,18 @@
     }
     $("setting").hidden = q.kind !== "set" || answered;
     clock.redraw();
+    shown("clock");
   }
 
   /** A quiz question: a task from lessons.js. */
   function showTask(q) {
-    $("progress").textContent = t("progress", { n: index + 1, total: T.QUESTIONS, right: right });
-    $("kind").textContent = t("quiz.kind");
+    $("legend").hidden = true;
     $("prompt").textContent = L.text(q.prompt, t);
     $("subject").textContent = L.text(q.subject, t);
     $("subject").className = "subject" + (q.big ? " big" : "");
     $("choices").hidden = $("setting").hidden = true;
     task.show(q);
+    shown(q.kind === "set" ? "set" : q.kind === "hands" ? "clock" : q.figure ? q.figure.type : "none");
     // For tests, and play steps: what the right answer is
     $("task").setAttribute("data-kind", q.kind);
     $("task").setAttribute("data-answer", [].concat(q.answer).join(","));
@@ -224,13 +210,13 @@
     var q = question();
     answered = false;
     redoFeedback = null;
-    $("feedback").textContent = "";
-    $("feedback").className = "feedback";
+    bird("waiting");
     $("explain").textContent = "";
     $("next").hidden = true;
     if (current.lesson) {
       showQuestion();
-      $("prompt").focus();
+      scene.question(index, T.QUESTIONS);
+      focus($("prompt"));
       EduGame.say($("prompt").textContent + " " + $("subject").textContent);
       return;
     }
@@ -238,8 +224,9 @@
     clock.set(q.kind === "read" ? q.show : q.from);
     clock.interactive(q.kind === "set");
     showQuestion();
-    $("prompt").focus();
-    EduGame.say($("kind").textContent + " " + $("prompt").textContent + " " + clock.svg.getAttribute("aria-label"));
+    scene.question(index, T.QUESTIONS);
+    focus($("prompt"));
+    EduGame.say($("prompt").textContent + " " + clock.svg.getAttribute("aria-label"));
   }
 
   function choose(k) {
@@ -266,26 +253,23 @@
       if (!ok) clock.ghost(q.time);
     }
     redoFeedback = current.lesson ? function () { taskFeedback(q, ok); } : function () {
-      var fb = $("feedback");
-      fb.className = "feedback " + (ok ? "good" : "bad");
-      if (ok) fb.textContent = t("right");
-      else fb.textContent = t(q.kind === "read" ? "wrong.read" : "wrong.set", { time: phrase(q.time) });
-      $("explain").textContent = !ok && helpOn(current.id) ? T.explain(q, t) : "";
+      bird(ok ? "right" : "wrong", t(ok ? "right" : "quiz.wrong"));
+      $("explain").textContent = ok ? "" : t(q.kind === "read" ? "wrong.read" : "wrong.set", { time: phrase(q.time) })
+        + (helpOn(current.id) ? " " + T.explain(q, t) : "");
     };
     redoFeedback();
     showQuestion();
+    $("next").textContent = t(index === questions.length - 1 ? "see_results" : "next");
     $("next").hidden = false;
-    $("next").focus();
-    EduGame.say($("feedback").textContent + " " + $("explain").textContent);
+    focus($("next"));
+    EduGame.say(t(ok ? "right" : "quiz.wrong") + " " + $("explain").textContent);
   }
 
   function taskFeedback(q, ok) {
-    $("feedback").className = "feedback " + (ok ? "good" : "bad");
-    $("feedback").textContent = ok ? t("right") : t("quiz.wrong") + (q.kind === "set"
-      ? " " + t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) }) : "");
-    if (!ok && q.kind === "hands") $("feedback").textContent = q.second ? t("wrong.set_second", { seconds: t("seconds", { n: q.answer }) })
-      : t("wrong.set", { time: phrase(q.answer) });
-    $("explain").textContent = ok ? "" : L.text(q.explain, t);
+    bird(ok ? "right" : "wrong", t(ok ? "right" : "quiz.wrong"));
+    var answer = q.kind === "set" ? t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) })
+      : q.kind !== "hands" ? "" : q.second ? t("wrong.set_second", { seconds: t("seconds", { n: q.answer }) }) : t("wrong.set", { time: phrase(q.answer) });
+    $("explain").textContent = ok ? "" : [answer, L.text(q.explain, t)].join(" ").trim();
   }
 
   function next() {
@@ -301,10 +285,11 @@
       if (r && r.kept) results[id] = r.kept;
       if (ok && only) EduGame.complete();   // a level's package is done once passed (the website's menu ticks it)
       lastResult = { right: right, seconds: r ? r.seconds : 0, passed: ok, newBest: hadOne && !!(r && r.newBest), missed: missed() };
-      showDone();
       screen("done");
-      $((ok && following()) ? "nextLevel" : "again").focus();
-      EduGame.say($("result").textContent + " " + $("passText").textContent + " " + $("lookAgain").textContent);
+      showDone();
+      scene.results();
+      focus($((ok && following()) ? "nextLevel" : "again"));
+      EduGame.say([$("passText"), $("result"), $("passHint"), $("lookAgain")].map(function (e) { return e.hidden ? "" : e.textContent; }).join(" "));
     });
   }
 
@@ -321,36 +306,31 @@
     var look = lastResult.passed ? [] : lastResult.missed;
     $("lookAgain").hidden = !look.length;
     $("lookAgain").textContent = look.length ? L.text({ w: "quiz.look_again",
-      v: { lessons: look.map(function (lv) { return lv.number + ". " + t(lv.name); }).join("; ") } }, t) : "";
+      v: { lessons: look.map(function (lv) { return t(lv.name); }).join("; ") } }, t) : "";
     $("relearn").hidden = !L.lesson(current.id) || !!current.review;
     $("result").textContent = t("result", { right: lastResult.right, total: T.QUESTIONS, time: clockTime(lastResult.seconds) });
-    $("passText").textContent = lastResult.passed ? t("passed") : t("not_passed", { pass: T.PASS });
+    var won = lastResult.passed, close = lastResult.right >= T.PASS - 2;
+    $("doneLesson").textContent = t(current.name);
+    $("passText").textContent = t(won ? current.review ? "passed_review" : "passed" : close ? "nearly" : "keep_going");
+    $("passHint").hidden = won;
+    $("passHint").textContent = won ? "" : t(current.review ? "not_passed_review" : "not_passed", { pass: T.PASS });
+    $("helpNote").hidden = !won || current.review || !handsOn(current) || EduGame.option("help") !== "auto" || !known(current.id);
+    $("seal").hidden = !won || !EduGame.look;
+    if (!$("seal").hidden) $("seal").src = EduGame.look.badge(true).src;
+    bird(won ? "won" : "lost");
+    shown("none");
     $("newBest").hidden = !lastResult.newBest || !lastResult.passed;
-    $("nextLevel").hidden = !(lastResult.passed && following());
+    $("nextLevel").hidden = !(won && following());
+    $("again").className = $("nextLevel").hidden ? "main" : "second";
   }
 
   // ---- Buttons and keys ---------------------------------------------------------------------
 
   $("check").addEventListener("click", check);
   $("next").addEventListener("click", next);
-  /** Back to the levels: on the website, a level's page goes to the menu of levels; elsewhere, the levels screen. */
-  function toLevels() {
-    if (only && site) EduGame.goTo(site.home);
-    else showLevels(current && current.id);
-  }
-  $("quit").addEventListener("click", function () {
-    EduGame.abandon();
-    toLevels();
-  });
-  $("learnQuit").addEventListener("click", toLevels);
   $("relearn").addEventListener("click", function () { startLevel(current.id, true); });
   $("again").addEventListener("click", function () { startRound(current.id); });
-  $("toLevels").addEventListener("click", toLevels);
-  $("nextLevel").addEventListener("click", function () {
-    var f = following();
-    if (f && f.page) EduGame.goTo(f.page);
-    else if (f) startLevel(f.id);
-  });
+  $("nextLevel").addEventListener("click", function () { EduGame.goTo(following().page); });
 
   function digit(e) {
     var m = /(\d)$/.exec(e.code || "") || /^(\d)$/.exec(e.key || "");
@@ -415,26 +395,32 @@
   EduGame.ready().then(function (info) {
     results = info.results || {};
     if (info.save && info.save.pages) pages = info.save.pages;
-    showLevels();
+    startLevel(only || T.LEVELS[0].id);
+    // For tests, and play steps: the best result that was kept
+    document.body.setAttribute("data-best", results[current.id] ? results[current.id].right : "");
   });
 
+  // The clock fits the window's height, and still grows with the Text size option, so its numbers do too
+  function scale() { document.body.style.setProperty("--scale", parseFloat(getComputedStyle(document.documentElement).fontSize) / 16); }
+  document.addEventListener("edugame:textsizechange", scale);
+  scale();
+
   function redraw() {
+    if (!current) return;
     if (playing) {
       showQuestion();
       if (redoFeedback) redoFeedback();
     } else if (learning) {
       learn.redraw();
-    } else if (!$("done").hidden) {
-      showDone();
     } else {
-      showLevels();
+      showDone();
     }
   }
   EduGame.on("languagechange", redraw);
   EduGame.on("optionchange", function (e) {
-    if (e.key !== "help") return;
+    if (e.key !== "help" || !current) return;
     if (playing) { showQuestion(); if (answered && redoFeedback) redoFeedback(); }
     else if (learning) learn.redraw();
-    else if ($("done").hidden) showLevels();
+    else showDone();
   });
 })();

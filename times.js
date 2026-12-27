@@ -41,9 +41,11 @@
     { id: "clock-changes", name: "level.clock_changes", about: "level.clock_changes_about", lesson: true },
     { id: "review-3", name: "level.review_3", about: "level.review_3_about", lesson: true, hands: true, review: true }
   ];
-  var number = 0;
+  var number = 0, unit = 0, UNITS = ["intro", "reading", "using"];
   LEVELS.forEach(function (lv) {
     lv.number = lv.review ? null : (number += 1);
+    lv.unit = UNITS[unit];                          // each unit ends with its review
+    if (lv.review) unit += 1;
     if (lv.lesson) return;
     // every minute position the level asks about
     lv.minutes = [].concat.apply([], lv.groups).sort(function (a, b) { return a - b; });

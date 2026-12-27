@@ -1,0 +1,1055 @@
+﻿File,Key,English,Translation,Suggestion,Note for translators
+lang/fr.json,_draft,"DRAFT: no fluent speaker has checked this language yet. Please read every row, and write a better wording under Suggestion where one is needed.",No fluent speaker has checked this yet.,,About the whole spreadsheet: nothing to translate in this row.
+lang/fr.json,title,Wick Clocks,Horloges Wick,,
+lang/fr.json,description,"Learn how we measure time, and read digital clocks and clocks with hands, one step at a time.","Apprends comment on mesure le temps, puis à lire les horloges numériques et à aiguilles, pas à pas.",,
+lang/fr.json,subtitle,Telling the time,Lire l’heure,,
+lang/fr.json,score.right,Right answers,Bonnes réponses,,
+lang/fr.json,score.right_unit,right,bonnes,,
+lang/fr.json,score.time,Time,Temps,,
+lang/fr.json,times_played,Times played,Parties jouées,,
+lang/fr.json,board_label,Lesson,Leçon,,
+lang/fr.json,all_levels,All lessons,Toutes les leçons,,
+lang/fr.json,levels_passed,Lessons passed,Leçons réussies,,
+lang/fr.json,level.measuring_time,How we measure time,Mesurer le temps,,
+lang/fr.json,level.measuring_time_about,"Sundials, candles, and hourglasses, then seconds, minutes, and hours.","Cadrans solaires, bougies et sabliers, puis secondes, minutes et heures.",,
+lang/fr.json,level.digital_clocks,Digital clocks,Les horloges numériques,,
+lang/fr.json,level.digital_clocks_about,"Read the hours and the minutes, and set a clock.","Lis les heures et les minutes, et mets une horloge à l'heure.",,
+lang/fr.json,level.24_hour_clock,The 24-hour clock,L'horloge de 24 heures,,
+lang/fr.json,level.24_hour_clock_about,"One day, from 00:00 to 23:59.","Une journée, de 00:00 à 23:59.",,
+lang/fr.json,level.am_and_pm,a.m. and p.m.,Matin et après-midi (AM et PM),,
+lang/fr.json,level.am_and_pm_about,"The day in two halves of 12 hours, with noon and midnight.","La journée en deux moitiés de 12 heures, avec midi et minuit.",,
+lang/fr.json,level.review_1,Review I: introduction to time,Révision I : découvrir le temps,,
+lang/fr.json,level.review_1_about,Questions from all four lessons.,Des questions des quatre leçons.,,
+lang/fr.json,level.hours,O'clock,Heures pile,,
+lang/fr.json,level.hours_about,The long hand points to 12. The short hand shows the hour.,La grande aiguille montre le 12. La petite aiguille montre l'heure.,,"On a level's button, under its name. Keep it short."
+lang/fr.json,level.half_hours,Half past,Et demie,,
+lang/fr.json,level.half_hours_about,"The long hand points to 6, halfway round. With o'clock times too.","La grande aiguille montre le 6, à mi-tour. Avec des heures pile aussi.",,
+lang/fr.json,level.quarter_hours,Quarter past and quarter to,Et quart et moins le quart,,
+lang/fr.json,level.quarter_hours_about,"The long hand points to 3 or 9, a quarter of the way round from 12.","La grande aiguille montre le 3 ou le 9, à un quart de tour du 12.",,
+lang/fr.json,level.five_minutes,Five-minute steps,De cinq en cinq,,
+lang/fr.json,level.five_minutes_about,"Count in fives round the clock: five past, twenty to, and the rest.","Compte de cinq en cinq autour du cadran : et cinq, moins vingt, et les autres.",,
+lang/fr.json,level.any_minute,Any minute,Toutes les minutes,,
+lang/fr.json,level.any_minute_about,"Count in fives, then on one small mark at a time.","Compte de cinq en cinq, puis un petit trait à la fois.",,
+lang/fr.json,level.seconds,Seconds,Les secondes,,
+lang/fr.json,level.seconds_about,"The thin hand: read it, and set it.","L'aiguille fine : lis-la, et règle-la.",,
+lang/fr.json,level.roman_numerals,Roman numerals,Les chiffres romains,,
+lang/fr.json,level.roman_numerals_about,"Numbers written with I, V, and X, and clocks that use them.","Des nombres écrits avec I, V et X, et les horloges qui les utilisent.",,
+lang/fr.json,level.review_2,Review II: reading analog clocks,Révision II : lire une horloge à aiguilles,,
+lang/fr.json,level.review_2_about,Questions from all seven lessons.,Des questions des sept leçons.,,
+lang/fr.json,level.elapsed_time,How long?,Combien de temps ?,,"The level's name: questions about how long from one time to another, and what time it will be later."
+lang/fr.json,level.elapsed_time_about,"How long from one time to another, and what time it will be later.","Combien de temps d'une heure à une autre, et quelle heure il sera plus tard.",,
+lang/fr.json,level.timetables,Timetables,Les horaires,,
+lang/fr.json,level.timetables_about,"Find the next bus, how long to wait, and which lesson is on.","Trouve le prochain bus, le temps d'attente et le cours en cours.",,
+lang/fr.json,level.planning_backwards,Planning backwards,Prévoir à rebours,,
+lang/fr.json,level.planning_backwards_about,"Start from when you must be there, and work out when to leave.","Pars de l'heure d'arrivée, et trouve quand partir.",,
+lang/fr.json,level.time_zones,Time around the world,L'heure dans le monde,,
+lang/fr.json,level.time_zones_about,"Why it's day in one place and night in another, and what time it is there.","Pourquoi il fait jour ici et nuit ailleurs, et quelle heure il y est.",,
+lang/fr.json,level.clock_changes,Clock changes,Les changements d'heure,,
+lang/fr.json,level.clock_changes_about,"Why some places move their clocks for summer, and what it does to the time.","Pourquoi certains endroits avancent leurs horloges en été, et ce que cela change.",,
+lang/fr.json,level.review_3,Review III: using time,Révision III : utiliser le temps,,
+lang/fr.json,level.review_3_about,Questions from all five lessons.,Des questions des cinq leçons.,,
+lang/fr.json,menu.intro_heading,Introduction to time,Découvrir le temps,,
+lang/fr.json,menu.reading_heading,Reading analog clocks,Lire une horloge à aiguilles,,
+lang/fr.json,menu.using_heading,Using time,Utiliser le temps,,
+lang/fr.json,menu.learn,Learn to tell the time,Apprends à lire l'heure,,
+lang/fr.json,menu.choose,Choose a unit. You can start with unit 1 or unit 2.,Choisis une unité. Tu peux commencer par l'unité 1 ou l'unité 2.,,
+lang/fr.json,menu.units,Units,Unités,,A button that goes back from one unit's lessons to the three units. Keep it to one short word.
+lang/fr.json,menu.unit,Unit {n},Unité {n},,
+lang/fr.json,menu.intro_about,"What time is, and how clocks show it.","Ce qu'est le temps, et comment les horloges le montrent.",,
+lang/fr.json,menu.reading_about,"Read a clock with hands, down to the second.","Lis une horloge à aiguilles, à la seconde près.",,
+lang/fr.json,menu.using_about,"Timetables, planning, and time around the world.","Les horaires, les projets et l'heure dans le monde.",,
+lang/fr.json,menu.lessons [one],{n} lesson and a review,{n} leçon et une révision,,
+lang/fr.json,menu.lessons [other],{n} lessons and a review,{n} leçons et une révision,,
+lang/fr.json,menu.review_1,Review I,Révision I,,"Under a small picture, so keep it short."
+lang/fr.json,menu.review_2,Review II,Révision II,,
+lang/fr.json,menu.review_3,Review III,Révision III,,
+lang/fr.json,menu.not_played,Not played yet,Pas encore joué,,
+lang/fr.json,best,Best: {right} of {total} in {time},Meilleur : {right} sur {total} en {time},,Under a lesson's name on the menu: the learner's best result. Keep it short.
+lang/fr.json,help_off_known,Clock help is off now: you know this lesson. You can turn it back on in Options.,L'aide est désactivée : tu connais cette leçon. Tu peux la réactiver dans Options.,,
+lang/fr.json,progress,Question {n} of {total},Question {n} sur {total},,
+lang/fr.json,back_to_levels,Lessons,Leçons,,
+lang/fr.json,kit.menu,Lessons,Leçons,,
+lang/fr.json,kit.menu_heading,Lessons,Leçons,,
+lang/fr.json,kit.keys_menu_move,Go to the nearest lesson that way,Aller à la leçon la plus proche dans ce sens,,
+lang/fr.json,kit.keys_menu_ends,The first or last lesson,La première ou la dernière leçon,,
+lang/fr.json,kit.keys_menu_number,Open the lesson with that number,Ouvrir la leçon qui porte ce numéro,,
+lang/fr.json,read.prompt,What time does the clock show?,Quelle heure montre l'horloge ?,,
+lang/fr.json,set.prompt,Set the clock to {time}.,Mets l'horloge à {time}.,,
+lang/fr.json,set_hint,"Drag the hands, or use the arrow keys on them.","Fais glisser les aiguilles, ou utilise les flèches du clavier dessus.",,
+lang/fr.json,legend.hour,Short hand: hours,Petite aiguille : les heures,,
+lang/fr.json,legend.minute,Long hand: minutes,Grande aiguille : les minutes,,
+lang/fr.json,check,Check,Vérifier,,
+lang/fr.json,next,Next,Suivant,,
+lang/fr.json,see_results,See results,Voir le résultat,,
+lang/fr.json,right,Right!,Bravo !,,
+lang/fr.json,wrong.read,It's {time}.,Il est {time}.,,"On the page, after a wrong answer. The rooster has just said ""Not quite."" (quiz.wrong)."
+lang/fr.json,wrong.set,The dashed hands show {time}.,Les aiguilles en pointillés montrent {time}.,,
+lang/fr.json,explain.0,"The long hand points straight up to 12, so it's something o'clock. The short hand points to {h}, so it's {time}.","La grande aiguille montre le 12 tout en haut : c'est une heure pile. La petite aiguille montre le {h}, donc il est {time}.",,"Shown after a wrong answer while clock help is on. {time} is the right time, said as in time.0."
+lang/fr.json,explain.30,"The long hand points down to 6, halfway round the clock: that's half past. The short hand is halfway between {h} and {next}, so it's {time}.","La grande aiguille montre le 6, à mi-tour : c'est « et demie ». La petite aiguille est à mi-chemin entre le {h} et le {next}, donc il est {time}.",,"Shown after a wrong answer while clock help is on. {time} is the right time, said as in time.30."
+lang/fr.json,explain.15,"The long hand points to 3, a quarter of the way round: that's quarter past. The short hand has just left {h}, so it's {time}.","La grande aiguille montre le 3, à un quart de tour : c'est « et quart ». La petite aiguille vient de passer le {h}, donc il est {time}.",,
+lang/fr.json,explain.45,"The long hand points to 9, three quarters of the way round: that's quarter to. The short hand is nearly at {next}, so it's {time}.","La grande aiguille montre le 9, aux trois quarts du tour : c'est « moins le quart ». La petite aiguille est presque sur le {next}, donc il est {time}.",,
+lang/fr.json,explain.past5,"The long hand points to {n}. Count in fives from 12 to {n}: {m} minutes past. The short hand has just left {h}, so it's {time}.","La grande aiguille montre le {n}. Compte de cinq en cinq du 12 jusqu'au {n} : {m} minutes. La petite aiguille vient de passer le {h}, donc il est {time}.",,
+lang/fr.json,explain.to5,"The long hand points to {n}. Count in fives back from 12 to {n}: {r} minutes to. The short hand is nearly at {next}, so it's {time}.","La grande aiguille montre le {n}. Compte de cinq en cinq en reculant du 12 jusqu'au {n} : moins {r}. La petite aiguille est presque sur le {next}, donc il est {time}.",,
+lang/fr.json,explain.minutes [one],"The long hand is 1 small mark after {a}. Count in fives to {a}, that's {five}, then 1 more: {m} minutes past the hour. So it's {time}.","La grande aiguille est 1 petit trait après le {a}. Compte de cinq en cinq jusqu'au {a}, soit {five}, puis 1 de plus : {m} minutes après l'heure pile. Donc il est {time}.",,"{n} is how many small marks the long hand is past the number {a}; {five} is the minutes to {a} counting in fives, and {m} the minutes past the hour."
+lang/fr.json,explain.minutes [other],"The long hand is {n} small marks after {a}. Count in fives to {a}, that's {five}, then {n} more: {m} minutes past the hour. So it's {time}.","La grande aiguille est {n} petits traits après le {a}. Compte de cinq en cinq jusqu'au {a}, soit {five}, puis {n} de plus : {m} minutes après l'heure pile. Donc il est {time}.",,"{n} is how many small marks the long hand is past the number {a}; {five} is the minutes to {a} counting in fives, and {m} the minutes past the hour."
+lang/fr.json,explain.minutes_start [one],The long hand is 1 small mark after 12: 1 minute past the hour. So it's {time}.,La grande aiguille est 1 petit trait après le 12 : 1 minute après l'heure pile. Donc il est {time}.,,
+lang/fr.json,explain.minutes_start [other],The long hand is {n} small marks after 12: {n} minutes past the hour. So it's {time}.,La grande aiguille est {n} petits traits après le 12 : {n} minutes après l'heure pile. Donc il est {time}.,,
+lang/fr.json,result,You got {right} of {total} right in {time}.,Tu as {right} bonnes réponses sur {total} en {time}.,,
+lang/fr.json,passed,You passed this lesson!,Tu as réussi cette leçon !,,
+lang/fr.json,passed_review,You passed this review!,Tu as réussi cette révision !,,
+lang/fr.json,nearly,Nearly there!,Tu y es presque !,,
+lang/fr.json,keep_going,Keep going!,Continue !,,
+lang/fr.json,not_passed,"Get {pass} right to pass. You can look at the Learn pages again first, or go straight to a new set of questions.","Il faut {pass} bonnes réponses pour réussir. Tu peux d'abord revoir les pages pour apprendre, ou passer tout de suite à de nouvelles questions.",,
+lang/fr.json,not_passed_review,Get {pass} right to pass. Each try has new questions.,Il faut {pass} bonnes réponses pour réussir. Chaque essai a de nouvelles questions.,,
+lang/fr.json,new_best,That's your best yet!,C'est ton meilleur résultat !,,
+lang/fr.json,next_level,Next lesson,Leçon suivante,,
+lang/fr.json,again,Play again,Rejouer,,
+lang/fr.json,time.0 [one],{h} o'clock,{n} heure,,"A time on the hour. {h} (or {n}, for plural sets) is the hour, 1 to 12; {next} is the next hour. Write it the way children learn to say it in your language."
+lang/fr.json,time.0 [other],{h} o'clock,{n} heures,,"A time on the hour. {h} (or {n}, for plural sets) is the hour, 1 to 12; {next} is the next hour. Write it the way children learn to say it in your language."
+lang/fr.json,time.5 [one],five past {h},{n} heure cinq,,"Every five minutes has its own words: time.5 to time.55. Up to half past, {h} (and {n}) is the hour; after it, {next} (and {n}) is the hour the words count towards."
+lang/fr.json,time.5 [other],five past {h},{n} heures cinq,,"Every five minutes has its own words: time.5 to time.55. Up to half past, {h} (and {n}) is the hour; after it, {next} (and {n}) is the hour the words count towards."
+lang/fr.json,time.10 [one],ten past {h},{n} heure dix,,
+lang/fr.json,time.10 [other],ten past {h},{n} heures dix,,
+lang/fr.json,time.15 [one],quarter past {h},{n} heure et quart,,
+lang/fr.json,time.15 [other],quarter past {h},{n} heures et quart,,
+lang/fr.json,time.20 [one],twenty past {h},{n} heure vingt,,
+lang/fr.json,time.20 [other],twenty past {h},{n} heures vingt,,
+lang/fr.json,time.25 [one],twenty-five past {h},{n} heure vingt-cinq,,
+lang/fr.json,time.25 [other],twenty-five past {h},{n} heures vingt-cinq,,
+lang/fr.json,time.30 [one],half past {h},{n} heure et demie,,"Half an hour after {h}. Languages that count towards the next hour (German ""halb drei"" for 2:30) use {next}."
+lang/fr.json,time.30 [other],half past {h},{n} heures et demie,,"Half an hour after {h}. Languages that count towards the next hour (German ""halb drei"" for 2:30) use {next}."
+lang/fr.json,time.35 [one],twenty-five to {next},{n} heure moins vingt-cinq,,
+lang/fr.json,time.35 [other],twenty-five to {next},{n} heures moins vingt-cinq,,
+lang/fr.json,time.40 [one],twenty to {next},{n} heure moins vingt,,
+lang/fr.json,time.40 [other],twenty to {next},{n} heures moins vingt,,
+lang/fr.json,time.45 [one],quarter to {next},{n} heure moins le quart,,
+lang/fr.json,time.45 [other],quarter to {next},{n} heures moins le quart,,
+lang/fr.json,time.50 [one],ten to {next},{n} heure moins dix,,
+lang/fr.json,time.50 [other],ten to {next},{n} heures moins dix,,
+lang/fr.json,time.55 [one],five to {next},{n} heure moins cinq,,
+lang/fr.json,time.55 [other],five to {next},{n} heures moins cinq,,
+lang/fr.json,time.past,{minutes} past {h},{hours} {m},,"Any other minute before half past: {minutes} is the minutes past in words (""23 minutes"", from ""minutes""), {m} the number alone, {h} the hour, and {hours} the hour in words (""4 hours"", from ""hours"")."
+lang/fr.json,time.to,{minutes_to} to {next},{next_hours} moins {r},,"Any other minute after half past: {minutes_to} is the minutes to the next hour in words, {r} the number alone, {next} the next hour, and {next_hours} it in words."
+lang/fr.json,hours [one],{n} hour,{n} heure,,"A number of hours, in words: used for lengths of time (""1 hour 15 minutes""), and for times in languages that say them (""4 heures 23"")."
+lang/fr.json,hours [other],{n} hours,{n} heures,,"A number of hours, in words: used for lengths of time (""1 hour 15 minutes""), and for times in languages that say them (""4 heures 23"")."
+lang/fr.json,minutes [one],{n} minute,{n} minute,,"A number of minutes, in words."
+lang/fr.json,minutes [other],{n} minutes,{n} minutes,,"A number of minutes, in words."
+lang/fr.json,duration.both,{hours} {minutes},{hours} {minutes},,"A length of time with hours and minutes: {hours} and {minutes} are ""hours"" and ""minutes"" in words."
+lang/fr.json,digital,{h}:{mm},{h} h {mm},,"The time as a digital clock shows it, with {h} the hour (1 to 12) and {mm} the minutes (00 to 59)."
+lang/fr.json,learn.page,Page {n} of {total},Page {n} sur {total},,
+lang/fr.json,learn.back,Back,Retour,,
+lang/fr.json,learn.next,Next,Suivant,,
+lang/fr.json,learn.to_quiz,Start the quiz,Commencer le quiz,,
+lang/fr.json,learn.skip,Go to the quiz,Aller au quiz,,
+lang/fr.json,learn.again,Learn pages,Pages pour apprendre,,"A button that goes to the pages that teach, from the quiz or its results."
+lang/fr.json,practice.title,Try it,À toi,,
+lang/fr.json,practice.count,{n} of {total},{n} sur {total},,
+lang/fr.json,practice.show,Show me,Montre-moi,,
+lang/fr.json,practice.another,Next one,Suivante,,
+lang/fr.json,practice.more,Try one more,Encore une,,
+lang/fr.json,practice.done,That's all for this page. Well done!,C'est tout pour cette page. Bien joué !,,
+lang/fr.json,practice.try_again,"Try again, or see the answer.","Essaie encore, ou regarde la réponse.",,
+lang/fr.json,practice.shown,Here's the answer.,Voici la réponse.,,
+lang/fr.json,quiz.wrong,Not quite.,Pas tout à fait.,,In the rooster's bubble: two or three words.
+lang/fr.json,quiz.answer,The answer is {answer}.,La réponse est : {answer}.,,
+lang/fr.json,quiz.look_again,"To get ready for another try, look again at: {lessons}.","Pour te préparer à réessayer, revois : {lessons}.",,
+lang/fr.json,order.hint,Press them in order. Press one again to take it back.,Appuie dessus dans l'ordre. Appuie encore sur un choix pour l'enlever.,,
+lang/fr.json,order.place,{n}. {name},{n}. {name},,
+lang/fr.json,time24,{hh}:{mm},{hh}:{mm},,
+lang/fr.json,ampm.am,{h}:{mm} a.m.,{h}:{mm} AM,,"A time as a 12-hour digital clock shows it, with its sign for the first half of the day."
+lang/fr.json,ampm.pm,{h}:{mm} p.m.,{h}:{mm} PM,,
+lang/fr.json,said.midnight,12:00 a.m.,minuit,,
+lang/fr.json,said.after_midnight,12:{mm} a.m.,minuit {mm},,
+lang/fr.json,said.morning,{h}:{mm} a.m.,{h} h {mm} du matin,,"A time as people say which half of the day it is. English says a.m. and p.m.; French says ""du matin"", ""de l'après-midi"", or ""du soir""."
+lang/fr.json,said.noon,12:00 p.m.,midi,,
+lang/fr.json,said.after_noon,12:{mm} p.m.,midi {mm},,
+lang/fr.json,said.afternoon,{h}:{mm} p.m.,{h} h {mm} de l'après-midi,,
+lang/fr.json,said.evening,{h}:{mm} p.m.,{h} h {mm} du soir,,
+lang/fr.json,number_words,zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|twenty-one|twenty-two|twenty-three|twenty-four|twenty-five|twenty-six|twenty-seven|twenty-eight|twenty-nine|thirty|thirty-one|thirty-two|thirty-three|thirty-four|thirty-five|thirty-six|thirty-seven|thirty-eight|thirty-nine|forty|forty-one|forty-two|forty-three|forty-four|forty-five|forty-six|forty-seven|forty-eight|forty-nine|fifty|fifty-one|fifty-two|fifty-three|fifty-four|fifty-five|fifty-six|fifty-seven|fifty-eight|fifty-nine,zéro|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt|vingt et une|vingt-deux|vingt-trois|vingt-quatre|vingt-cinq|vingt-six|vingt-sept|vingt-huit|vingt-neuf|trente|trente et une|trente-deux|trente-trois|trente-quatre|trente-cinq|trente-six|trente-sept|trente-huit|trente-neuf|quarante|quarante et une|quarante-deux|quarante-trois|quarante-quatre|quarante-cinq|quarante-six|quarante-sept|quarante-huit|quarante-neuf|cinquante|cinquante et une|cinquante-deux|cinquante-trois|cinquante-quatre|cinquante-cinq|cinquante-six|cinquante-sept|cinquante-huit|cinquante-neuf,,"The numbers 0 to 59 in words, separated by |, as they're said in a time (for French, ""une"" rather than ""un"")."
+lang/fr.json,spoken.hour [one],{h} o'clock,{h} heure,,
+lang/fr.json,spoken.hour [other],{h} o'clock,{h} heures,,
+lang/fr.json,spoken.few [one],{h} oh {m},{h} heure {m},,"A time with 1 to 9 minutes, in words: ""seven oh five""."
+lang/fr.json,spoken.few [other],{h} oh {m},{h} heures {m},,"A time with 1 to 9 minutes, in words: ""seven oh five""."
+lang/fr.json,spoken.more [one],{h} {m},{h} heure {m},,
+lang/fr.json,spoken.more [other],{h} {m},{h} heures {m},,
+lang/fr.json,learn.long.title,Long and short,Long et court,,
+lang/fr.json,learn.long.text,"Some things are over quickly, like clapping your hands. Others take much longer, like a night's sleep.
+Time tells us how long things take, and which one takes longer.","Certaines choses vont vite, comme taper dans ses mains. D'autres durent bien plus longtemps, comme une nuit de sommeil.
+Le temps nous dit combien durent les choses, et laquelle dure le plus longtemps.",,
+lang/fr.json,learn.steady.title,Steady things can measure time,Mesurer le temps avec ce qui est régulier,,
+lang/fr.json,learn.steady.text,"To measure time, we need something steady: something that takes the same time, every time.
+Sand runs through an hourglass at a steady speed. Turn it over, and it takes just as long again.","Pour mesurer le temps, il faut quelque chose de régulier : quelque chose qui dure toujours aussi longtemps.
+Le sable coule régulièrement dans un sablier. Retourne-le, et il mettra encore le même temps.",,
+lang/fr.json,learn.sundial.title,Sundials: telling time by the sun,Le cadran solaire : lire l'heure au soleil,,
+lang/fr.json,learn.sundial.text,"Long before clocks, people used the sun. As the sun crosses the sky, the shadow of a stick moves round the ground.
+Mark where the shadow falls at each hour, and you have a sundial. To tell the time, see which number the shadow points to.
+It needs sunshine, so it can't help at night.","Bien avant les horloges, on utilisait le soleil. Quand le soleil traverse le ciel, l'ombre d'un bâton tourne sur le sol.
+Marque où tombe l'ombre à chaque heure, et tu as un cadran solaire. Pour lire l'heure, regarde quel nombre l'ombre montre.
+Il lui faut du soleil : la nuit, il ne sert à rien.",,
+lang/fr.json,learn.candle.title,Candles and hourglasses,La bougie et le sablier,,
+lang/fr.json,learn.candle.text,"A candle works at night too. Draw lines on it, the same distance apart, so each part takes one hour to burn. Then count the parts that are gone.
+With an hourglass, count how many times the sand runs through.","Une bougie marche aussi la nuit. Trace des lignes à la même distance, pour que chaque partie brûle en une heure. Puis compte les parties qui ont disparu.
+Avec un sablier, compte combien de fois le sable coule.",,
+lang/fr.json,learn.units.title,"Seconds, minutes, and hours","Secondes, minutes et heures",,
+lang/fr.json,learn.units.text,"Everyone needs the same measures, so we split time into equal parts.
+A second is about as long as one slow clap. 60 seconds make a minute, 60 minutes make an hour, and 24 hours make a day.","Tout le monde a besoin des mêmes mesures, alors on partage le temps en parties égales.
+Une seconde dure à peu près le temps de taper une fois dans ses mains, lentement. 60 secondes font une minute, 60 minutes font une heure et 24 heures font une journée.",,
+lang/fr.json,thing.clap,Clapping your hands once,Taper une fois dans ses mains,,
+lang/fr.json,thing.wash,Washing your hands,Se laver les mains,,
+lang/fr.json,thing.teeth,Brushing your teeth,Se brosser les dents,,
+lang/fr.json,thing.rice,Cooking rice,Faire cuire du riz,,
+lang/fr.json,thing.match,A football match,Un match de football,,
+lang/fr.json,thing.school,A day at school,Une journée d'école,,
+lang/fr.json,thing.sleep,A night's sleep,Une nuit de sommeil,,
+lang/fr.json,thing.plant,Growing a bean plant from a seed,Faire pousser un haricot à partir d'une graine,,
+lang/fr.json,thing.race,Running across a playground,Traverser une cour en courant,,
+lang/fr.json,thing.breath,Holding your breath,Retenir son souffle,,
+lang/fr.json,thing.wash_clothes,Washing a few clothes by hand,Laver quelques habits à la main,,
+lang/fr.json,thing.moon,From one full moon to the next,D'une pleine lune à la suivante,,
+lang/fr.json,timer.drip,A tap that drips steadily,Un robinet qui goutte régulièrement,,
+lang/fr.json,timer.sand,Sand running through a small hole,Du sable qui coule par un petit trou,,
+lang/fr.json,timer.shadow,The shadow of a stick in the sun,L'ombre d'un bâton au soleil,,
+lang/fr.json,timer.swing,A weight swinging on a string,Un poids qui se balance au bout d'une ficelle,,
+lang/fr.json,timer.cars,Cars going by,Des voitures qui passent,,
+lang/fr.json,timer.dog,A dog barking,Un chien qui aboie,,
+lang/fr.json,timer.birds,Birds landing on a roof,Des oiseaux qui se posent sur un toit,,
+lang/fr.json,timer.visitors,People coming into a shop,Des gens qui entrent dans une boutique,,
+lang/fr.json,timer.wind,Leaves moving in the wind,Des feuilles qui bougent dans le vent,,
+lang/fr.json,unit.seconds,Seconds,Des secondes,,
+lang/fr.json,unit.minutes,Minutes,Des minutes,,
+lang/fr.json,unit.hours,Hours,Des heures,,
+lang/fr.json,unit.days,Days,Des jours,,
+lang/fr.json,ask.longer,Which takes longer?,Qu'est-ce qui dure le plus longtemps ?,,
+lang/fr.json,ask.shorter,Which is over sooner?,Qu'est-ce qui dure le moins longtemps ?,,
+lang/fr.json,why.longer,Think of doing each one. This one takes longer: {a}.,Imagine chaque chose. Voici ce qui dure le plus longtemps : {a}.,,
+lang/fr.json,ask.order,"Put these in order, from the shortest to the longest.","Range-les, de ce qui dure le moins longtemps à ce qui dure le plus longtemps.",,
+lang/fr.json,why.order,From the shortest to the longest: 1. {a}. 2. {b}. 3. {c}.,De la durée la plus courte à la plus longue : 1. {a}. 2. {b}. 3. {c}.,,
+lang/fr.json,ask.timer,Which one could you use to measure time?,Qu'est-ce qui pourrait servir à mesurer le temps ?,,
+lang/fr.json,why.timer,"A good timer is steady: it takes the same time, every time. The others start and stop when they like. The steady one is: {a}.","Pour mesurer le temps, il faut quelque chose de régulier, qui dure toujours aussi longtemps. Le reste arrive n'importe quand. Ce qui est régulier : {a}.",,
+lang/fr.json,ask.sundial,What time does the sundial show?,Quelle heure montre le cadran solaire ?,,
+lang/fr.json,why.sundial,"Look where the shadow falls, not where the sun is. The shadow points to {n}, so it's {time}.","Regarde où tombe l'ombre, pas où est le soleil. L'ombre montre le {n}, donc il est {time}.",,
+lang/fr.json,shadow.never,When can't a sundial tell the time?,Quand un cadran solaire ne peut-il pas donner l'heure ?,,
+lang/fr.json,shadow.never.a,At night,La nuit,,
+lang/fr.json,shadow.never.b,In the morning,Le matin,,
+lang/fr.json,shadow.never.c,At noon,À midi,,
+lang/fr.json,shadow.never.why,"A sundial needs the sun to make a shadow, and there's no sun at night.","Un cadran solaire a besoin du soleil pour faire une ombre, et il n'y a pas de soleil la nuit.",,
+lang/fr.json,shadow.cloud,Thick clouds cover the sun. What happens to the sundial?,De gros nuages cachent le soleil. Que se passe-t-il avec le cadran solaire ?,,
+lang/fr.json,shadow.cloud.a,It has no clear shadow to read,Il n'y a plus d'ombre nette à lire,,
+lang/fr.json,shadow.cloud.b,Its shadow moves faster,Son ombre avance plus vite,,
+lang/fr.json,shadow.cloud.c,It works just the same,Il marche tout aussi bien,,
+lang/fr.json,shadow.cloud.why,"Without sunshine there's no clear shadow, so there's nothing to read.","Sans soleil, il n'y a pas d'ombre nette, donc il n'y a rien à lire.",,
+lang/fr.json,shadow.moves,Why does the shadow on a sundial move?,Pourquoi l'ombre d'un cadran solaire bouge-t-elle ?,,
+lang/fr.json,shadow.moves.a,The sun crosses the sky during the day,Le soleil traverse le ciel pendant la journée,,
+lang/fr.json,shadow.moves.b,The wind pushes it,Le vent la pousse,,
+lang/fr.json,shadow.moves.c,Someone turns the stick,Quelqu'un tourne le bâton,,
+lang/fr.json,shadow.moves.why,"The shadow always falls on the side away from the sun. As the sun crosses the sky, the shadow moves round.","L'ombre tombe toujours du côté opposé au soleil. Quand le soleil traverse le ciel, l'ombre tourne.",,
+lang/fr.json,ask.candle,Each part of this candle takes 1 hour to burn. How long has it been burning?,Chaque partie de cette bougie brûle en 1 heure. Depuis combien de temps brûle-t-elle ?,,
+lang/fr.json,why.candle [one],"{n} part is gone, and each part takes 1 hour: {time}.","{n} partie a disparu, et chaque partie brûle en 1 heure : {time}.",,
+lang/fr.json,why.candle [other],"{n} parts are gone, and each part takes 1 hour: {time}.","{n} parties ont disparu, et chaque partie brûle en 1 heure : {time}.",,
+lang/fr.json,ask.left,Each part of this candle takes 1 hour to burn. How much longer can it burn?,Chaque partie de cette bougie brûle en 1 heure. Combien de temps peut-elle encore brûler ?,,
+lang/fr.json,why.left [one],"{n} part is left, and each part takes 1 hour: {time}.","Il reste {n} partie, et chaque partie brûle en 1 heure : {time}.",,
+lang/fr.json,why.left [other],"{n} parts are left, and each part takes 1 hour: {time}.","Il reste {n} parties, et chaque partie brûle en 1 heure : {time}.",,
+lang/fr.json,ask.glass,The sand takes {each} to run through. It ran through {n} times. How long was that?,Le sable met {each} à couler. Il a coulé {n} fois. Combien de temps cela fait-il ?,,
+lang/fr.json,why.glass,{n} times {each} makes {all}.,"{n} fois {each}, cela fait {all}.",,
+lang/fr.json,ask.unit,What would you measure this in?,Avec quoi mesurerais-tu cette durée ?,,
+lang/fr.json,why.unit.seconds,"It's over in less than a minute, so seconds are best.","C'est fini en moins d'une minute, donc les secondes conviennent le mieux.",,
+lang/fr.json,why.unit.minutes,"It takes more than a minute, but less than an hour, so minutes are best.","Cela dure plus d'une minute, mais moins d'une heure, donc les minutes conviennent le mieux.",,
+lang/fr.json,why.unit.hours,"It takes more than an hour, but less than a day, so hours are best.","Cela dure plus d'une heure, mais moins d'une journée, donc les heures conviennent le mieux.",,
+lang/fr.json,why.unit.days,"It takes many days, so days are best.","Cela dure de nombreux jours, donc les jours conviennent le mieux.",,
+lang/fr.json,ask.fact.minute,How many seconds are in a minute?,Combien de secondes y a-t-il dans une minute ?,,
+lang/fr.json,ask.fact.hour,How many minutes are in an hour?,Combien de minutes y a-t-il dans une heure ?,,
+lang/fr.json,ask.fact.day,How many hours are in a day?,Combien d'heures y a-t-il dans une journée ?,,
+lang/fr.json,why.fact,"60 seconds make a minute, 60 minutes make an hour, and 24 hours make a day.","60 secondes font une minute, 60 minutes font une heure et 24 heures font une journée.",,
+lang/fr.json,feel.prompt,"Can you feel 10 seconds? Press Start, count in your head, and press Stop when you think 10 seconds have gone by.","Sais-tu sentir 10 secondes ? Appuie sur Départ, compte dans ta tête, puis appuie sur Stop quand tu penses que 10 secondes sont passées.",,
+lang/fr.json,feel.start,Start,Départ,,
+lang/fr.json,feel.stop,Stop,Stop,,
+lang/fr.json,feel.counting,Counting ...,Ça compte ...,,
+lang/fr.json,feel.took [one],That was {time} second.,Il s'est passé {time} seconde.,,{time} is a number like 9.8.
+lang/fr.json,feel.took [other],That was {time} seconds.,Il s'est passé {time} secondes.,,{time} is a number like 9.8.
+lang/fr.json,feel.spot_on,"Wow, spot on!","Waouh, en plein dans le mille !",,
+lang/fr.json,feel.close,Very close!,Tout près !,,
+lang/fr.json,feel.early,A little early. Count more slowly.,Un peu trop tôt. Compte plus lentement.,,
+lang/fr.json,feel.late,A little late. Count a bit faster.,Un peu trop tard. Compte un peu plus vite.,,
+lang/fr.json,learn.parts.title,"Hours, then minutes","Les heures, puis les minutes",,
+lang/fr.json,learn.parts.text,"A digital clock shows the time in numbers. The number before the two dots is the hour. The number after them is the minutes.
+This clock shows hour 10, and 35 minutes past it.","Une horloge numérique montre l'heure avec des chiffres. Le nombre avant les deux points, c'est l'heure. Le nombre après, ce sont les minutes.
+Cette horloge montre 10 heures et 35 minutes.",,
+lang/fr.json,learn.say.title,Say the time,Dire l'heure,,
+lang/fr.json,learn.say.text,"Say the hour, then the minutes. When there are only 1 to 9 minutes, say ""oh"" first: 7:05 is ""seven oh five"".
+When the minutes are 00, it's exactly that hour, so say ""o'clock"".","Dis l'heure, puis les minutes. Quand les minutes commencent par 0, on ne dit pas le zéro : 7 h 05 se dit « sept heures cinq ».
+Quand les minutes sont 00, il est exactement cette heure-là : dis seulement l'heure.",,
+lang/fr.json,learn.next.title,The minutes start again,Les minutes recommencent,,
+lang/fr.json,learn.next.text,"An hour has 60 minutes, so the minutes count from 00 to 59. Then they start again at 00, and the hour goes up by one.
+Press the button to see what comes after 10:59.","Une heure a 60 minutes, donc les minutes vont de 00 à 59. Puis elles recommencent à 00, et l'heure augmente de un.
+Appuie sur le bouton pour voir ce qui vient après 10 h 59.",,
+lang/fr.json,learn.first.title,Which comes first?,Laquelle vient en premier ?,,
+lang/fr.json,learn.first.text,"To see which time comes first, look at the hours. The smaller hour is earlier, even if it has more minutes: 9:45 comes before 10:05.
+If the hours are the same, look at the minutes.","Pour savoir quelle heure vient en premier, regarde les heures. La plus petite vient avant, même si elle a plus de minutes : 9 h 45 vient avant 10 h 05.
+Si les heures sont les mêmes, regarde les minutes.",,
+lang/fr.json,learn.set.title,Set a clock,Mettre une horloge à l'heure,,
+lang/fr.json,learn.set.text,"You set a digital clock with buttons. Here, + makes a number go up, and − makes it go down.
+Set the hour first, then the minutes.","On met une horloge numérique à l'heure avec des boutons. Ici, + fait monter un nombre, et − le fait descendre.
+Mets d'abord l'heure, puis les minutes.",,
+lang/fr.json,ask.part_hours,Which number shows the hour?,Quel nombre montre l'heure ?,,
+lang/fr.json,ask.part_minutes,Which number shows the minutes?,Quel nombre montre les minutes ?,,
+lang/fr.json,why.part,"The hour comes before the two dots, and the minutes come after: hour {h}, and {mm} minutes.","L'heure est avant les deux points, et les minutes sont après : {h} pour les heures, et {mm} pour les minutes.",,
+lang/fr.json,ask.say,How do you say this time?,Comment dit-on cette heure ?,,
+lang/fr.json,ask.hear,Which clock shows this time?,Quelle horloge montre cette heure ?,,
+lang/fr.json,why.say,"Say the hour, then the minutes: {time} is ""{words}"".","Dis l'heure, puis les minutes : {time} se dit « {words} ».",,
+lang/fr.json,why.say_few,"The 0 before the minutes matters: {time} is ""{words}"".","Il n'y a que {m} minutes, et on ne dit pas le 0 : {time} se dit « {words} ».",,
+lang/fr.json,why.say_hour,"The minutes are 00, so it's exactly that hour: {time} is ""{words}"".","Les minutes sont 00, il est donc exactement cette heure-là : {time} se dit « {words} ».",,
+lang/fr.json,ask.next,What will the clock show one minute after {time}?,Que montrera l'horloge une minute après {time} ?,,
+lang/fr.json,why.next,Add one minute. The hour stays the same: after {time} comes {next}.,Ajoute une minute. L'heure ne change pas : après {time} vient {next}.,,
+lang/fr.json,why.next_hour,"59 is the last minute of an hour. Then the minutes go back to 00, and the hour goes up by one: after {time} comes {next}.","59 est la dernière minute d'une heure. Ensuite les minutes reviennent à 00, et l'heure augmente de un : après {time} vient {next}.",,
+lang/fr.json,ask.earliest,Which time comes first?,Quelle heure vient en premier ?,,
+lang/fr.json,ask.latest,Which time comes last?,Quelle heure vient en dernier ?,,
+lang/fr.json,why.first,"Look at the hours first, then the minutes. In order: {a}, {b}, {c}.","Regarde d'abord les heures, puis les minutes. Dans l'ordre : {a}, {b}, {c}.",,
+lang/fr.json,ask.set,Set the clock to {time}.,Mets l'horloge à {time}.,,
+lang/fr.json,why.set,"The hour is {h}, and the minutes are {mm}.","L'heure est {h}, et les minutes sont {mm}.",,
+lang/fr.json,turn.hour,Hour,Heure,,
+lang/fr.json,turn.tens,Tens of minutes,Dizaines de minutes,,
+lang/fr.json,turn.ones,Minutes,Minutes,,
+lang/fr.json,turn.up,{part}: up,{part} : plus,,
+lang/fr.json,turn.down,{part}: down,{part} : moins,,
+lang/fr.json,tick.1,One minute later,Une minute plus tard,,
+lang/fr.json,tick.60,One hour later,Une heure plus tard,,
+lang/fr.json,tick.back,Start again,Recommencer,,
+lang/fr.json,learn.day.title,"One day, 24 hours","Une journée, 24 heures",,
+lang/fr.json,learn.day.text,"A new day starts at midnight, in the middle of the night. A 24-hour clock shows 00:00 then.
+It counts through the whole day to 23:59. One minute later it's 00:00 again, and the next day begins.
+Move the slider to go through a day.","Une nouvelle journée commence à minuit, au milieu de la nuit. Une horloge de 24 heures montre alors 00:00.
+Elle compte toute la journée jusqu'à 23:59. Une minute plus tard, elle montre de nouveau 00:00, et la journée suivante commence.
+Déplace le curseur pour parcourir une journée.",,
+lang/fr.json,learn.after12.title,After 12 comes 13,Après 12 vient 13,,
+lang/fr.json,learn.after12.text,"12:00 is noon, the middle of the day. After that, a 24-hour clock just keeps counting: 13:00, 14:00, 15:00.
+So each time comes only once a day. Many countries use it every day, and timetables often use it everywhere.","12:00, c'est midi, le milieu de la journée. Ensuite, une horloge de 24 heures continue de compter : 13:00, 14:00, 15:00.
+Chaque heure ne vient donc qu'une fois par jour. Beaucoup de pays l'utilisent tous les jours, et les horaires de transport l'utilisent souvent partout.",,
+lang/fr.json,learn.parts24.title,"Morning, afternoon, evening, and night","Matin, après-midi, soir et nuit",,
+lang/fr.json,learn.parts24.text,"Small numbers are night and morning. After 12 comes the afternoon, and from about 18:00 it's evening.
+Move the slider, and watch the sky.","Les petits nombres, c'est la nuit et le matin. Après 12, c'est l'après-midi, et à partir d'environ 18 h, c'est le soir.
+Déplace le curseur, et regarde le ciel.",,
+lang/fr.json,learn.set24.title,Always two digits,Toujours deux chiffres,,
+lang/fr.json,learn.set24.text,"A 24-hour clock shows the hour with two digits, so five past nine in the morning is 09:05.
+Just after midnight the hour is 00: ten minutes after midnight is 00:10.","Une horloge de 24 heures montre l'heure avec deux chiffres : 9 h 05 du matin, c'est 09:05.
+Juste après minuit, l'heure est 00 : dix minutes après minuit, c'est 00:10.",,
+lang/fr.json,ask.midnight24,What does a 24-hour clock show at midnight?,Que montre une horloge de 24 heures à minuit ?,,
+lang/fr.json,ask.noon24,What does a 24-hour clock show at noon?,Que montre une horloge de 24 heures à midi ?,,
+lang/fr.json,why.zero,"The day starts at midnight with 00:00. Noon is the middle of the day, 12 hours later: 12:00.","La journée commence à minuit avec 00:00. Midi est au milieu de la journée, 12 heures plus tard : 12:00.",,
+lang/fr.json,why.next_day,{time} is the last minute of the day. The next day starts at {next}. A clock never shows 24:00.,{time} est la dernière minute de la journée. La journée suivante commence à {next}. Une horloge ne montre jamais 24:00.,,
+lang/fr.json,ask.later24,It's {time}. What will a 24-hour clock show in {hours}?,Il est {time}. Que montrera une horloge de 24 heures dans {hours} ?,,
+lang/fr.json,why.later24,"Count on from hour to hour, and don't stop at 12: 12, 13, 14, and so on. It will be {time}.","Compte d'heure en heure, sans t'arrêter à 12 : 12, 13, 14, et ainsi de suite. Il sera {time}.",,
+lang/fr.json,ask.partofday,What part of the day is it?,À quel moment de la journée est-on ?,,
+lang/fr.json,part.night,Night,La nuit,,
+lang/fr.json,part.morning,Morning,Le matin,,
+lang/fr.json,part.afternoon,Afternoon,L'après-midi,,
+lang/fr.json,part.evening,Evening,Le soir,,
+lang/fr.json,why.part.night,"The day starts at midnight, 00:00, and ends at 23:59. {time} is close to midnight, so it's night.","La journée commence à minuit, 00:00, et finit à 23:59. {time} est près de minuit, donc c'est la nuit.",,
+lang/fr.json,why.part.morning,"Noon is 12:00. {time} is before noon, and after the sun is up, so it's morning.","Midi, c'est 12:00. {time} est avant midi, et le soleil est levé, donc c'est le matin.",,
+lang/fr.json,why.part.afternoon,"Noon is 12:00. {time} is a few hours after noon, so it's afternoon.","Midi, c'est 12:00. {time} est quelques heures après midi, donc c'est l'après-midi.",,
+lang/fr.json,why.part.evening,"The evening starts at about 18:00, so {time} is in the evening.","Le soir commence vers 18 h, donc {time}, c'est le soir.",,
+lang/fr.json,ask.set_bus,The bus leaves at {time}. Show that time on the clock.,Le bus part à {time}. Montre cette heure sur l'horloge.,,
+lang/fr.json,ask.set_after_midnight,It's {minutes} after midnight. Set the clock.,Il est minuit passé de {minutes}. Mets l'horloge à l'heure.,,
+lang/fr.json,ask.set_before_midnight,It's exactly one hour before midnight. Set the clock.,Il est exactement une heure avant minuit. Mets l'horloge à l'heure.,,
+lang/fr.json,why.set_midnight,Midnight is 00:00. The clock should show {time}.,"Minuit, c'est 00:00. L'horloge doit montrer {time}.",,
+lang/fr.json,learn.halves.title,The day in two halves,La journée en deux moitiés,,
+lang/fr.json,learn.halves.text,"Many clocks only count to 12, so they go through their 12 hours twice a day.
+The first half, from midnight to noon, is a.m. The second half, from noon to midnight, is p.m. A digital clock shows AM or PM.
+Every day starts with a.m., then comes p.m.","Beaucoup d'horloges ne comptent que jusqu'à 12 : elles font donc deux tours de 12 heures par jour.
+En français, on dit « du matin », « de l'après-midi » ou « du soir ». Certaines horloges montrent AM ou PM : AM va de minuit à midi, et PM va de midi à minuit.
+Chaque journée commence par AM, puis vient PM.",,
+lang/fr.json,learn.to12.title,From 24 hours to 12,De 24 heures à 12,,
+lang/fr.json,learn.to12.text,"From 1:00 to 12:59, both clocks show the same hour. From 13:00, take away 12, and it's p.m.
+15:35 is 3:35 p.m., because 15 − 12 = 3.
+Move the slider, and watch both clocks.","De 1:00 à 12:59, les deux horloges montrent la même heure. À partir de 13:00, enlève 12.
+15:35, c'est 3 h 35 de l'après-midi, car 15 − 12 = 3.
+Déplace le curseur, et regarde les deux horloges.",,
+lang/fr.json,learn.to24.title,And back again,Et dans l'autre sens,,
+lang/fr.json,learn.to24.text,"To go the other way, add 12 to the hours after noon. 8:35 p.m. is 20:35, because 8 + 12 = 20.
+In the morning, the hour stays the same: 8:35 a.m. is 08:35.","Dans l'autre sens, ajoute 12 aux heures de l'après-midi et du soir. 8 h 35 du soir, c'est 20:35, car 8 + 12 = 20.
+Le matin, l'heure ne change pas : 8 h 35 du matin, c'est 08:35.",,
+lang/fr.json,learn.twelve.title,Noon and midnight,Midi et minuit,,
+lang/fr.json,learn.twelve.text,"These two are easy to mix up. 12:00 p.m. is noon, and 12:00 a.m. is midnight.
+Here's a way to remember: one minute after noon, it's already afternoon, so it's p.m. One minute after midnight, a new day has begun, so it's a.m.","On confond souvent ces deux-là. 12:00 PM, c'est midi, et 12:00 AM, c'est minuit.
+Voici une astuce : une minute après midi, c'est déjà l'après-midi, donc c'est PM. Une minute après minuit, une nouvelle journée commence, donc c'est AM.",,
+lang/fr.json,learn.order12.title,What comes first?,Qu'est-ce qui vient en premier ?,,
+lang/fr.json,learn.order12.text,"In one day, every a.m. time comes before every p.m. time: 11:40 a.m. comes before 1:00 p.m.
+And 12 comes before 1. Each half starts at 12, then goes 1, 2, 3, up to 11.","Dans une journée, toutes les heures AM viennent avant toutes les heures PM : 11:40 AM vient avant 1:00 PM.
+Et 12 vient avant 1. Chaque moitié commence à 12, puis continue avec 1, 2, 3, jusqu'à 11.",,
+lang/fr.json,half.am,a.m.,AM (le matin),,
+lang/fr.json,half.pm,p.m.,PM (l'après-midi ou le soir),,
+lang/fr.json,ask.half,Is this a.m. or p.m.?,Est-ce AM ou PM ?,,
+lang/fr.json,why.am,"It's between midnight and noon, so it's a.m.: {time}.","C'est entre minuit et midi, donc c'est AM : {time}.",,
+lang/fr.json,why.pm,"It's between noon and midnight, so it's p.m.: {time}.","C'est entre midi et minuit, donc c'est PM : {time}.",,
+lang/fr.json,event.sunrise,The sun comes up at {time}.,Le soleil se lève à {time}.,,
+lang/fr.json,event.breakfast,You eat breakfast at {time}.,Tu prends ton petit-déjeuner à {time}.,,
+lang/fr.json,event.start,School starts at {time}.,L'école commence à {time}.,,
+lang/fr.json,event.asleep,"It's dark, and everyone is asleep. It's {time}.","Il fait noir, et tout le monde dort. Il est {time}.",,
+lang/fr.json,event.break,"It's {time}, and the morning break begins.","Il est {time}, et la récréation du matin commence.",,
+lang/fr.json,event.home,You come home from school at {time}.,Tu rentres de l'école à {time}.,,
+lang/fr.json,event.sunset,The sun goes down at {time}.,Le soleil se couche à {time}.,,
+lang/fr.json,event.supper,You eat supper at {time}.,Tu dînes à {time}.,,
+lang/fr.json,event.bed,You go to bed at {time}.,Tu vas te coucher à {time}.,,
+lang/fr.json,event.lunch,You eat lunch at {time}.,Tu déjeunes à {time}.,,
+lang/fr.json,ask.to12,How do you say {time} on a 12-hour clock?,Comment dit-on {time} avec une horloge de 12 heures ?,,
+lang/fr.json,why.to12,"{h} is more than 12, so take away 12: {h} − 12 = {r}. {a} is {b}.","{h} est plus grand que 12, alors enlève 12 : {h} − 12 = {r}. {a}, c'est {b}.",,
+lang/fr.json,why.to12_am,"It's before noon, so the hour stays the same: {a} is {b}.","C'est avant midi, donc l'heure ne change pas : {a}, c'est {b}.",,
+lang/fr.json,ask.to24,What does a 24-hour clock show at {time}?,Que montre une horloge de 24 heures quand il est {time} ?,,
+lang/fr.json,why.to24,"It's after noon, so add 12 to the hour: {r} + 12 = {h}. {a} is {b}.","C'est après midi, alors ajoute 12 à l'heure : {r} + 12 = {h}. {a}, c'est {b}.",,
+lang/fr.json,ask.setpm,Set this 24-hour clock to {time}.,Mets cette horloge de 24 heures à l'heure : il est {time}.,,
+lang/fr.json,ask.noon,"Which one is noon, the middle of the day?","Laquelle est midi, le milieu de la journée ?",,
+lang/fr.json,ask.midnight,"Which one is midnight, the middle of the night?","Laquelle est minuit, le milieu de la nuit ?",,
+lang/fr.json,why.noon,"One minute after noon it's already afternoon, so noon is 12:00 p.m.","Une minute après midi, c'est déjà l'après-midi, donc midi, c'est 12:00 PM.",,
+lang/fr.json,why.midnight,"Midnight starts a new day, and every day starts with a.m., so midnight is 12:00 a.m.","Minuit commence une nouvelle journée, et chaque journée commence par AM, donc minuit, c'est 12:00 AM.",,
+lang/fr.json,why.after_noon,{a} is just after noon. The hour stays 12: {b}.,"{a}, c'est juste après midi. L'heure reste 12 : {b}.",,
+lang/fr.json,why.after_midnight,"{a} is just after midnight, at the very start of the day. The hour is 00: {b}.","{a}, c'est juste après minuit, au tout début de la journée. L'heure est 00 : {b}.",,
+lang/fr.json,why.first12,"a.m. comes before p.m., and in each half 12 comes before 1. In order: {a}, {b}, {c}.","AM vient avant PM, et dans chaque moitié 12 vient avant 1. Dans l'ordre : {a}, {b}, {c}.",,
+lang/fr.json,fig.scale,"A short line for a clap, a longer one for brushing your teeth, and a much longer one for a night's sleep.","Une ligne courte pour taper dans ses mains, une plus longue pour se brosser les dents, et une bien plus longue pour une nuit de sommeil.",,
+lang/fr.json,fig.glass,"An hourglass, with sand running through it.","Un sablier, avec du sable qui coule.",,
+lang/fr.json,fig.glass_turns,An hourglass. The sand has run through {n} times.,Un sablier. Le sable a coulé {n} fois.,,
+lang/fr.json,fig.sundial,A sundial. Its shadow points to {n}.,Un cadran solaire. Son ombre montre le {n}.,,
+lang/fr.json,fig.candle,A candle marked in {parts} equal parts. {gone} are gone.,Une bougie marquée en {parts} parties égales. {gone} ont disparu.,,
+lang/fr.json,fig.units,"60 seconds make 1 minute, 60 minutes make 1 hour, and 24 hours make 1 day.","60 secondes font 1 minute, 60 minutes font 1 heure et 24 heures font 1 journée.",,
+lang/fr.json,fig.digital,A digital clock. It shows {time}.,Une horloge numérique. Elle montre {time}.,,
+lang/fr.json,fig.day,"A picture of the day, from midnight to midnight, at {time}.","Un dessin de la journée, de minuit à minuit, à {time}.",,
+lang/fr.json,fig.move_sun,Move the sun,Déplace le soleil,,
+lang/fr.json,fig.burn,Let the candle burn,Laisse brûler la bougie,,
+lang/fr.json,fig.move_day,Move through the day,Parcours la journée,,
+lang/fr.json,fig.short,Clap,Taper,,"Under a line in a drawing. Keep it to one short word, like fig.medium and fig.longest."
+lang/fr.json,fig.medium,Teeth,Dents,,
+lang/fr.json,fig.longest,Sleep,Sommeil,,
+lang/fr.json,count.seconds,seconds,secondes,,
+lang/fr.json,count.minutes,minutes,minutes,,
+lang/fr.json,count.hours,hours,heures,,
+lang/fr.json,count.one_minutes,minute,minute,,
+lang/fr.json,count.one_hours,hour,heure,,
+lang/fr.json,count.one_days,day,journée,,
+lang/fr.json,learn.face.title,Meet the clock,Voici l'horloge,,
+lang/fr.json,learn.face.text,"This clock has the numbers 1 to 12 round the edge, and two hands.
+The short hand shows the hour. The long hand shows the minutes.
+Both hands go round the same way: from 12 to 1, then to 2, then to 3. Try moving them.","Cette horloge a les nombres de 1 à 12 autour du cadran, et deux aiguilles.
+La petite aiguille montre les heures. La grande aiguille montre les minutes.
+Les deux tournent dans le même sens : du 12 au 1, puis au 2, puis au 3. Essaie de les déplacer.",,
+lang/fr.json,learn.oclock.title,O'clock,Les heures pile,,
+lang/fr.json,learn.oclock.text,"When the long hand points straight up to 12, it's exactly an hour. We say ""o'clock"".
+Then look at the short hand to see which hour. Here it points to 4, so it's 4 o'clock.","Quand la grande aiguille montre le 12, tout en haut, c'est une heure pile.
+Regarde ensuite la petite aiguille pour savoir laquelle. Ici elle montre le 4, donc il est 4 heures.",,
+lang/fr.json,learn.nexthour.title,One hour later,Une heure plus tard,,
+lang/fr.json,learn.nexthour.text,"In one hour, the long hand goes all the way round and comes back to 12. In the same time, the short hand only moves on to the next number.
+Take the long hand all the way round, and watch the short hand.
+After 12 o'clock comes 1 o'clock, and the numbers start again.","En une heure, la grande aiguille fait tout le tour et revient sur le 12. Pendant ce temps, la petite aiguille avance seulement jusqu'au nombre suivant.
+Fais faire un tour complet à la grande aiguille, et regarde la petite.
+Après 12 heures vient 1 heure, et les nombres recommencent.",,
+lang/fr.json,learn.sethour.title,Set the clock,Mets l'horloge à l'heure,,
+lang/fr.json,learn.sethour.text,"Now you move the hands.
+First put the long hand on 12. Then turn the short hand to the hour.","Maintenant, c'est toi qui déplaces les aiguilles.
+Mets d'abord la grande aiguille sur le 12. Puis tourne la petite aiguille jusqu'à l'heure.",,
+lang/fr.json,learn.half.title,Half an hour,Une demi-heure,,
+lang/fr.json,learn.half.text,"The long hand takes one hour to go all the way round. When it points to 6, it has gone half of the way: half an hour has gone by, or 30 minutes.
+So when the long hand points to 6, we say ""half past"".
+Press the button to see half an hour go by.","La grande aiguille met une heure à faire tout le tour. Quand elle montre le 6, elle a fait la moitié du tour : une demi-heure est passée, ou 30 minutes.
+Alors, quand la grande aiguille montre le 6, on dit « et demie ».
+Appuie sur le bouton pour voir passer une demi-heure.",,
+lang/fr.json,learn.halfshort.title,The short hand moves too,La petite aiguille avance aussi,,
+lang/fr.json,learn.halfshort.text,"While the long hand goes round, the short hand moves slowly to the next number.
+At half past 4, half of the hour has gone by, so the short hand is halfway between 4 and 5.
+Move the long hand, and watch the short hand.","Pendant que la grande aiguille tourne, la petite avance lentement vers le nombre suivant.
+À 4 heures et demie, la moitié de l'heure est passée, donc la petite aiguille est à mi-chemin entre le 4 et le 5.
+Déplace la grande aiguille, et regarde la petite.",,
+lang/fr.json,learn.halfread.title,Which hour is it?,Quelle heure dire ?,,
+lang/fr.json,learn.halfread.text,"At half past, the short hand is between two numbers. Say the one it has already passed.
+Here it has passed 4, and it hasn't reached 5 yet. So it's half past 4, not half past 5.","À « et demie », la petite aiguille est entre deux nombres. Dis celui qu'elle a déjà passé.
+Ici, elle a passé le 4, et elle n'est pas encore au 5. Il est donc 4 heures et demie, pas 5 heures et demie.",,
+lang/fr.json,learn.halfset.title,Set the clock to half past,Régler l'horloge sur « et demie »,,
+lang/fr.json,learn.halfset.text,"First put the long hand on 6 for half past, or on 12 for o'clock.
+Then turn the short hand. For half past, it stops halfway after the hour.","Mets d'abord la grande aiguille sur le 6 pour « et demie », ou sur le 12 pour une heure pile.
+Puis tourne la petite aiguille. Pour « et demie », elle s'arrête à mi-chemin après l'heure.",,
+lang/fr.json,learn.quarters.title,Four quarters,Quatre quarts,,
+lang/fr.json,learn.quarters.text,"Cut the clock into four equal parts, like a cake. Each part is a quarter of an hour, and that's 15 minutes.
+From 12, the long hand goes to 3, then 6, then 9, and back to 12. Press the button to go round, one quarter at a time.","Coupe l'horloge en quatre parts égales, comme un gâteau. Chaque part est un quart d'heure, et cela fait 15 minutes.
+Depuis le 12, la grande aiguille va au 3, puis au 6, puis au 9, et revient au 12. Appuie sur le bouton pour avancer d'un quart d'heure à la fois.",,
+lang/fr.json,learn.quarterpast.title,Quarter past,Et quart,,
+lang/fr.json,learn.quarterpast.text,"When the long hand points to 3, a quarter of an hour has gone by. We say ""quarter past"".
+The short hand has moved only a little way past the hour. Here it's just after 4, so it's quarter past 4.","Quand la grande aiguille montre le 3, un quart d'heure est passé. On dit « et quart ».
+La petite aiguille n'a avancé que d'un petit peu après l'heure. Ici elle est juste après le 4, donc il est 4 heures et quart.",,
+lang/fr.json,learn.quarterto.title,Quarter to,Moins le quart,,
+lang/fr.json,learn.quarterto.text,"When the long hand points to 9, there's only a quarter of an hour left until the next hour. We say ""quarter to"", and name the hour that's coming.
+Here the short hand is nearly at 5, so it's quarter to 5.","Quand la grande aiguille montre le 9, il ne reste qu'un quart d'heure avant l'heure suivante. On dit l'heure qui arrive, « moins le quart ».
+Ici la petite aiguille est presque sur le 5, donc il est 5 heures moins le quart.",,
+lang/fr.json,learn.pastto.title,Past or to?,« Et » ou « moins » ?,,
+lang/fr.json,learn.pastto.text,"On the right side of the clock, the long hand is moving away from the hour, so we say ""past"". On the left side, it's climbing back up to the next hour, so we say ""to"".
+Move the hands, and see how the words change.","À droite de l'horloge, la grande aiguille s'éloigne de l'heure : on dit « et quart ». À gauche, elle remonte vers l'heure suivante : on dit « moins le quart ».
+Déplace les aiguilles, et regarde changer les mots.",,
+lang/fr.json,learn.quarterset.title,Set the quarters,Régler les quarts d'heure,,
+lang/fr.json,learn.quarterset.text,"First put the long hand on 3 for quarter past, on 9 for quarter to, or on 6 for half past.
+Then turn the short hand: just after the hour for quarter past, and just before it for quarter to.","Mets d'abord la grande aiguille sur le 3 pour « et quart », sur le 9 pour « moins le quart », ou sur le 6 pour « et demie ».
+Puis tourne la petite aiguille : juste après l'heure pour « et quart », et juste avant pour « moins le quart ».",,
+lang/fr.json,learn.fives.title,Count in fives,Compte de cinq en cinq,,
+lang/fr.json,learn.fives.text,"The long hand takes 5 minutes to go from one number to the next.
+So start at 12 and count in fives: 1 is 5 minutes, 2 is 10, 3 is 15, and so on.
+Move the long hand, and count with it.","La grande aiguille met 5 minutes pour aller d'un nombre au suivant.
+Alors pars du 12 et compte de cinq en cinq : le 1, c'est 5 minutes, le 2, c'est 10, le 3, c'est 15, et ainsi de suite.
+Déplace la grande aiguille, et compte avec elle.",,
+lang/fr.json,learn.fivepast.title,Minutes past the hour,Les minutes après l'heure,,
+lang/fr.json,learn.fivepast.text,"From 12 down to 6, say how many minutes have gone by since the hour.
+Here the long hand points to 4. Count 5, 10, 15, 20: it's twenty past 4.","Du 12 jusqu'au 6, dis l'heure, puis combien de minutes sont passées.
+Ici la grande aiguille montre le 4. Compte 5, 10, 15, 20 : il est 4 heures vingt.",,
+lang/fr.json,learn.fiveto.title,Minutes to the next hour,Les minutes avant l'heure suivante,,
+lang/fr.json,learn.fiveto.text,"After 6, say how many minutes are left until the next hour. Start at 12 and count back: 11 is 5, 10 is 10, 9 is a quarter, and 8 is 20.
+Here the long hand points to 8, and the short hand is getting close to 5. So it's twenty to 5.","Après le 6, dis combien de minutes il reste avant l'heure suivante. Pars du 12 et compte en reculant : le 11, c'est 5, le 10, c'est 10, le 9, c'est un quart, et le 8, c'est 20.
+Ici la grande aiguille montre le 8, et la petite s'approche du 5. Il est donc 5 heures moins vingt.",,
+lang/fr.json,learn.fivedigital.title,The same time in numbers,La même heure en chiffres,,
+lang/fr.json,learn.fivedigital.text,"A digital clock always counts the minutes after the hour, all the way to 59.
+So twenty to 5 is 4:40. The hour is still 4, and 40 minutes have gone by.
+Move the hands, and compare the two clocks.","Une horloge numérique compte toujours les minutes après l'heure, jusqu'à 59.
+Alors 5 heures moins vingt, c'est 4 h 40. L'heure est encore 4, et 40 minutes sont passées.
+Déplace les aiguilles, et compare les deux horloges.",,
+lang/fr.json,learn.fiveset.title,Set the clock,Mets l'horloge à l'heure,,
+lang/fr.json,learn.fiveset.text,"First put the long hand on the right number: count in fives from 12, forward for ""past"" and back for ""to"".
+Then turn the short hand near the hour: after it for ""past"", and before it for ""to"".","Mets d'abord la grande aiguille sur le bon nombre : compte de cinq en cinq depuis le 12, en avant, ou en arrière si on dit « moins ».
+Puis tourne la petite aiguille près de l'heure : après elle, ou avant elle si on dit « moins ».",,
+lang/fr.json,learn.marks.title,The small marks,Les petits traits,,
+lang/fr.json,learn.marks.text,"Look at the small marks between the numbers. Each one is 1 minute.
+Just after 12, count them one by one: 1, 2, 3, 4. The next mark is at number 1, and that's 5 minutes.","Regarde les petits traits entre les nombres. Chacun vaut 1 minute.
+Juste après le 12, compte-les un par un : 1, 2, 3, 4. Le trait suivant est au nombre 1, et cela fait 5 minutes.",,
+lang/fr.json,learn.fivesones.title,"Fives first, then ones","D'abord par cinq, puis un par un",,
+lang/fr.json,learn.fivesones.text,"You don't need to count every mark. Count in fives to the last number the long hand has passed, then count on one for each small mark.
+Here it has passed 4, which is 20, and gone 3 marks more: 21, 22, 23. So it's 23 minutes past 4.","Pas besoin de compter tous les traits. Compte de cinq en cinq jusqu'au dernier nombre que la grande aiguille a passé, puis ajoute un pour chaque petit trait.
+Ici elle a passé le 4, soit 20, et elle est 3 traits plus loin : 21, 22, 23. Il est donc 4 heures 23.",,
+lang/fr.json,learn.anyto.title,After half past,Après la demie,,
+lang/fr.json,learn.anyto.text,"After half past, say the minutes left until the next hour. Start at 12 and count back: in fives first, then in ones.
+Here, count back to 8: that's 20. Then 3 marks more: 21, 22, 23. So it's 23 minutes to 5.
+You can check it: 37 minutes have gone by, and 37 + 23 = 60.","Après la demie, dis les minutes qui restent avant l'heure suivante. Pars du 12 et compte en reculant : d'abord de cinq en cinq, puis un par un.
+Ici, recule jusqu'au 8 : cela fait 20. Puis encore 3 traits : 21, 22, 23. Il est donc 5 heures moins 23.
+Tu peux vérifier : 37 minutes sont passées, et 37 + 23 = 60.",,
+lang/fr.json,learn.nearhour.title,Nearly the hour,Presque l'heure pile,,
+lang/fr.json,learn.nearhour.text,"Close to an hour, the short hand seems to point right at the number. The long hand tells you if the hour has come yet.
+Here the short hand seems to point to 5. But the long hand hasn't reached 12, so it isn't 5 o'clock yet: it's 2 minutes to 5.
+Press the button to see the minutes go by.","Tout près d'une heure pile, la petite aiguille semble déjà sur le nombre. C'est la grande aiguille qui te dit si l'heure est arrivée.
+Ici la petite aiguille semble montrer le 5. Mais la grande n'est pas encore au 12, donc il n'est pas encore 5 heures : il est 5 heures moins 2.
+Appuie sur le bouton pour voir passer les minutes.",,
+lang/fr.json,learn.anyset.title,Set the clock to the minute,Régler l'horloge à la minute près,,
+lang/fr.json,learn.anyset.text,"Now the long hand can stop at every small mark.
+Move it near the right place first, then go on one mark at a time. Turn the short hand last.","Maintenant, la grande aiguille peut s'arrêter à chaque petit trait.
+Amène-la d'abord près du bon endroit, puis avance d'un trait à la fois. Tourne la petite aiguille en dernier.",,
+lang/fr.json,learn.third.title,A third hand,Une troisième aiguille,,
+lang/fr.json,learn.third.text,"Some clocks have a third hand, long and thin. It shows the seconds.
+It's the fastest hand: it goes all the way round once every minute. The long hand takes an hour, and the short hand takes 12 hours.
+Press the button, and let the clock run.","Certaines horloges ont une troisième aiguille, longue et fine. Elle montre les secondes.
+C'est la plus rapide : elle fait tout le tour en une minute. La grande aiguille met une heure, et la petite met 12 heures.
+Appuie sur le bouton, et laisse tourner l'horloge.",,
+lang/fr.json,learn.readsec.title,Read the seconds,Lire les secondes,,
+lang/fr.json,learn.readsec.text,"Read the thin hand the same way as the long one. From one number to the next is 5 seconds, and each small mark is 1 second.
+Here it points to 4: count 5, 10, 15, 20. That's 20 seconds.
+Move the thin hand, and read it.","Lis l'aiguille fine comme la grande. D'un nombre au suivant, il y a 5 secondes, et chaque petit trait vaut 1 seconde.
+Ici elle montre le 4 : compte 5, 10, 15, 20. Cela fait 20 secondes.
+Déplace l'aiguille fine, et lis-la.",,
+lang/fr.json,learn.sixty.title,After 59 seconds,Après 59 secondes,,
+lang/fr.json,learn.sixty.text,"60 seconds make 1 minute. So after 59 seconds, the thin hand is back at 12, and the seconds start again at 0. The long hand has reached the next small mark: one more minute.
+Press the button until a new minute starts.","60 secondes font 1 minute. Alors après 59 secondes, l'aiguille fine revient au 12, et les secondes recommencent à 0. La grande aiguille est arrivée au petit trait suivant : une minute de plus.
+Appuie sur le bouton jusqu'à ce qu'une nouvelle minute commence.",,
+lang/fr.json,learn.three.title,Read all three hands,Lire les trois aiguilles,,
+lang/fr.json,learn.three.text,"Read the short hand, then the long hand, then the thin hand: hours, minutes, and seconds. In numbers, they come in the same order.
+This clock shows 4:20:35. That's 20 minutes and 35 seconds past 4.
+The long hand moves slowly between two marks while the seconds go by. Read the mark it has already passed.","Lis la petite aiguille, puis la grande, puis l'aiguille fine : les heures, les minutes et les secondes. En chiffres, elles viennent dans le même ordre.
+Cette horloge montre 4 h 20 min 35 s : 4 heures, 20 minutes et 35 secondes.
+La grande aiguille avance lentement entre deux traits pendant que passent les secondes. Lis le trait qu'elle a déjà passé.",,
+lang/fr.json,learn.setsec.title,Set the seconds,Régler les secondes,,
+lang/fr.json,learn.setsec.text,"Here you move only the thin hand.
+Count in fives to the nearest number, then go on one small mark at a time.","Ici, tu déplaces seulement l'aiguille fine.
+Compte de cinq en cinq jusqu'au nombre le plus proche, puis avance d'un petit trait à la fois.",,
+lang/fr.json,learn.letters.title,Numbers made of letters,Des nombres en lettres,,
+lang/fr.json,learn.letters.text,"Long ago, the Romans wrote numbers with letters. We still see them today, for example in the names of kings and queens, and on the chapters of books.
+Start with three letters: I is 1, V is 5, and X is 10.
+For 2 and 3, write more ones: II is 2, and III is 3.","Il y a très longtemps, les Romains écrivaient les nombres avec des lettres. On les voit encore aujourd'hui, par exemple dans les noms des rois et des reines, et sur les chapitres des livres.
+Commence par trois lettres : I vaut 1, V vaut 5 et X vaut 10.
+Pour 2 et 3, écris plusieurs I : II vaut 2, et III vaut 3.",,
+lang/fr.json,learn.add.title,A smaller letter after: add,Une petite lettre après : ajoute,,
+lang/fr.json,learn.add.text,"When a smaller letter comes after a bigger one, add it.
+VI is 5 + 1, so it's 6. XII is 10 + 1 + 1, so it's 12.
+Move the slider, and see how each number is made.","Quand une lettre plus petite vient après une plus grande, ajoute-la.
+VI, c'est 5 + 1, donc 6. XII, c'est 10 + 1 + 1, donc 12.
+Déplace le curseur, et regarde comment chaque nombre est formé.",,
+lang/fr.json,learn.less.title,A smaller letter before: take away,Une petite lettre avant : enlève,,
+lang/fr.json,learn.less.text,"The same letter comes at most three times in a row. So 4 and 9 are written another way.
+When a smaller letter comes before a bigger one, take it away. IV is 5 − 1, so it's 4. IX is 10 − 1, so it's 9.
+The order matters: IV is 4, but VI is 6.","La même lettre vient au plus trois fois de suite. Alors 4 et 9 s'écrivent autrement.
+Quand une lettre plus petite vient avant une plus grande, enlève-la. IV, c'est 5 − 1, donc 4. IX, c'est 10 − 1, donc 9.
+L'ordre compte : IV vaut 4, mais VI vaut 6.",,
+lang/fr.json,learn.big.title,Bigger numbers,Des nombres plus grands,,
+lang/fr.json,learn.big.text,"Write the tens first, then the ones. 24 is XX for 20, then IV for 4: XXIV.
+Two more letters help with bigger numbers: L is 50, and C is 100. The rules stay the same, so XL is 50 − 10 = 40.
+Move the slider to see every number up to 100.","Écris d'abord les dizaines, puis les unités. 24, c'est XX pour 20, puis IV pour 4 : XXIV.
+Deux autres lettres servent pour les plus grands nombres : L vaut 50, et C vaut 100. Les règles restent les mêmes, donc XL, c'est 50 − 10 = 40.
+Déplace le curseur pour voir tous les nombres jusqu'à 100.",,
+lang/fr.json,learn.romanclock.title,Roman numerals on a clock,Les chiffres romains sur une horloge,,
+lang/fr.json,learn.romanclock.text,"Many clocks use Roman numerals. The hands work just the same, and every number is in its usual place: XII at the top, III on the right, VI at the bottom, and IX on the left.
+Turn the short hand, and read each hour.","Beaucoup d'horloges utilisent les chiffres romains. Les aiguilles marchent de la même façon, et chaque nombre est à sa place habituelle : XII en haut, III à droite, VI en bas et IX à gauche.
+Tourne la petite aiguille, et lis chaque heure.",,
+lang/fr.json,learn.four.title,Two ways to write 4 on a clock,Deux façons d'écrire 4 sur une horloge,,
+lang/fr.json,learn.four.text,"Look at the 4 on this clock. It's IIII, not IV! Many clocks do this because of how it looks: IIII is wide, like the VIII across from it, so the two sides look balanced.
+This is special to clocks. Almost everywhere else, 4 is written IV.
+Some clocks use IV too, so you may see either one. Press the button to change it.","Regarde le 4 de cette horloge. C'est IIII, pas IV ! Beaucoup d'horloges font ainsi parce que c'est plus joli : IIII est large, comme le VIII en face, alors les deux côtés semblent équilibrés.
+C'est spécial aux horloges. Presque partout ailleurs, 4 s'écrit IV.
+Certaines horloges utilisent aussi IV : tu peux donc voir l'un ou l'autre. Appuie sur le bouton pour changer.",,IIII for 4 is only on clocks. No page or question before this one shows it.
+lang/fr.json,learn.romanread.title,Tell the time,Lire l'heure,,
+lang/fr.json,learn.romanread.text,"Read the short hand for the hour. For the minutes, start at XII and count in fives, just as you did before.
+Here the short hand has passed VIII, and the long hand points to IIII: twenty past 8.","Lis la petite aiguille pour l'heure. Pour les minutes, pars du XII et compte de cinq en cinq, comme avant.
+Ici la petite aiguille a passé le VIII, et la grande montre le IIII : il est 8 heures vingt.",,
+lang/fr.json,hands.short,The short hand,La petite aiguille,,
+lang/fr.json,hands.long,The long hand,La grande aiguille,,
+lang/fr.json,hands.thin,The thin hand,L'aiguille fine,,
+lang/fr.json,ask.hand_hour,Which hand shows the hour?,Quelle aiguille montre les heures ?,,
+lang/fr.json,ask.hand_minute,Which hand shows the minutes?,Quelle aiguille montre les minutes ?,,
+lang/fr.json,why.which_hand,"The short hand shows the hour, and the long hand shows the minutes.","La petite aiguille montre les heures, et la grande aiguille montre les minutes.",,
+lang/fr.json,ask.short_points,Which number does the short hand point to?,Quel nombre montre la petite aiguille ?,,
+lang/fr.json,ask.long_points,Which number does the long hand point to?,Quel nombre montre la grande aiguille ?,,
+lang/fr.json,why.short_points,"Find the shorter of the two hands, and follow it to the edge: it points to {n}.","Trouve la plus courte des deux aiguilles, et suis-la jusqu'au bord : elle montre le {n}.",,
+lang/fr.json,why.long_points,"Find the longer of the two hands, and follow it to the edge: it points to {n}.","Trouve la plus longue des deux aiguilles, et suis-la jusqu'au bord : elle montre le {n}.",,
+lang/fr.json,ask.next_hour,What time will it be one hour later?,Quelle heure sera-t-il une heure plus tard ?,,
+lang/fr.json,why.next_hand_hour,"It's {a}. In one hour, the short hand moves on to the next number: {b}.","Il est {a}. En une heure, la petite aiguille avance jusqu'au nombre suivant : {b}.",,
+lang/fr.json,why.next_hour_12,"It's {a}. After 12 the numbers start again at 1, so next comes {b}.","Il est {a}. Après le 12, les nombres recommencent à 1 : ensuite vient {b}.",,
+lang/fr.json,ask.long_at,It's {time}. Which number does the long hand point to?,Il est {time}. Quel nombre montre la grande aiguille ?,,
+lang/fr.json,why.long_half,"At half past, the long hand has gone halfway round, so it points to 6.","À « et demie », la grande aiguille a fait la moitié du tour, donc elle montre le 6.",,
+lang/fr.json,why.long_oclock,"When it's something o'clock, the long hand points straight up to 12.","Quand c'est une heure pile, la grande aiguille montre le 12, tout en haut.",,
+lang/fr.json,ask.short_at,It's {time}. Where does the short hand point?,Il est {time}. Que montre la petite aiguille ?,,
+lang/fr.json,between,Halfway between {a} and {b},À mi-chemin entre le {a} et le {b},,
+lang/fr.json,straight,Straight at {n},Exactement le {n},,
+lang/fr.json,why.short_half,"Half of the hour has gone by, so the short hand has passed {a} and is halfway to {b}.","La moitié de l'heure est passée, donc la petite aiguille a passé le {a} et elle est à mi-chemin du {b}.",,
+lang/fr.json,ask.quarters,The long hand has gone from 12 to {n}. How many minutes is that?,La grande aiguille est allée du 12 au {n}. Cela fait combien de minutes ?,,
+lang/fr.json,why.quarters [one],"That's 1 quarter of the way round, and each quarter is 15 minutes: {m} minutes.","C'est 1 quart du tour, et chaque quart fait 15 minutes : {m} minutes.",,
+lang/fr.json,why.quarters [other],"That's {n} quarters of the way round, and each quarter is 15 minutes: {m} minutes.","Ce sont {n} quarts du tour, et chaque quart fait 15 minutes : {m} minutes.",,
+lang/fr.json,ask.coming_hour,The long hand is at 9. Which hour is coming next?,La grande aiguille est au 9. Quelle heure arrive ?,,
+lang/fr.json,why.coming_hour,"The short hand has passed {a} and is nearly at {b}, so the hour that's coming is {b}.","La petite aiguille a passé le {a} et elle est presque au {b}, donc l'heure qui arrive est {b}.",,
+lang/fr.json,ask.minutes_past,How many minutes past the hour does the long hand show?,Combien de minutes après l'heure pile montre la grande aiguille ?,,
+lang/fr.json,why.fives,The long hand points to {n}. Count in fives from 12 to {n}: {m} minutes.,La grande aiguille montre le {n}. Compte de cinq en cinq du 12 jusqu'au {n} : {m} minutes.,,
+lang/fr.json,ask.minutes_left,How many minutes are left until the next hour?,Combien de minutes reste-t-il avant l'heure suivante ?,,
+lang/fr.json,why.minutes_left,The long hand points to {n}. Count in fives from {n} on to 12: {m} minutes.,La grande aiguille montre le {n}. Compte de cinq en cinq du {n} jusqu'au 12 : {m} minutes.,,
+lang/fr.json,ask.same_digital,Which digital clock shows the same time?,Quelle horloge numérique montre la même heure ?,,
+lang/fr.json,why.same_digital,"The short hand has passed {h}, so the hour is {h}. The long hand points to {n}, and that's {m} minutes: {time}.","La petite aiguille a passé le {h}, donc l'heure est {h}. La grande aiguille montre le {n}, et cela fait {m} minutes : {time}.",,
+lang/fr.json,why.marks [one],Count in fives to {a}: that's {five}. Then 1 small mark more: {m} minutes.,Compte de cinq en cinq jusqu'au {a} : cela fait {five}. Puis 1 petit trait de plus : {m} minutes.,,
+lang/fr.json,why.marks [other],Count in fives to {a}: that's {five}. Then {n} small marks more: {m} minutes.,Compte de cinq en cinq jusqu'au {a} : cela fait {five}. Puis {n} petits traits de plus : {m} minutes.,,
+lang/fr.json,why.marks_start [one],"The long hand is 1 small mark after 12, and each mark is 1 minute: 1 minute.","La grande aiguille est 1 petit trait après le 12, et chaque trait vaut 1 minute : 1 minute.",,
+lang/fr.json,why.marks_start [other],"The long hand is {n} small marks after 12, and each mark is 1 minute: {n} minutes.","La grande aiguille est {n} petits traits après le 12, et chaque trait vaut 1 minute : {n} minutes.",,
+lang/fr.json,why.any_to,"Count back from 12 to the long hand, in fives and then in ones: {r}. So it's {time}. Check: {m} + {r} = 60.","Recule du 12 jusqu'à la grande aiguille, de cinq en cinq, puis un par un : {r}. Il est donc {time}. Vérifie : {m} + {r} = 60.",,
+lang/fr.json,why.nearly,"The long hand hasn't reached 12 yet, so it isn't {o} yet. It's {time}.","La grande aiguille n'est pas encore au 12, donc il n'est pas encore {o}. Il est {time}.",,
+lang/fr.json,why.just_past,"The long hand has just gone past 12, so {o} has already come. It's {time}.","La grande aiguille vient de passer le 12, donc l'heure pile, {o}, est déjà passée. Il est {time}.",,
+lang/fr.json,ask.turns.thin,Which hand goes all the way round in one minute?,Quelle aiguille fait tout le tour en une minute ?,,
+lang/fr.json,ask.turns.long,Which hand goes all the way round in one hour?,Quelle aiguille fait tout le tour en une heure ?,,
+lang/fr.json,ask.turns.short,Which hand goes all the way round in 12 hours?,Quelle aiguille fait tout le tour en 12 heures ?,,
+lang/fr.json,why.turns,"The thin hand is the fastest: one minute. The long hand takes one hour, and the short hand takes 12 hours.","L'aiguille fine est la plus rapide : une minute. La grande aiguille met une heure, et la petite met 12 heures.",,
+lang/fr.json,ask.seconds,How many seconds does the thin hand show?,Combien de secondes montre l'aiguille fine ?,,
+lang/fr.json,why.seconds_five,The thin hand points to {a}. Count in fives from 12 to {a}: {s} seconds.,L'aiguille fine montre le {a}. Compte de cinq en cinq du 12 jusqu'au {a} : {s} secondes.,,
+lang/fr.json,why.seconds [one],Count in fives to {a}: that's {five}. Then 1 small mark more: {s} seconds.,Compte de cinq en cinq jusqu'au {a} : cela fait {five}. Puis 1 petit trait de plus : {s} secondes.,,
+lang/fr.json,why.seconds [other],Count in fives to {a}: that's {five}. Then {n} small marks more: {s} seconds.,Compte de cinq en cinq jusqu'au {a} : cela fait {five}. Puis {n} petits traits de plus : {s} secondes.,,
+lang/fr.json,why.seconds_start [one],"The thin hand is 1 small mark after 12, and each mark is 1 second: 1 second.","L'aiguille fine est 1 petit trait après le 12, et chaque trait vaut 1 seconde : 1 seconde.",,
+lang/fr.json,why.seconds_start [other],"The thin hand is {n} small marks after 12, and each mark is 1 second: {n} seconds.","L'aiguille fine est {n} petits traits après le 12, et chaque trait vaut 1 seconde : {n} secondes.",,
+lang/fr.json,ask.next_second,It's {time}. What time will it be one second later?,Il est {time}. Quelle heure sera-t-il une seconde plus tard ?,,
+lang/fr.json,why.next_second,Add one second. The minutes stay the same: after {a} comes {b}.,Ajoute une seconde. Les minutes ne changent pas : après {a} vient {b}.,,
+lang/fr.json,why.next_minute,"After 59 seconds a new minute starts. The seconds go back to 00, and the minutes go up by one: after {a} comes {b}.","Après 59 secondes, une nouvelle minute commence. Les secondes reviennent à 00, et les minutes augmentent de un : après {a} vient {b}.",,
+lang/fr.json,why.full,"The short hand has passed {h}, the long hand shows {m}, and the thin hand shows {s}: {time}.","La petite aiguille a passé le {h}, la grande aiguille montre {m}, et l'aiguille fine montre {s} : {time}.",,
+lang/fr.json,ask.set_seconds,Move the thin hand to show {seconds}.,Déplace l'aiguille fine pour montrer {seconds}.,,
+lang/fr.json,ask.from_roman,What number is this?,Quel est ce nombre ?,,
+lang/fr.json,ask.to_roman,How do you write {n} in Roman numerals?,Comment écrit-on {n} en chiffres romains ?,,
+lang/fr.json,why.roman_letter,{r} is one of the letters to remember: {r} is {n}.,{r} est une des lettres à retenir : {r} vaut {n}.,,
+lang/fr.json,why.roman,{r} is {sum} = {n}.,"{r}, c'est {sum} = {n}.",,"{r} is a number in Roman numerals, {n} the same number, and {sum} how it adds up (""10 + 10 + 4"")."
+lang/fr.json,ask.missing,"Which numeral is missing, between {a} and {b}?","Quel nombre manque, entre {a} et {b} ?",,
+lang/fr.json,why.missing,"The numbers go round in order, just as on any clock. The missing one is {n}, and that's {r}.","Les nombres se suivent dans l'ordre, comme sur toutes les horloges. Celui qui manque est {n}, et il s'écrit {r}.",,
+lang/fr.json,ask.four_what,This clock has IIII on it. What number is that?,Il y a IIII sur cette horloge. Quel nombre est-ce ?,,
+lang/fr.json,why.four_what,IIII is 1 + 1 + 1 + 1 = 4. Clocks often write 4 this way.,"IIII, c'est 1 + 1 + 1 + 1 = 4. Les horloges écrivent souvent 4 de cette façon.",,
+lang/fr.json,ask.four_write,You're numbering the chapters of a book. How do you write 4?,Tu numérotes les chapitres d'un livre. Comment écris-tu 4 ?,,
+lang/fr.json,why.four_write,"Almost everywhere, 4 is written IV: 5 − 1. IIII is mostly for clocks.","Presque partout, 4 s'écrit IV : 5 − 1. IIII sert surtout pour les horloges.",,
+lang/fr.json,ask.four_both,How can 4 be written on a clock with Roman numerals?,Comment peut-on écrire 4 sur une horloge à chiffres romains ?,,
+lang/fr.json,four.both,IIII or IV,IIII ou IV,,
+lang/fr.json,four.iiii,Only IIII,Seulement IIII,,
+lang/fr.json,four.iv,Only IV,Seulement IV,,
+lang/fr.json,why.four_both,"Many clocks use IIII because it looks balanced, and some use IV. Both mean 4.","Beaucoup d'horloges utilisent IIII parce que c'est plus équilibré, et certaines utilisent IV. Les deux veulent dire 4.",,
+lang/fr.json,ask.night,"It's night, and the moon is out. What does a 24-hour clock show?","Il fait nuit, et la lune brille. Que montre une horloge de 24 heures ?",,
+lang/fr.json,ask.day,"It's daytime, and the sun is out. What does a 24-hour clock show?","Il fait jour, et le soleil brille. Que montre une horloge de 24 heures ?",,
+lang/fr.json,why.night,"The hands show {hand}, and that comes twice a day. At night, it's {time}.","Les aiguilles montrent {hand}, et cela arrive deux fois par jour. La nuit, c'est {time}.",,
+lang/fr.json,why.day,"The hands show {hand}, and that comes twice a day. In the daytime, it's {time}.","Les aiguilles montrent {hand}, et cela arrive deux fois par jour. Le jour, c'est {time}.",,
+lang/fr.json,seconds [one],{n} second,{n} seconde,,
+lang/fr.json,seconds [other],{n} seconds,{n} secondes,,
+lang/fr.json,hms,{h}:{mm}:{ss},{h} h {mm} min {ss} s,,"A time with its seconds, in numbers: {h} is the hour (1 to 12), {mm} the minutes, and {ss} the seconds (00 to 59)."
+lang/fr.json,side.past,past,et,,On the right half of a clock: the word that means minutes after the hour. side.to is on the left half. Keep both very short.
+lang/fr.json,side.to,to,moins,,
+lang/fr.json,legend.second,Thin hand: seconds,Aiguille fine : les secondes,,
+lang/fr.json,hint.hour,"Drag the short hand, or use the arrow keys on it.","Fais glisser la petite aiguille, ou utilise les flèches du clavier dessus.",,
+lang/fr.json,hint.minute,"Drag the long hand, or use the arrow keys on it.","Fais glisser la grande aiguille, ou utilise les flèches du clavier dessus.",,
+lang/fr.json,hint.second,"Drag the thin hand, or use the arrow keys on it.","Fais glisser l'aiguille fine, ou utilise les flèches du clavier dessus.",,
+lang/fr.json,tick.15,A quarter of an hour later,Un quart d'heure plus tard,,
+lang/fr.json,tick.30,Half an hour later,Une demi-heure plus tard,,
+lang/fr.json,tick.second,One second later,Une seconde plus tard,,
+lang/fr.json,run.start,Let it run,Laisse tourner,,
+lang/fr.json,run.stop,Stop,Arrêter,,
+lang/fr.json,swap_four,Change the 4,Changer le 4,,
+lang/fr.json,clock_four,The 4 on this clock is now {four}.,Le 4 de cette horloge est maintenant {four}.,,Read out by screen readers. {four} is IIII or IV.
+lang/fr.json,fig.move_number,Change the number,Change le nombre,,
+lang/fr.json,fig.sky_night,The moon and stars.,La lune et des étoiles.,,
+lang/fr.json,fig.sky_day,The sun.,Le soleil.,,
+lang/fr.json,learn.round.title,The long hand counts the minutes,La grande aiguille compte les minutes,,
+lang/fr.json,learn.round.text,"The long hand goes all the way round in one hour. So how far it moves tells you how long something took.
+From one number to the next is 5 minutes. Count in fives from where it started to where it stopped.
+Move the slider, and count along.","La grande aiguille fait un tour complet en une heure. Le chemin qu'elle parcourt te dit donc combien de temps a passé.
+D'un nombre au suivant, il y a 5 minutes. Compte de cinq en cinq, du départ jusqu'à l'arrivée.
+Déplace le curseur, et compte en même temps.",,
+lang/fr.json,learn.onto.title,Stop at the o'clock,Arrête-toi à l'heure pile,,
+lang/fr.json,learn.onto.text,"When the time goes past an o'clock, count in two steps: first on to the o'clock, then on from there.
+From twenty to 4 until 4 o'clock is 20 minutes. From 4 o'clock until quarter past 4 is 15 more. 20 + 15 = 35 minutes.","Quand on dépasse une heure pile, compte en deux étapes : d'abord jusqu'à l'heure pile, puis à partir de là.
+De 4 heures moins vingt à 4 heures, il y a 20 minutes. De 4 heures à 4 heures et quart, encore 15. 20 + 15 = 35 minutes.",,
+lang/fr.json,learn.hours.title,Whole hours first,D'abord les heures entières,,
+lang/fr.json,learn.hours.text,"For a longer time, count the whole hours first, then the minutes that are left.
+From half past 2 until half past 4 is 2 hours. From half past 4 until quarter to 5 is 15 more minutes. That's 2 hours 15 minutes.","Pour une durée plus longue, compte d'abord les heures entières, puis les minutes qui restent.
+De 2 heures et demie à 4 heures et demie, il y a 2 heures. De 4 heures et demie à 5 heures moins le quart, encore 15 minutes. Cela fait 2 heures 15 minutes.",,
+lang/fr.json,learn.later.title,What time will it be?,Quelle heure sera-t-il ?,,
+lang/fr.json,learn.later.text,"You can count on to find a time later, too. Move the long hand on, 5 minutes for each number it passes.
+One hour later, the long hand is back in the same place, and the short hand points one number further on.
+Some of these clocks have Roman numerals. The hands work just the same.","En comptant, tu peux aussi trouver une heure plus tard. Avance la grande aiguille : 5 minutes pour chaque nombre qu'elle passe.
+Une heure plus tard, la grande aiguille revient au même endroit, et la petite montre le nombre suivant.
+Certaines de ces horloges ont des chiffres romains. Les aiguilles marchent de la même façon.",,
+lang/fr.json,learn.between.title,From one digital time to another,D'une heure numérique à une autre,,
+lang/fr.json,learn.between.text,"It works the same with digital times, but remember that an hour has 60 minutes, not 100. So don't just take one number away from the other.
+From 11:30 until 12:30 is 1 hour. From 12:30 until 13:00 is 30 more minutes. That's 1 hour 30 minutes.","C'est pareil avec les heures numériques, mais n'oublie pas qu'une heure a 60 minutes, pas 100. Ne fais donc pas une simple soustraction.
+De 11:30 à 12:30, il y a 1 heure. De 12:30 à 13:00, encore 30 minutes. Cela fait 1 heure 30 minutes.",,
+lang/fr.json,ask.howlong,How long is it from the time on the clock until {time}?,Combien de temps y a-t-il entre l'heure de l'horloge et {time} ?,,
+lang/fr.json,ask.later,The clock shows the time now. Move the hands to show the time in {d}.,L'horloge montre l'heure qu'il est. Déplace les aiguilles pour montrer l'heure qu'il sera dans {d}.,,
+lang/fr.json,ask.between.film,A film starts at {from} and ends at {to}. How long is it?,Un film commence à {from} et finit à {to}. Combien de temps dure-t-il ?,,
+lang/fr.json,ask.between.match,A match starts at {from} and ends at {to}. How long is it?,Un match commence à {from} et finit à {to}. Combien de temps dure-t-il ?,,
+lang/fr.json,ask.between.bus,A bus leaves at {from} and arrives at {to}. How long does it take?,Un bus part à {from} et arrive à {to}. Combien de temps met-il ?,,
+lang/fr.json,ask.between.lesson,A swimming lesson starts at {from} and ends at {to}. How long is it?,Un cours de natation commence à {from} et finit à {to}. Combien de temps dure-t-il ?,,
+lang/fr.json,why.long_same,Count on from {from} until {to}: that's {all}.,Compte de {from} à {to} : cela fait {all}.,,
+lang/fr.json,why.long_cross,"From {from} until {o} is {a}. From {o} until {to} is {b} more. Together, that's {all}.","De {from} à {o}, il y a {a}. De {o} à {to}, il y a encore {b}. En tout, cela fait {all}.",,
+lang/fr.json,why.long_hours [one],"From {from} until {to}, the minutes are the same, and the hour is one more: that's {all}.","De {from} à {to}, les minutes sont les mêmes, et il y a une heure de plus : cela fait {all}.",,
+lang/fr.json,why.long_hours [other],"From {from} until {to}, the minutes are the same, and the hour is {n} more: that's {all}.","De {from} à {to}, les minutes sont les mêmes, et il y a {n} heures de plus : cela fait {all}.",,
+lang/fr.json,why.long_over,"From {from} until {on} is {hours}. From {on} until {to} is {rest} more. Together, that's {all}.","De {from} à {on}, il y a {hours}. De {on} à {to}, il y a encore {rest}. En tout, cela fait {all}.",,
+lang/fr.json,learn.board.title,Reading a timetable,Lire un horaire,,
+lang/fr.json,learn.board.text,"A timetable shows when things happen, so you can plan. Each row is one bus: where it goes, and when it leaves.
+Put your finger on the place you want, then go along the row to its time.","Un horaire montre quand les choses se passent, pour pouvoir s'organiser. Chaque ligne est un bus : où il va, et quand il part.
+Pose ton doigt sur l'endroit que tu cherches, puis suis la ligne jusqu'à l'heure.",,
+lang/fr.json,learn.nextone.title,The next bus,Le prochain bus,,
+lang/fr.json,learn.nextone.text,"To find the next bus, look for the first time that's later than now. Buses with an earlier time have already left.
+Move the slider to change the time, and watch the next bus change.","Pour trouver le prochain bus, cherche la première heure qui vient après maintenant. Les bus d'avant sont déjà partis.
+Déplace le curseur pour changer l'heure, et regarde le prochain bus changer.",,
+lang/fr.json,learn.waiting.title,How long to wait,Combien de temps attendre,,
+lang/fr.json,learn.waiting.text,"How long is it until the bus? Count on from now, and stop at the o'clock if you pass one.
+It's 13:52, and the bus leaves at 14:10. That's 8 minutes to 14:00, then 10 more: 18 minutes.","Combien de temps reste-t-il avant le bus ? Compte à partir de maintenant, et arrête-toi à l'heure pile si tu en passes une.
+Il est 13:52, et le bus part à 14:10. Il y a 8 minutes jusqu'à 14:00, puis encore 10 : 18 minutes.",,
+lang/fr.json,learn.stops.title,Stops and buses,Les arrêts et les bus,,
+lang/fr.json,learn.stops.text,"Bigger timetables have a row for each stop and a column for each bus. Go down a column to follow one bus.
+Bus 1 leaves the bridge at 09:00 and reaches the market at 09:12, so the ride takes 12 minutes.","Les grands horaires ont une ligne par arrêt et une colonne par bus. Descends une colonne pour suivre un bus.
+Le bus 1 part du pont à 09:00 et arrive au marché à 09:12 : le trajet dure 12 minutes.",,
+lang/fr.json,learn.schoolday.title,A school timetable,Un emploi du temps,,
+lang/fr.json,learn.schoolday.text,"Schools use timetables too. Each row shows when a lesson starts and when it ends.
+To see which lesson is on, find the row where the time now fits: after it starts, and before it ends.","Les écoles aussi ont des horaires. Chaque ligne montre quand un cours commence et quand il finit.
+Pour savoir quel cours a lieu, cherche la ligne où l'heure actuelle tombe : après le début, et avant la fin.",,
+lang/fr.json,stop.market,Market,Marché,,
+lang/fr.json,to.market,the market,au marché,,"Used in ""the bus to {place}"": in French, ""au marché""."
+lang/fr.json,from.market,the market,du marché,,"Used in ""from {a} to {b}"": in French, ""du marché""."
+lang/fr.json,stop.school,School,École,,
+lang/fr.json,to.school,the school,à l'école,,
+lang/fr.json,from.school,the school,de l'école,,
+lang/fr.json,stop.hospital,Hospital,Hôpital,,
+lang/fr.json,to.hospital,the hospital,à l'hôpital,,
+lang/fr.json,from.hospital,the hospital,de l'hôpital,,
+lang/fr.json,stop.port,Port,Port,,
+lang/fr.json,to.port,the port,au port,,
+lang/fr.json,from.port,the port,du port,,
+lang/fr.json,stop.bridge,Bridge,Pont,,
+lang/fr.json,to.bridge,the bridge,au pont,,
+lang/fr.json,from.bridge,the bridge,du pont,,
+lang/fr.json,stop.beach,Beach,Plage,,
+lang/fr.json,to.beach,the beach,à la plage,,
+lang/fr.json,from.beach,the beach,de la plage,,
+lang/fr.json,subject.math,Math,Maths,,
+lang/fr.json,subject.science,Science,Sciences,,
+lang/fr.json,subject.reading,Reading,Lecture,,
+lang/fr.json,subject.music,Music,Musique,,
+lang/fr.json,subject.art,Art,Dessin,,
+lang/fr.json,subject.sport,Sports,Sport,,
+lang/fr.json,subject.break,Break,Récréation,,
+lang/fr.json,table.leaving,Buses,Bus,,
+lang/fr.json,table.to,To,Vers,,
+lang/fr.json,table.leaves,Leaves at,Départ,,
+lang/fr.json,table.buses_to,Buses to {place},Bus qui vont {place},,
+lang/fr.json,table.route,Bus times,Horaires des bus,,
+lang/fr.json,table.stop,Stop,Arrêt,,
+lang/fr.json,table.bus,Bus {n},Bus {n},,
+lang/fr.json,table.school,School timetable,Emploi du temps,,
+lang/fr.json,table.from,From,De,,
+lang/fr.json,table.until,Until,À,,
+lang/fr.json,table.lesson,Lesson,Cours,,
+lang/fr.json,table.steps,What you need to do,Ce qu'il faut faire,,
+lang/fr.json,table.zones,Time zones,Fuseaux horaires,,
+lang/fr.json,ask.leaves,When does the bus to {place} leave?,À quelle heure part le bus qui va {place} ?,,
+lang/fr.json,why.leaves,"Find the row for {place}, and go along it: {time}.","Cherche la ligne « {place} », et suis-la : {time}.",,
+lang/fr.json,ask.goes,Where does the {time} bus go?,Où va le bus de {time} ?,,
+lang/fr.json,why.goes,"Find {time}, and go along the row: {place}.","Cherche {time}, et suis la ligne : {place}.",,
+lang/fr.json,ask.nextbus,It's {now}. When does the next bus leave?,Il est {now}. À quelle heure part le prochain bus ?,,
+lang/fr.json,why.nextbus,The {gone} bus has already left. The first time after {now} is {next}.,"Le bus de {gone} est déjà parti. La première heure après {now}, c'est {next}.",,
+lang/fr.json,ask.wait,It's {now}. How long is it until the next bus?,Il est {now}. Combien de temps faut-il attendre le prochain bus ?,,
+lang/fr.json,why.wait,The next bus leaves at {next}. From {now} until {next} is {d}.,"Le prochain bus part à {next}. De {now} à {next}, il y a {d}.",,
+lang/fr.json,ask.arrive,When does bus {n} reach {place}?,À quelle heure le bus {n} arrive-t-il {place} ?,,
+lang/fr.json,why.arrive,Go down the column for bus {n} until the row for {place}: {time}.,Descends la colonne du bus {n} jusqu'à la ligne « {place} » : {time}.,,
+lang/fr.json,ask.ride,How long does bus {n} take from {a} to {b}?,Combien de temps met le bus {n} pour aller {a} {b} ?,,
+lang/fr.json,why.ride,From {a} until {b} is {d}.,"De {a} à {b}, il y a {d}.",,
+lang/fr.json,ask.slot,It's {now}. Which lesson is on?,Il est {now}. Quel cours a lieu ?,,
+lang/fr.json,why.slot,"{now} is after {from} and before {to}, so it's this row: {lesson}.","{now} est après {from} et avant {to}, donc c'est cette ligne : {lesson}.",,
+lang/fr.json,ask.lasts,How long is this lesson: {lesson}?,Combien de temps dure ce cours : {lesson} ?,,
+lang/fr.json,learn.fromend.title,Start from the end,Pars de la fin,,
+lang/fr.json,learn.fromend.text,"When you have to be somewhere on time, start with that time and count back.
+The bus leaves at 14:20, and the walk to the stop takes 25 minutes. Count back 25 minutes from 14:20, and you get 13:55. Leave by then, and you catch the bus.","Quand tu dois être quelque part à l'heure, pars de cette heure et compte à rebours.
+Le bus part à 14:20, et il faut 25 minutes à pied. Compte 25 minutes en arrière à partir de 14:20 : tu arrives à 13:55. Pars à cette heure-là, et tu auras ton bus.",,
+lang/fr.json,learn.pasthour.title,Back past the o'clock,"En arrière, au-delà de l'heure pile",,
+lang/fr.json,learn.pasthour.text,"When you go back past an o'clock, do it in two steps, just like counting on.
+The film starts at 14:10, and it takes 25 minutes to get there. Go back 10 minutes to 14:00, then the other 15 minutes to 13:45.","Quand tu recules au-delà d'une heure pile, fais-le en deux étapes, comme pour avancer.
+Le film commence à 14:10, et il faut 25 minutes pour y aller. Recule de 10 minutes jusqu'à 14:00, puis des 15 autres minutes jusqu'à 13:45.",,
+lang/fr.json,learn.addsteps.title,Add up everything first,Additionne tout d'abord,,
+lang/fr.json,learn.addsteps.text,"Often there are several things to do first. Add up how long they all take, then count back.
+Getting dressed, breakfast, and the walk take 10 + 15 + 20 = 45 minutes. To be at school at 08:00, start at 07:15.","Il y a souvent plusieurs choses à faire avant. Additionne leurs durées, puis compte à rebours.
+S'habiller, prendre le petit-déjeuner et marcher : 10 + 15 + 20 = 45 minutes. Pour être à l'école à 08:00, commence à 07:15.",,
+lang/fr.json,learn.spare.title,Leave some time to spare,Garde un peu de marge,,
+lang/fr.json,learn.spare.text,"Things can go wrong: rain, a lost shoe, a slow road. So leave a little earlier than you have to.
+The bus leaves at 14:20 and the walk takes 25 minutes. To have 10 minutes to spare, count back 10 more, from 13:55 to 13:45.","Il y a parfois des imprévus : la pluie, une chaussure perdue, une route encombrée. Pars donc un peu plus tôt que nécessaire.
+Le bus part à 14:20 et il faut 25 minutes à pied. Pour avoir 10 minutes de marge, recule encore de 10, de 13:55 à 13:45.",,
+lang/fr.json,learn.lastbus.title,The last bus that gets you there,Le dernier bus possible,,
+lang/fr.json,learn.lastbus.text,"Sometimes you can't leave exactly when you want to, because you need a bus.
+You must be at the hospital by 10:00, and the ride takes 20 minutes, so you need a bus at 09:40 or before. The 09:50 bus is too late. The last one you can take is at 09:30.","Parfois, tu ne peux pas partir exactement quand tu veux, parce qu'il te faut un bus.
+Tu dois être à l'hôpital à 10:00 au plus tard, et le trajet dure 20 minutes : il te faut un bus à 09:40 ou avant. Celui de 09:50 est trop tard. Le dernier possible est celui de 09:30.",,
+lang/fr.json,plan.bus,"The bus leaves at {time}, and the walk to the stop takes {d}. When should you leave, at the latest?","Le bus part à {time}, et il faut {d} à pied jusqu'à l'arrêt. À quelle heure dois-tu partir, au plus tard ?",,
+lang/fr.json,plan.school,"School starts at {time}, and it takes {d} to get there. When should you leave, at the latest?","Le cours commence à {time}, et il faut {d} pour y aller. À quelle heure dois-tu partir, au plus tard ?",,
+lang/fr.json,plan.friend,"You're meeting a friend at {time}, and it takes {d} to get there. When should you leave, at the latest?","Tu as rendez-vous avec un ami à {time}, et il faut {d} pour y aller. À quelle heure dois-tu partir, au plus tard ?",,
+lang/fr.json,plan.rice,"You want to eat at {time}, and the food takes {d} to cook. When should you start cooking, at the latest?","Tu veux manger à {time}, et le repas met {d} à cuire. À quelle heure dois-tu commencer la cuisson, au plus tard ?",,
+lang/fr.json,plan.film,"The film starts at {time}, and it takes {d} to get there. When should you leave, at the latest?","Le film commence à {time}, et il faut {d} pour y aller. À quelle heure dois-tu partir, au plus tard ?",,
+lang/fr.json,ask.setback,{plan} Set the clock to that time.,{plan} Mets l'horloge à cette heure.,,
+lang/fr.json,why.back,Count back {d} from {time}: that's {begin}.,Compte {d} en arrière à partir de {time} : cela donne {begin}.,,
+lang/fr.json,why.back_past,"Go back {a} from {time} to {o}, then {b} more. {all} before {time} is {begin}.","Recule de {a}, de {time} à {o}, puis encore de {b}. {all} avant {time}, c'est {begin}.",,
+lang/fr.json,step.wash,Wash,Te laver,,
+lang/fr.json,step.dress,Get dressed,T'habiller,,
+lang/fr.json,step.eat,Eat breakfast,Prendre le petit-déjeuner,,
+lang/fr.json,step.pack,Pack your bag,Préparer ton sac,,
+lang/fr.json,step.walk,Walk to school,Aller à l'école à pied,,
+lang/fr.json,step.sweep,Sweep the yard,Balayer la cour,,
+lang/fr.json,ask.steps,"You must be at school at {time}, and you have all this to do first. When should you start, at the latest?","Tu dois être à l'école à {time}, et tu as tout cela à faire avant. À quelle heure dois-tu commencer, au plus tard ?",,
+lang/fr.json,why.steps,Add them up: {a} + {b} + {c} makes {all}. Then count back {all} from {time}: that's {begin}.,"Additionne : {a} + {b} + {c}, cela fait {all}. Puis compte {all} en arrière à partir de {time} : cela donne {begin}.",,
+lang/fr.json,ask.spare,You want {extra} to spare. {plan},Tu veux {extra} de marge. {plan},,
+lang/fr.json,why.spare,"Count back {d}, and then {extra} more to spare. That's {all} before {time}: {begin}.","Compte {d} en arrière, puis encore {extra} de marge. Cela fait {all} avant {time} : {begin}.",,
+lang/fr.json,ask.lastbus,The ride takes {d}. You must be there by {time}. Which is the last bus you can take?,Le trajet dure {d}. Tu dois arriver à {time} au plus tard. Quel est le dernier bus que tu peux prendre ?,,
+lang/fr.json,why.lastbus,"{d} before {time} is {by}, so you need a bus at {by} or before. The last one is at {bus}. The {late} bus gets there too late.","{d} avant {time}, c'est {by} : il te faut un bus à {by} ou avant. Le dernier est celui de {bus}. Celui de {late} arrive trop tard.",,
+lang/fr.json,learn.earth.title,"Day here, night there","Jour ici, nuit là-bas",,
+lang/fr.json,learn.earth.text,"The Earth is a ball, and the sun can only light one half of it at a time. On that half it's day. On the other half it's night.
+The Earth turns round once every 24 hours, so every place has its turn of day and night.
+Move the slider to see the daylight move across the map.","La Terre est une boule, et le soleil n'en éclaire qu'une moitié à la fois. De ce côté, il fait jour. De l'autre, il fait nuit.
+La Terre fait un tour sur elle-même en 24 heures, donc chaque endroit a son jour et sa nuit.
+Déplace le curseur pour voir la lumière du jour avancer sur la carte.",,
+lang/fr.json,learn.zones.title,Time zones,Les fuseaux horaires,,
+lang/fr.json,learn.zones.text,"People like noon to be in the middle of their day. So the world is divided into time zones, and clocks in one zone all show the same time.
+The sun comes up in the east first, so clocks further east are ahead: they show a later time. On this map, east is to the right.","On aime que midi soit au milieu de la journée. Le monde est donc partagé en fuseaux horaires, et toutes les horloges d'un même fuseau montrent la même heure.
+Le soleil se lève d'abord à l'est, donc les horloges plus à l'est sont en avance : elles montrent une heure plus avancée. Sur cette carte, l'est est à droite.",,
+lang/fr.json,learn.workout.title,Work out the time somewhere else,Trouver l'heure ailleurs,,
+lang/fr.json,learn.workout.text,"If a place is ahead, add the hours. If it's behind, take them away. The minutes stay the same.
+Nairobi is 3 hours ahead of Freetown. When it's 14:00 in Freetown, it's 17:00 in Nairobi. And when it's 17:00 in Nairobi, it's 14:00 in Freetown.","Si un endroit est en avance, ajoute les heures. S'il est en retard, enlève-les. Les minutes ne changent pas.
+Nairobi a 3 heures d'avance sur Freetown. Quand il est 14:00 à Freetown, il est 17:00 à Nairobi. Et quand il est 17:00 à Nairobi, il est 14:00 à Freetown.",,
+lang/fr.json,learn.utc.title,Counting from UTC,Compter à partir de l'UTC,,
+lang/fr.json,learn.utc.text,"So that everyone can compare, each zone says how far it is from one shared time, called UTC. UTC+3 is 3 hours ahead of it, and UTC−5 is 5 hours behind.
+With two plus signs or two minus signs, take the smaller number from the bigger one. With one of each, add them: from UTC−5 to UTC+3 is 5 + 3 = 8 hours.
+A few places are half an hour in between. India is at UTC+5:30.","Pour que tout le monde puisse comparer, chaque fuseau dit à quelle distance il est d'une même heure, appelée UTC. UTC+3 a 3 heures d'avance, et UTC−5 a 5 heures de retard.
+Avec deux signes plus ou deux signes moins, enlève le plus petit nombre du plus grand. Avec un de chaque, additionne-les : de UTC−5 à UTC+3, il y a 5 + 3 = 8 heures.
+Quelques endroits sont décalés d'une demi-heure. L'Inde est à UTC+5:30.",,
+lang/fr.json,learn.otherday.title,Already tomorrow,Déjà demain,,
+lang/fr.json,learn.otherday.text,"Sometimes the hours take you past midnight, and then the day is different too.
+Tokyo is 9 hours ahead of Freetown. When it's 22:00 on Monday in Freetown, it's 07:00 in Tokyo, but it's already Tuesday there.
+Move the slider, and watch the days.","Parfois, les heures te font passer minuit, et alors le jour change aussi.
+Tokyo a 9 heures d'avance sur Freetown. Quand il est 22:00 le lundi à Freetown, il est 07:00 à Tokyo, mais c'est déjà mardi.
+Déplace le curseur, et regarde les jours.",,
+lang/fr.json,city.honolulu,Honolulu,Honolulu,,
+lang/fr.json,city.mexico,Mexico City,Mexico,,
+lang/fr.json,city.lima,Lima,Lima,,
+lang/fr.json,city.buenos_aires,Buenos Aires,Buenos Aires,,
+lang/fr.json,city.praia,Praia,Praia,,
+lang/fr.json,city.freetown,Freetown,Freetown,,
+lang/fr.json,city.lagos,Lagos,Lagos,,
+lang/fr.json,city.johannesburg,Johannesburg,Johannesburg,,
+lang/fr.json,city.nairobi,Nairobi,Nairobi,,
+lang/fr.json,city.dubai,Dubai,Dubaï,,
+lang/fr.json,city.karachi,Karachi,Karachi,,
+lang/fr.json,city.dhaka,Dhaka,Dacca,,
+lang/fr.json,city.bangkok,Bangkok,Bangkok,,
+lang/fr.json,city.singapore,Singapore,Singapour,,
+lang/fr.json,city.tokyo,Tokyo,Tokyo,,
+lang/fr.json,city.brisbane,Brisbane,Brisbane,,
+lang/fr.json,city.london,London,Londres,,
+lang/fr.json,city.paris,Paris,Paris,,
+lang/fr.json,city.athens,Athens,Athènes,,
+lang/fr.json,day.monday,Monday,lundi,,
+lang/fr.json,day.tuesday,Tuesday,mardi,,
+lang/fr.json,day.wednesday,Wednesday,mercredi,,
+lang/fr.json,day.thursday,Thursday,jeudi,,
+lang/fr.json,day.friday,Friday,vendredi,,
+lang/fr.json,day.saturday,Saturday,samedi,,
+lang/fr.json,day.sunday,Sunday,dimanche,,
+lang/fr.json,day.time,{time} on {day},{time} le {day},,
+lang/fr.json,utc,UTC{zone},UTC{zone},,
+lang/fr.json,zone.ahead,{b} is {hours} ahead of {a}.,{b} a {hours} d'avance sur {a}.,,
+lang/fr.json,zone.behind,{b} is {hours} behind {a}.,{b} a {hours} de retard sur {a}.,,
+lang/fr.json,ask.daynight,Look at the map. Is it day or night in {city}?,Regarde la carte. Fait-il jour ou nuit à {city} ?,,
+lang/fr.json,sky.day,Day,Jour,,
+lang/fr.json,sky.night,Night,Nuit,,
+lang/fr.json,ask.ahead,"Look at the map. Whose clocks are ahead, showing a later time?",Regarde la carte. Où les horloges sont-elles en avance ?,,
+lang/fr.json,why.ahead,"{a} is further east than {b}. The sun gets there first, so its clocks are ahead.","{a} est plus à l'est que {b}. Le soleil y arrive d'abord, donc ses horloges sont en avance.",,
+lang/fr.json,ask.zone,{rule} It's {time} in {a}. What time is it in {b}?,{rule} Il est {time} à {a}. Quelle heure est-il à {b} ?,,
+lang/fr.json,ask.zoneset,{rule} It's {time} in {a}. Set the clock to the time in {b}.,{rule} Il est {time} à {a}. Mets l'horloge à l'heure de {b}.,,
+lang/fr.json,why.zone_ahead,"{b} is ahead, so add {hours} to {time}: {then}.","{b} est en avance, donc ajoute {hours} à {time} : {then}.",,
+lang/fr.json,why.zone_behind,"{b} is behind, so take {hours} away from {time}: {then}.","{b} est en retard, donc enlève {hours} à {time} : {then}.",,
+lang/fr.json,ask.utcdiff,How many hours apart are {a} and {b}?,Combien d'heures y a-t-il entre {a} et {b} ?,,
+lang/fr.json,why.utc_cross,"One is ahead of UTC and the other is behind, so add: from {a} to {b} is {x} + {y} = {n} hours.","L'un est en avance sur l'UTC et l'autre en retard, donc additionne : de {a} à {b}, il y a {x} + {y} = {n} heures.",,
+lang/fr.json,why.utc_same,Take the smaller number from the bigger one: from {a} to {b} is {big} − {small} = {n} hours.,"Enlève le plus petit nombre du plus grand : de {a} à {b}, il y a {big} − {small} = {n} heures.",,
+lang/fr.json,ask.otherday,{rule} It's {now} in {a}. What time and day is it in {b}?,{rule} Il est {now} à {a}. Quelle heure et quel jour est-il à {b} ?,,
+lang/fr.json,why.next_date,"Add {hours}. That goes past midnight, so it's the next day: {then}.","Ajoute {hours}. On passe minuit, donc c'est le jour suivant : {then}.",,
+lang/fr.json,why.date_before,"Take {hours} away. That goes back past midnight, so it's still the day before: {then}.","Enlève {hours}. On repasse minuit en arrière, donc c'est encore la veille : {then}.",,
+lang/fr.json,learn.summer.title,Long days in summer,De longues journées en été,,
+lang/fr.json,learn.summer.text,"Near the equator, day and night are about the same length all year. Far from the equator, summer days are long and winter days are short.
+So some places move their clocks one hour forward for summer. The sun then sets an hour later by the clock, and evenings stay light for longer.
+This is called daylight saving time, or summer time. The rest of the year is standard time.","Près de l'équateur, le jour et la nuit durent à peu près aussi longtemps toute l'année. Loin de l'équateur, les journées sont longues en été et courtes en hiver.
+Certains endroits avancent donc leurs horloges d'une heure pour l'été. Le soleil se couche alors une heure plus tard à l'horloge, et il fait jour plus longtemps le soir.
+C'est l'heure d'été. Le reste de l'année, c'est l'heure d'hiver, ou heure normale.",,
+lang/fr.json,learn.forward.title,"Forward, then back","En avant, puis en arrière",,
+lang/fr.json,learn.forward.text,"In spring the clocks go forward one hour: 02:00 becomes 03:00. In fall they go back one hour, to standard time.
+To remember which way, say ""spring forward, fall back"".
+Press the buttons to change this clock.","Au printemps, on avance les horloges d'une heure : 02:00 devient 03:00. En automne, on les recule d'une heure, et on revient à l'heure d'hiver.
+Appuie sur les boutons pour changer cette horloge.",,"Leave out the English saying (""spring forward, fall back"") if your language has none."
+lang/fr.json,learn.where.title,Not everywhere,Pas partout,,
+lang/fr.json,learn.where.text,"Many places in Europe and North America change their clocks. Most countries in Africa, Asia, and South America don't.
+South of the equator, summer comes at the other end of the year. So places there that change, like parts of Australia, go forward around October and back around April.
+Countries sometimes change their rules, or stop changing their clocks. So before a trip or a call, check the time there.","Beaucoup d'endroits en Europe et en Amérique du Nord changent d'heure. La plupart des pays d'Afrique, d'Asie et d'Amérique du Sud ne le font pas.
+Au sud de l'équateur, l'été arrive à l'autre bout de l'année. Les endroits qui y changent d'heure, comme certaines régions d'Australie, avancent donc leurs horloges vers octobre et les reculent vers avril.
+Les pays changent parfois leurs règles, ou arrêtent de changer d'heure. Avant un voyage ou un appel, vérifie donc l'heure là-bas.",,
+lang/fr.json,learn.gap.title,The difference changes too,L'écart change aussi,,
+lang/fr.json,learn.gap.text,"When one place changes its clocks and another doesn't, the time between them changes.
+In winter, London and Freetown show the same time. In summer, London is one hour ahead, because its clocks have gone forward and Freetown's haven't.
+Press the buttons to compare.","Quand un endroit change d'heure et pas un autre, l'écart entre eux change.
+En hiver, Londres et Freetown montrent la même heure. En été, Londres a une heure d'avance, car ses horloges ont avancé, et pas celles de Freetown.
+Appuie sur les boutons pour comparer.",,
+lang/fr.json,learn.night.title,"A shorter night, and a longer one","Une nuit plus courte, une nuit plus longue",,
+lang/fr.json,learn.night.text,"Clocks usually change in the middle of the night, when most people are asleep.
+When they go forward, an hour is skipped, so that night is one hour shorter. From 22:00 until 07:00 is usually 9 hours, but that night it's 8.
+When they go back, an hour comes twice, so that night is one hour longer.","Les horloges changent en général au milieu de la nuit, quand la plupart des gens dorment.
+Quand elles avancent, on saute une heure : cette nuit-là dure une heure de moins. De 22:00 à 07:00, il y a d'habitude 9 heures, mais cette nuit-là, 8.
+Quand elles reculent, une heure revient deux fois : cette nuit-là dure une heure de plus.",,
+lang/fr.json,idea.why,Why do some places move their clocks forward for summer?,Pourquoi certains endroits avancent-ils leurs horloges pour l'été ?,,
+lang/fr.json,idea.why.a,So it stays light later in the evening,Pour qu'il fasse jour plus tard le soir,,
+lang/fr.json,idea.why.b,So the days have more hours,Pour que les journées aient plus d'heures,,
+lang/fr.json,idea.why.c,So the summer is longer,Pour que l'été dure plus longtemps,,
+lang/fr.json,idea.why.why,A day still has 24 hours. Moving the clocks only moves an hour of light from the morning to the evening.,Une journée a toujours 24 heures. Avancer les horloges déplace seulement une heure de lumière du matin vers le soir.,,
+lang/fr.json,idea.how,How far do the clocks usually move for summer?,De combien avance-t-on en général les horloges pour l'été ?,,
+lang/fr.json,idea.how.a,1 hour forward,1 heure en avant,,
+lang/fr.json,idea.how.b,1 hour back,1 heure en arrière,,
+lang/fr.json,idea.how.c,1 day forward,1 jour en avant,,
+lang/fr.json,idea.how.why,"For summer, clocks go forward, usually by one hour. In fall they go back again.","Pour l'été, on avance les horloges, en général d'une heure. En automne, on les recule.",,
+lang/fr.json,idea.standard,What is the time called when the clocks aren't on summer time?,Comment appelle-t-on l'heure quand on n'est pas à l'heure d'été ?,,
+lang/fr.json,idea.standard.a,Standard time,L'heure d'hiver,,
+lang/fr.json,idea.standard.b,Night time,L'heure de nuit,,
+lang/fr.json,idea.standard.c,Daylight saving time,L'heure du soleil,,
+lang/fr.json,idea.standard.why,Daylight saving time is for summer. The rest of the year is standard time.,"L'heure d'été est pour l'été. Le reste de l'année, c'est l'heure d'hiver, ou heure normale.",,
+lang/fr.json,idea.near,Why don't most places near the equator change their clocks?,Pourquoi la plupart des endroits près de l'équateur ne changent-ils pas d'heure ?,,
+lang/fr.json,idea.near.a,Their days are about the same length all year,Leurs journées durent à peu près aussi longtemps toute l'année,,
+lang/fr.json,idea.near.b,It's always night there,Il y fait toujours nuit,,
+lang/fr.json,idea.near.c,The sun doesn't set there,Le soleil ne s'y couche pas,,
+lang/fr.json,idea.near.why,"Near the equator the days hardly get longer in summer, so changing the clocks wouldn't help.","Près de l'équateur, les journées ne s'allongent presque pas en été, donc changer d'heure n'aiderait pas.",,
+lang/fr.json,where.everyone,Which is true?,Qu'est-ce qui est vrai ?,,
+lang/fr.json,where.everyone.a,"Some places change their clocks, and many don't","Certains endroits changent d'heure, et beaucoup ne le font pas",,
+lang/fr.json,where.everyone.b,Every country changes its clocks,Tous les pays changent d'heure,,
+lang/fr.json,where.everyone.c,No country changes its clocks,Aucun pays ne change d'heure,,
+lang/fr.json,where.everyone.why,"Many places in Europe and North America change their clocks. Most countries in Africa, Asia, and South America don't.","Beaucoup d'endroits en Europe et en Amérique du Nord changent d'heure. La plupart des pays d'Afrique, d'Asie et d'Amérique du Sud ne le font pas.",,
+lang/fr.json,where.south,Parts of Australia move their clocks forward around October. Why then?,Certaines régions d'Australie avancent leurs horloges vers octobre. Pourquoi à ce moment-là ?,,
+lang/fr.json,where.south.a,"South of the equator, summer is coming then","Au sud de l'équateur, l'été arrive à ce moment-là",,
+lang/fr.json,where.south.b,They're a few months late,Elles ont quelques mois de retard,,
+lang/fr.json,where.south.c,Winter is starting there,L'hiver y commence,,
+lang/fr.json,where.south.why,"When it's fall in the north, it's spring in the south. So their clocks go forward around October, before their summer.","Quand c'est l'automne au nord, c'est le printemps au sud. Leurs horloges avancent donc vers octobre, avant leur été.",,
+lang/fr.json,where.check,You want to call someone in another country next summer. How can you be sure of the time there?,Tu veux appeler quelqu'un dans un autre pays l'été prochain. Comment être sûr de l'heure là-bas ?,,
+lang/fr.json,where.check.a,"Check it, because the rules can change","La vérifier, car les règles peuvent changer",,
+lang/fr.json,where.check.b,It's always the same as here,C'est toujours la même qu'ici,,
+lang/fr.json,where.check.c,Always add one hour,Toujours ajouter une heure,,
+lang/fr.json,where.check.why,"Some places change their clocks and some don't, and countries sometimes change their rules. So it's best to check.","Certains endroits changent d'heure et d'autres non, et les pays changent parfois leurs règles. Le mieux est donc de vérifier.",,
+lang/fr.json,ask.change_on,"It's {time}, and the clocks go forward for summer. What should the clock show now?","Il est {time}, et on passe à l'heure d'été. Que doit montrer l'horloge maintenant ?",,
+lang/fr.json,ask.change_back,"It's {time}, and the clocks go back to standard time. What should the clock show now?","Il est {time}, et on revient à l'heure d'hiver. Que doit montrer l'horloge maintenant ?",,
+lang/fr.json,ask.setchange_on,"The clocks went forward one hour last night, but nobody changed this one. Set it right.","Cette nuit, on a avancé les horloges d'une heure, mais personne n'a changé celle-ci. Mets-la à l'heure.",,
+lang/fr.json,ask.setchange_back,"The clocks went back one hour last night, but nobody changed this one. Set it right.","Cette nuit, on a reculé les horloges d'une heure, mais personne n'a changé celle-ci. Mets-la à l'heure.",,
+lang/fr.json,why.change_on,Forward means one hour later: {time} becomes {then}.,"Avancer, c'est une heure de plus : {time} devient {then}.",,
+lang/fr.json,why.change_back,Back means one hour earlier: {time} becomes {then}.,"Reculer, c'est une heure de moins : {time} devient {then}.",,
+lang/fr.json,season.same,"In winter, {a} and {b} show the same time.","En hiver, {a} et {b} montrent la même heure.",,Winter and summer here are the northern half's.
+lang/fr.json,season.ahead,"In winter, {b} is {hours} ahead of {a}.","En hiver, {b} a {hours} d'avance sur {a}.",,
+lang/fr.json,season.behind,"In winter, {b} is {hours} behind {a}.","En hiver, {b} a {hours} de retard sur {a}.",,
+lang/fr.json,ask.season,"{rule} Now it's summer, and only {b} has moved its clocks forward one hour. It's {time} in {a}. What time is it in {b}?","{rule} C'est maintenant l'été, et seule la ville de {b} a avancé ses horloges d'une heure. Il est {time} à {a}. Quelle heure est-il à {b} ?",,
+lang/fr.json,why.season,"In winter it would be {winter} in {b}. Its clocks are one hour forward now, so it's {summer}.","En hiver, il serait {winter} à {b}. Ses horloges ont une heure d'avance maintenant, donc il est {summer}.",,
+lang/fr.json,ask.night_on,"You go to bed at {bed} and get up at {up}. During the night, the clocks go forward one hour. How long is your night?","Tu te couches à {bed} et tu te lèves à {up}. Pendant la nuit, on avance les horloges d'une heure. Combien de temps dure ta nuit ?",,
+lang/fr.json,ask.night_back,"You go to bed at {bed} and get up at {up}. During the night, the clocks go back one hour. How long is your night?","Tu te couches à {bed} et tu te lèves à {up}. Pendant la nuit, on recule les horloges d'une heure. Combien de temps dure ta nuit ?",,
+lang/fr.json,why.night_on,"It's usually {usual}. One hour is skipped, so this night is shorter: {all}.","D'habitude, cela fait {usual}. On saute une heure, donc cette nuit est plus courte : {all}.",,
+lang/fr.json,why.night_back,"It's usually {usual}. One hour comes twice, so this night is longer: {all}.","D'habitude, cela fait {usual}. Une heure revient deux fois, donc cette nuit est plus longue : {all}.",,
+lang/fr.json,shift.on,One hour forward (spring),Une heure en avant (printemps),,
+lang/fr.json,shift.back,One hour back (fall),Une heure en arrière (automne),,
+lang/fr.json,shift.winter,Winter,Hiver,,
+lang/fr.json,shift.summer,Summer,Été,,
+lang/fr.json,fig.move_clock,Move time on,Avance le temps,,
+lang/fr.json,fig.next_bus,next,prochain,,
+lang/fr.json,fig.gone_by,Time gone by: {time},Temps passé : {time},,
+lang/fr.json,fig.skipped,"{d}, skipped","{d}, sautée",,
+lang/fr.json,fig.at,{time} in {city},{time} à {city},,
+lang/fr.json,fig.map,A map of the world.,Une carte du monde.,,
+lang/fr.json,fig.map_light,{city} is on the light half.,{city} est dans la moitié claire.,,
+lang/fr.json,fig.map_dark,{city} is on the dark half.,{city} est dans la moitié sombre.,,
+lang/fr.json,fig.map_place,{city} is at {degrees} degrees {side}.,{city} est à {degrees} degrés {side}.,,
+lang/fr.json,fig.east,east,est,,
+lang/fr.json,fig.west,west,ouest,,
+lang/fr.json,fig.daylight,"How long it's light: near the equator, about 13 hours in summer and 12 in winter. Far from the equator, about 17 hours in summer and 8 in winter.","Durée du jour : près de l'équateur, environ 13 heures en été et 12 en hiver. Loin de l'équateur, environ 17 heures en été et 8 en hiver.",,
+lang/fr.json,fig.near,Near the equator,Près de l'équateur,,
+lang/fr.json,fig.far,Far from the equator,Loin de l'équateur,,
+lang/fr.json,fig.light_hours,{n} h,{n} h,,
+lang/fr.json,why.city_day,"{city} is on the light half of the map, where the sun is shining, so it's day.","{city} est dans la moitié claire de la carte, là où le soleil brille, donc il fait jour.",,
+lang/fr.json,why.city_night,"{city} is on the dark half of the map, turned away from the sun, so it's night.","{city} est dans la moitié sombre de la carte, du côté opposé au soleil, donc il fait nuit.",,
+lang/fr.json,wrong.set_second,The dashed hand shows {seconds}.,L'aiguille en pointillés montre {seconds}.,,
+lang/fr.json,desc.second_at,The thin hand points to {n}.,L'aiguille fine montre le {n}.,,
+lang/fr.json,desc.second_past [one],The thin hand points 1 small mark after {a}.,L'aiguille fine est 1 petit trait après le {a}.,,
+lang/fr.json,desc.second_past [other],The thin hand points {n} small marks after {a}.,L'aiguille fine est {n} petits traits après le {a}.,,
+lang/fr.json,hand.second,Second hand (thin),Aiguille des secondes (fine),,
+lang/fr.json,keys.k_second,S,S,,
+lang/fr.json,keys.t_second,Take the second hand,Prendre l'aiguille des secondes,,
+lang/fr.json,keys.learn,Answering,Répondre,,
+lang/fr.json,keys.t_press,Press the button you're on,Appuyer sur le bouton choisi,,
+lang/fr.json,clock_label,A clock.,Une horloge.,,
+lang/fr.json,desc.hour_at,The short hand points to {n}.,La petite aiguille montre le {n}.,,Read out by screen readers: where the short hand points. Never say the time itself.
+lang/fr.json,desc.hour_between,The short hand points between {a} and {b}.,La petite aiguille est entre le {a} et le {b}.,,
+lang/fr.json,desc.minute_at,The long hand points to {n}.,La grande aiguille montre le {n}.,,
+lang/fr.json,desc.minute_past [one],The long hand points 1 small mark after {a}.,La grande aiguille est 1 petit trait après le {a}.,,Read out by screen readers: how many small marks (minutes) the long hand is past the number {a}. Never say the time itself.
+lang/fr.json,desc.minute_past [other],The long hand points {n} small marks after {a}.,La grande aiguille est {n} petits traits après le {a}.,,Read out by screen readers: how many small marks (minutes) the long hand is past the number {a}. Never say the time itself.
+lang/fr.json,hand.hour,Hour hand (short),Aiguille des heures (petite),,
+lang/fr.json,hand.minute,Minute hand (long),Aiguille des minutes (grande),,
+lang/fr.json,option.help,Clock help,Aide pour l'horloge,,
+lang/fr.json,option.help_auto,Until I know the lesson,Jusqu'à ce que je connaisse la leçon,,
+lang/fr.json,option.help_on,Always,Toujours,,
+lang/fr.json,option.help_off,Never,Jamais,,
+lang/fr.json,keys.read,Reading the clock,Lire l'horloge,,
+lang/fr.json,keys.k_choose,1 to 4,1 à 4,,
+lang/fr.json,keys.t_choose,Choose an answer,Choisir une réponse,,
+lang/fr.json,keys.k_next,Enter,Entrée,,
+lang/fr.json,keys.t_next,Next question,Question suivante,,
+lang/fr.json,keys.hint_read,1 to 4: Choose · Tab: Move · ?: List of keys,1 à 4 : Choisir · Tab : Se déplacer · ? : Liste des touches,,Shown for a few seconds the first time a key is used.
+lang/fr.json,keys.set,Setting the clock,Régler l'horloge,,
+lang/fr.json,keys.k_hour,H,H,,
+lang/fr.json,keys.t_hour,Take the hour hand,Prendre l'aiguille des heures,,
+lang/fr.json,keys.k_minute,M,M,,
+lang/fr.json,keys.t_minute,Take the minute hand,Prendre l'aiguille des minutes,,
+lang/fr.json,keys.k_arrows,Arrows,Flèches,,
+lang/fr.json,keys.t_arrows,Move the hand you have,Tourner l'aiguille prise,,
+lang/fr.json,keys.k_page,"Page Up, Page Down","Page préc., Page suiv.",,
+lang/fr.json,keys.t_page,Move the long hand five minutes,Tourner la grande aiguille de cinq minutes,,
+lang/fr.json,keys.k_check,Enter,Entrée,,
+lang/fr.json,keys.t_check,"Check, then go on","Vérifier, puis continuer",,
+lang/fr.json,keys.hint_set,H or M: Take a hand · Arrows: Move it · Enter: Check · ?: List of keys,H ou M : Prendre une aiguille · Flèches : La tourner · Entrée : Vérifier · ? : Liste des touches,,
+lang/fr.json,about [0],"Wick Clocks teaches how to tell the time, one step at a time: how we measure time, digital clocks, the 24-hour clock, and a.m. and p.m., then clocks with hands, from o'clock to any minute, seconds, and Roman numerals, and last using time: how long things take, timetables, and time around the world. Wick stands for Workshops in Clock Knowledge.","Horloges Wick apprend à lire l'heure, pas à pas : comment on mesure le temps, les horloges numériques, l'horloge de 24 heures, et AM et PM, puis les horloges à aiguilles, des heures pile à toutes les minutes, les secondes et les chiffres romains, et enfin comment se servir de l'heure : les durées, les horaires et l'heure autour du monde. Wick veut dire « Workshops in Clock Knowledge » (ateliers pour lire l'heure).",,"The About panel (ⓘ in the header): what the game is, in a few short paragraphs."
+lang/fr.json,about [1],"In each lesson, learn a little at a time and try it as you go, then take the quiz. Clock help colours the hands and shows the minutes round the edge until you know the lesson. Get 8 of 10 questions right to pass a lesson.","Dans chaque leçon, apprends un peu à la fois et essaie tout de suite, puis fais le quiz. L'aide colore les aiguilles et montre les minutes autour du cadran, jusqu'à ce que tu connaisses la leçon. Il faut 8 bonnes réponses sur 10 pour réussir une leçon.",,"The About panel (ⓘ in the header): what the game is, in a few short paragraphs."
+lang/fr.json,_names [Wick Clocks],Wick Clocks,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Wick],Wick,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Workshops in Clock Knowledge],Workshops in Clock Knowledge,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Mexico City],Mexico City,,,"Agreed name (City): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Buenos Aires],Buenos Aires,,,"Agreed name (City): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,kit.menu_done,{n} of {total} done,{n} sur {total} terminées,,"Edugame Kit's own word (the header, Options, About and other panels)."
+lang/fr.json,kit.menu_next,Next,Suivante,,"Edugame Kit's own word (the header, Options, About and other panels)."

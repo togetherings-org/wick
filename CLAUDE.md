@@ -10,6 +10,15 @@
 - Every five minutes has its own words (`time.0` to `time.55`); other minutes are built from `time.past`, `time.to`,
   `hours`, and `minutes`. Every time a level asks about needs words in every language: `tests/times_test.js` checks.
 - A level's `snap` is the hands' step while setting the clock.
+- **The look** (approved by the owner: ask before changing it) is Edugame Kit's bold look for the header and panels (`look` in `edugame.json`) and
+  `style.css` for the rest. Each unit has a place of its own, from `data-unit` on the body, with `data-view` (learn, play, done) and `data-shown` (what
+  stands beside the card). `scene.js` moves the first unit's sky and burns the candle, all at once for people who ask for less motion. On the
+  dark theme, day must still look like day. The rooster's bubble has only "Right!" and "Not quite.": everything else is on the page. Titles are in
+  the title font (`edugame fonts . --title Caprasimo.ttf --family "Wick title"` when the letters change), and everything else in the reading font.
+- **No page to start from:** a lesson opens on its first Learn page, and a review on its first question. The website's menu (`menu/units.js` and
+  `menu/look.css`; `menu/menu.js` and `menu/menu.css` are the kit's, unchanged) has the units, and a page for each. No lesson numbers in either.
+- **Look at a change** in all three units, both themes, on a phone, at 1000 x 600 (Kolibri's frame), and with the largest text.
+- `edugame review .` whenever words change, and save `docs/translations/`. French is a draft (`"_draft"`), and says "tu".
 - **Learn pages and quizzes of tasks:** lessons 1 to 4 and Review I are in `lessons.js`, and lessons 5 to 11 and Review II in
   `analog.js`, which adds to it (its drawings are in `analog-figures.js`). Lessons 12 to 16 and Review III are in `using-time.js` in the same way. `lesson: true` in `LEVELS` means the quiz is tasks from
   there too; lessons 5 to 9 have Learn pages, but their quiz is a round from `times.js`. `lessons.js` has the lessons'
@@ -26,7 +35,8 @@
   the Oxford comma in English lists.
 - **Wide pictures** (`art/wide/`, and `art/planned/` for lessons not made yet) are drawn by `python tools/pictures.py`:
   never edit them by hand, and show the owner before changing how they look. docs/PICTURES.md has the rules (the pictures
-  look north, so the sun rises on the right and sets on the left). The lesson plan is issue #26.
+  look north, so the sun rises on the right and sets on the left). `look/` and `menu/pictures/` come from `tools/look_pictures.py` in the same
+  way. The lesson plan is issue #26.
 - Every update: add a CHANGELOG entry, run `node tests/times_test.js`, `node tests/lessons_test.js`, `python tools/pictures.py --check`,
   `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
   `tests/kolibri_play.py` in a real Kolibri and on the Edugame Hub games page (`game.where` says which).

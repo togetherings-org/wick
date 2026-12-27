@@ -31,10 +31,10 @@
   A release gets one zip for all the levels, and one for each language, in place of a zip for each level.
 - The README starts with the icon beside the name, and links to what's next.
 - **A rooster for Wick Clocks**, as SVGs with five faces (`art/rooster/`): smiling, surprised, excited, confused, and
-  winking. The game doesn't show them yet, so they aren't in its zips.
+  winking.
 - **New logos:** the icon is a copper pocket watch just before sunrise, and there's a wide picture for Kolibri
   (`art/wide.svg`), with the watch and its chain beside the name. The "i" is a candle marked with lines, as candles once
-  were to tell the time, in a copper chamberstick. A mantel clock (`art/mantel-clock.svg`) is there for the game to use later.
+  were to tell the time, in a copper chamberstick.
 - **Four new lessons and a review**, the first unit of the lesson plan (#26), in English and French:
   - **1. How we measure time** (`measuring-time`): long and short, steady things, sundials, candles and hourglasses, and
     seconds, minutes, and hours. Learners can move the sun round a sundial, burn a candle down, and try to feel 10 seconds.
@@ -70,6 +70,21 @@
   - **Review III: using time** (`review-3`): ten questions from all five.
 - **The six levels are now lessons 5 to 9 and 12,** in units called Reading analog clocks and Using time, and the game says
   "lesson" where it said "level". Their ids, and so everyone's results, stay the same.
+- **A new look for the whole game**, on Edugame Kit's bold look, in light and dark themes and on phones. Each unit has a place of its own:
+  - **Introduction to time is outdoors.** The Learn pages are just before sunrise, and a quiz is one day: the sun rises at the first
+    question, crosses the sky, and sets at the last one. The results are at night.
+  - **Reading analog clocks is a clock shelf**, with the lessons' clocks in mantel clocks.
+  - **Using time is a clock's enamel face.** On its menu, the lessons are round a big clock, and the short hand points to the one you're at.
+  - **A candle burns down one band for each question**, in every quiz.
+  - **The rooster** is there, all white now, with a face for each answer, and says "Right!" or "Not quite."
+  - **The clocks** have copper rims, enamel faces, and hands shaped like arrows, and sit beside the question instead of between it and its answers.
+  - Titles are in Caprasimo, like the name, and everything else is in Atkinson Hyperlegible Next, made for people with low vision.
+- **The website's menu** starts with the three units, each with an hourglass that shows how much of it is done, and each unit has a page of its own.
+- **No page to start from:** a lesson opens on its first Learn page, and a review on its first question. In Kolibri, Back in a quiz goes to the Learn pages.
+- **Lesson numbers are gone from the game** (Kolibri's wide pictures keep them), and "look again" after a review names the lessons.
+- **One style sheet** (`style.css`) in place of four.
+- A spreadsheet for translators (`docs/translations/`). French is marked as a draft until a fluent speaker has checked it.
+- **Edugame Kit 0.11.1** (was 0.11.0).
 - **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
 
 ## 0.1.1

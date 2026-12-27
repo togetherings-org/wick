@@ -9,8 +9,8 @@ we'd like to fix it.
 - **Light, dark, and automatic themes**, and **text size** (Normal, Larger, and Largest), in Options (⚙).
 - **High contrast** on the header and panels: text 4.5:1 against its background, and 3:1 for the edges of things to
   press, in both themes.
-- **How to play** (?, or the `?` key): the game's keys, and on the website's menu of levels, the menu's own (the arrow
-  keys, Home and End, and a level's number).
+- **How to play** (?, or the `?` key): the game's keys, and on the website's menu, the menu's own (the arrow
+  keys, Home and End).
 - **Screen reader names** for the header's buttons, in the player's language, and panels that keep the keyboard
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
@@ -31,10 +31,16 @@ we'd like to fix it.
   a sighted learner does too. Right and wrong answers have words, a border, and a line through, not only a colour.
 - **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough
   for it), so its numbers grow with it.
-- **Motion:** nothing moves by itself; the drawings change only when the learner moves something or presses a button. In the lesson on
+- **Motion:** in the first unit's quizzes, the sun, the sky, and the hills glide on for 1.5 seconds after Next, and the candle burns down a band
+  in every quiz. The next question is there at once, and nothing waits for them. When the device asks for less motion, they change at once instead, and the
+  short hand on the third unit's menu jumps. Nothing else moves by itself: the drawings change only when the learner moves something or presses a button. In the lesson on
   seconds, "Let it run" moves the thin hand once a second, and the same button stops it.
 - **Time:** there's no time limit. Feeling 10 seconds is only something to try: it isn't scored, and it can be skipped.
 - **Touch:** the hands can be dragged with a finger.
+- **Pictures are never the only sign:** the candle has "Question 3 of 10" beside it, an hourglass "3 of 8 done", and a finished lesson its badge and its
+  best result. The short hand is wider and shorter than the long one, so the two can be told apart without their colours. The rooster, the sky, and the
+  candle are decoration, which screen readers pass over: they read the same words from the page.
+- **Fonts:** everything to read is in Atkinson Hyperlegible Next. The title font is only for titles, the time under a clock, and the numbers on the clocks.
 
 ## Known gaps
 

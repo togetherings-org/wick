@@ -37,9 +37,11 @@
     return e;
   }
 
-  function clock(holder, f, tr) {
-    var box = make("div", "fig fig-clock", holder), said = null, digital = null, later = null;
-    if (f.sky) sky(box, f.sky, tr);
+  /** stand: where the clock itself goes, when that isn't with its words and buttons (on the shelf, in the second unit). */
+  function clock(holder, f, tr, stand) {
+    var said = null, digital = null, later = null;
+    if (f.sky) sky(make("div", "fig", stand || holder), f.sky, tr);
+    var box = make("div", "fig fig-clock", stand || holder);
     var c = WickClock.make(box, { words: tr, numerals: f.numerals, hidden: f.hidden, ring: f.ring, bare: f.bare, carry: true, onchange: changed });
     var start = f.start || (f.start = { time: f.time, sec: f.sec });
     if (f.quarters) {
@@ -66,7 +68,7 @@
     }
     if (f.say) said = make("p", "fig-said", holder);
     if (f.digital) digital = make("div", "fig-pair", holder);
-    if (f.play) make("p", "muted small-text", holder, tr(f.play === true ? "set_hint" : "hint." + f.play));
+    if (f.play) make("p", "hint", holder, tr(f.play === true ? "set_hint" : "hint." + f.play));
 
     function words() {
       return f.say === "minutes" ? tr("minutes", { n: T.minuteOf(f.time) }) : f.say === "seconds" ? tr("seconds", { n: f.sec })
@@ -83,7 +85,7 @@
       under();
       if (!said) return;
       clearTimeout(later);                       // said once the hand rests, not at every step
-      later = setTimeout(function () { if (holder.contains(box)) EduGame.say(words()); }, 500);
+      later = setTimeout(function () { if (document.contains(box)) EduGame.say(words()); }, 500);
     }
     function go(t, s) {
       f.time = T.wrap(t);
@@ -104,7 +106,7 @@
       if (f.run) var run = button("small", row, tr("run.start"), function () {
         if (timer) stop();
         else {
-          timer = setInterval(function () { if (holder.contains(box)) second(); else stop(); }, 1000);
+          timer = setInterval(function () { if (document.contains(box)) second(); else stop(); }, 1000);
           run.textContent = tr("run.stop");
         }
       });
