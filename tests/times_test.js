@@ -25,10 +25,16 @@ function words(code) {
 // Level ids are scoreboards: they must match edugame.json and never change.
 assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }), Object.keys(game.scoring.boards.names));
 assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }),
-  ["hours", "half-hours", "quarter-hours", "five-minutes", "any-minute", "elapsed-time"]);
+  ["measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "review-1",
+   "hours", "half-hours", "quarter-hours", "five-minutes", "any-minute", "elapsed-time"]);
 // Each level is its own package, named after its board
 assert.deepStrictEqual(game.packages.map(function (p) { return p.config.level; }), T.LEVELS.map(function (l) { return l.id; }));
 assert.strictEqual(game.scoring.fields[0].max, T.QUESTIONS);
+
+// Lessons are numbered in order, and reviews have no number
+assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.number; }), [1, 2, 3, 4, null, 5, 6, 7, 8, 9, 10]);
+// The rest is about the levels with a clock with hands (tests/lessons_test.js has the others)
+var CLOCKS = T.LEVELS.filter(function (l) { return !l.lesson; });
 
 // Times and hands
 assert.strictEqual(T.at(12, 0), 0);
@@ -62,10 +68,10 @@ assert.strictEqual(T.step(T.at(4, 45), "minute", 1, 15), T.at(5, 0));
 assert.strictEqual(T.step(T.at(4, 37), "minute", 1, 1), T.at(4, 38));
 assert.strictEqual(T.step(T.at(4, 37), "minute", 1, 5), T.at(4, 40));     // Page Up on the any-minute level
 assert.strictEqual(T.step(T.at(4, 37), "minute", -1, 5), T.at(4, 35));
-T.LEVELS.forEach(function (lv) { assert.ok([1, 5, 15].indexOf(lv.snap) >= 0, lv.id); });
+CLOCKS.forEach(function (lv) { assert.ok([1, 5, 15].indexOf(lv.snap) >= 0, lv.id); });
 
 // Rounds: ten questions, taking turns, no time twice, only the level's times, with fair answers to choose from
-T.LEVELS.filter(function (lv) { return !lv.elapsed; }).forEach(function (lv) {
+CLOCKS.filter(function (lv) { return !lv.elapsed; }).forEach(function (lv) {
   var allowed = T.timesOf(lv);
   var seenRightAt = [0, 0, 0, 0];
   for (var seed = 1; seed <= 300; seed++) {
@@ -130,7 +136,7 @@ for (var seed = 1; seed <= 300; seed++) {
 // Every time of every level has words in every language, and no two times share them
 game.languages.forEach(function (code) {
   var tr = words(code);
-  T.LEVELS.forEach(function (lv) {
+  CLOCKS.forEach(function (lv) {
     var said = T.timesOf(lv).map(function (x) { return T.phrase(x, tr); });
     said.forEach(function (s) { assert.ok(!/[{}]/.test(s), code + ": " + s); });
     assert.strictEqual(new Set(said).size, said.length, code + ": two times read the same");
@@ -142,7 +148,7 @@ game.languages.forEach(function (code) {
   var said = T.DURATIONS.concat([5, 95, 100, 105, 150]).map(function (d) { return T.duration(d, tr); });
   said.forEach(function (s) { assert.ok(!/[{}]/.test(s), code + ": " + s); });
   assert.strictEqual(new Set(said).size, said.length, code + ": two lengths of time read the same");
-  T.LEVELS.forEach(function (lv) {
+  CLOCKS.forEach(function (lv) {
     for (var seed = 1; seed <= 60; seed++) T.round(lv.id, seed).forEach(function (q) {
       var e = T.explain(q, tr);
       assert.ok(e && !/[{}]/.test(e), code + ": " + e);

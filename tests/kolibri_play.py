@@ -34,9 +34,70 @@ def level(game):
     return getattr(game, "package", None) or "hours"
 
 
+# The lessons without a clock with hands (lessons.js): the right answer is on the task's element, as data-answer.
+# Which of a digital clock's buttons to press next, or null when it shows the answer.
+TURN = """(function (box) {
+  var now = +box.querySelector('.task-set').getAttribute('data-time'), want = +box.getAttribute('data-answer');
+  var h = Math.floor(now / 60), H = Math.floor(want / 60), m = now % 60, M = want % 60;
+  if (h !== H) return 'hour' + (h < H ? '+' : '-');
+  if (Math.floor(m / 10) !== Math.floor(M / 10)) return 'tens' + (m < M ? '+' : '-');
+  return m === M ? null : 'ones' + (m < M ? '+' : '-');
+})(document.querySelector('BOX'))"""
+
+
+def do_task(game, box="#task"):
+    """Does the task in `box` right: chooses, puts in order, or sets the digital clock."""
+    kind = game.js("document.querySelector('%s').getAttribute('data-kind')" % box)
+    answer = game.js("document.querySelector('%s').getAttribute('data-answer')" % box)
+    if kind == "choose":
+        game.click("%s button[data-value='%s']" % (box, answer))
+    elif kind == "order":
+        for value in answer.split(","):
+            game.click("%s button[data-value='%s']" % (box, value))
+        game.click(box + " .task-check")
+    elif kind == "set":
+        for _ in range(40):
+            turn = game.js(TURN.replace("BOX", box))
+            if turn is None:
+                break
+            game.click("%s button[data-turn='%s']" % (box, turn))
+        game.click(box + " .task-check")
+    else:                                             # feel some seconds: start, then stop
+        game.click(box + " .task-feel")
+        game.click(box + " .task-feel")
+
+
+def play_lesson(game, id):
+    """A lesson's Learn pages, with the first page's tasks tried, then its quiz, every answer right."""
+    review = id.startswith("review")
+    game.click("button.level[data-level='%s']" % id)
+    if not review:
+        game.check(game.wait_for("!document.getElementById('learn').hidden"), "the Learn pages opened")
+        for _ in range(2):
+            do_task(game, "#practiceTask")
+            game.check(game.wait_for("!document.getElementById('practiceNext').hidden"), "the practice task was right")
+            if game.js("document.getElementById('practiceDone').textContent") == "":
+                game.click("#practiceNext")
+        for _ in range(game.js("WickLessons.lesson('%s').pages.length" % id)):      # the last page's button starts the quiz
+            game.click("#learnNext")
+    game.check(game.wait_for("!document.getElementById('play').hidden"), "the quiz started")
+    for _ in range(10):
+        do_task(game)
+        game.wait_for("!document.getElementById('next').hidden")
+        game.click("#next")
+
+
+def is_lesson(id):
+    return id in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm") or id.startswith("review")
+
+
 def first_visit(game):
+    if is_lesson(level(game)):
+        play_lesson(game, level(game))
+        finished(game)
+        return
     # The zip's level, every answer right: read the clock by choosing, set it with the keys.
-    game.click("button.level[data-level=%s]" % level(game))
+    game.click("button.level[data-level='%s']" % level(game))
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the round started")
     for n in range(10):
         answer = game.js(SOLVE % level(game))
@@ -58,6 +119,10 @@ def first_visit(game):
             game.press("Enter")
         game.wait_for("!document.getElementById('next').hidden")
         game.click("#next")
+    finished(game)
+
+
+def finished(game):
     game.check(game.wait_for("!document.getElementById('done').hidden"), "the round finished")
     game.data["result"] = game.text("#result")
     game.check(game.data["result"].startswith("You got 10 of 10"), "all right: %s" % game.data["result"])
@@ -68,8 +133,8 @@ def first_visit(game):
 def came_back(game):
     # The learner's result on the zip's level was kept: the level shows it, passed.
     lv = level(game)
-    game.wait_for("document.querySelector('button.level[data-level=%s] .status') !== null" % lv)
-    status = game.text("button.level[data-level=%s] .status" % lv)
+    game.wait_for("document.querySelector('button.level .status') !== null")
+    status = game.text("button.level[data-level='%s'] .status" % lv)
     game.check(status.startswith("Best: 10 of 10"), "came back with: %s" % status)
-    game.check(game.js("document.querySelector('button.level[data-level=%s]').classList.contains('passed')" % lv),
+    game.check(game.js("document.querySelector('button.level').classList.contains('passed')"),
                "the level shows as passed")

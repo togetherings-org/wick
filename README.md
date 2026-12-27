@@ -1,48 +1,60 @@
 # <img src="icon.svg" alt="" width="32" height="32"> Wick Clocks
 
-Learn to read a clock with hands, one step at a time.
+Learn how we measure time, and read digital clocks and clocks with hands, one step at a time.
 
 **[Play it](https://faya.games/wick/)** · [Download Wick Clocks](https://github.com/togetherings-org/wick/releases/latest) · [What's next](https://faya.games/plans/#wick)
 
 Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0.1.1).
 
-A game to teach how to read an analogue clock, made with
-[Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each level is a zip of its own
+A game that teaches how to tell the time, made with
+[Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each lesson is a zip of its own
 (a package), and each zip works in Kolibri (with Edugame Hub scoreboards), in Moodle and other SCORM 1.2 learning
-systems, and unzipped on RACHEL. The website opens on a menu of the levels.
+systems, and unzipped on RACHEL. The website opens on a menu of the lessons.
 
 ## How it plays
 
-Each of levels 1 to 5 is a round of 10 questions that take turns:
+The lessons are in units (issue #26 has the whole plan). **Lessons 1 to 4** teach what time is and how digital clocks
+show it. Each has a few short **Learn** pages, with something to look at or move and tasks to try right there, then a
+**quiz** of 10 new questions. The **review** at the end of the unit is a quiz on all four.
+
+| Lesson | Board | What it teaches |
+|---|---|---|
+| 1. How we measure time | `measuring-time` | sundials, candles, and hourglasses, then seconds, minutes, and hours |
+| 2. Digital clocks | `digital-clocks` | hours and minutes, saying a time, what comes next, and setting a clock |
+| 3. The 24-hour clock | `24-hour-clock` | one day, from 00:00 to 23:59 |
+| 4. a.m. and p.m. | `am-and-pm` | the day in two halves, 12 and 24 hours, and noon and midnight |
+| ★ Review I: introduction to time | `review-1` | all four |
+
+**Lessons 5 to 9** use a clock with hands. Each is a round of 10 questions that take turns:
 
 - **Read the clock:** choose the time the clock shows, from four answers. The wrong answers are the mix-ups
   learners really make, such as reading the long hand as the hour, or the next hour for half past.
 - **Set the clock:** move the hands to a time. Drag either hand, or tap the face (near the edge for the long hand,
   near the middle for the short one). With a keyboard, press M or H to take a hand and turn it with the arrow
   keys, then press Enter. The hands move together, as on a real clock: turning the long hand past 12 moves the
-  short hand on. They move in the level's steps: five minutes, quarters on level 3, and single minutes on level 5
+  short hand on. They move in the lesson's steps: five minutes, quarters in lesson 7, and single minutes in lesson 9
   (where Page Up and Page Down move five minutes at a time).
 
-Level 6 takes turns in the same way with time gone by: **how long** from the time on the clock to a time in words
+Lesson 10 takes turns in the same way with time gone by: **how long** from the time on the clock to a time in words
 (choose from four lengths of time), and **what time it will be** a length of time later (set the clock).
 
-Get 8 of 10 right to pass a level. Each level has its own scoreboard, kept by most right answers, then the fastest
-time, and a total scoreboard counts the levels passed.
+Get 8 of 10 right to pass a lesson. Each lesson has its own scoreboard, kept by most right answers, then the fastest
+time, and a total scoreboard counts the lessons passed.
 
-| Level | Board | Times |
+| Lesson | Board | Times |
 |---|---|---|
-| 1. O'clock | `hours` | 1 o'clock to 12 o'clock |
-| 2. Half past | `half-hours` | half past, with some o'clock times mixed in |
-| 3. Quarter past and quarter to | `quarter-hours` | quarter past and quarter to, with o'clock and half past |
-| 4. Five-minute steps | `five-minutes` | five past, twenty to, and the rest, with the quarters and halves |
-| 5. Any minute | `any-minute` | any minute (23 minutes past 4, 23 minutes to 5), with some five-minute times |
-| 6. How long? | `elapsed-time` | 10 minutes to an hour and a half, from five-minute times |
+| 5. O'clock | `hours` | 1 o'clock to 12 o'clock |
+| 6. Half past | `half-hours` | half past, with some o'clock times mixed in |
+| 7. Quarter past and quarter to | `quarter-hours` | quarter past and quarter to, with o'clock and half past |
+| 8. Five-minute steps | `five-minutes` | five past, twenty to, and the rest, with the quarters and halves |
+| 9. Any minute | `any-minute` | any minute (23 minutes past 4, 23 minutes to 5), with some five-minute times |
+| 10. How long? | `elapsed-time` | 10 minutes to an hour and a half, from five-minute times |
 
 ### Clock help
 
-While a level is new, the clock helps: the short hand is blue and the long hand orange, the minutes (00, 05, 10
+While a lesson with a clock is new, the clock helps: the short hand is blue and the long hand orange, the minutes (00, 05, 10
 ...) are round the edge, the part of the hour that has gone by is shaded, and a wrong answer gets a few words on
-how to read it. The help switches off by itself once the learner's best round on that level has 9 or more right.
+how to read it. The help switches off by itself once the learner's best round on that lesson has 9 or more right.
 In **Options**, *Clock help* can be set to *Always* or *Never* instead.
 
 ## Accessibility
@@ -62,18 +74,22 @@ that count half hours towards the next hour). See the notes in `lang/en.json`.
 pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                     # play it on the kit's test page
 node tests/times_test.js              # times, rounds, hands, and the words for every time
+node tests/lessons_test.js            # lessons 1 to 4 and the review: every kind of question, in each language
 python tools/pictures.py --check      # every lesson has its picture, and it's up to date
-python -m tests.e2e_browser           # plays both levels in Chromium, in each language (needs Playwright)
-edugame build . -o dist               # a zip for each level (edugame build . --package hours: just one)
+python -m tests.e2e_browser           # plays the lessons in Chromium (needs Playwright; --only lessons for 1 to 4)
+edugame build . -o dist               # a zip for each lesson (edugame build . --package hours: just one)
 edugame kolibri-test .                # plays it in a real Kolibri (needs pip install kolibri playwright)
 ```
 
 | File | What it is |
 |---|---|
-| `times.js` | the levels, questions, answers to choose from, and where the hands point (no drawing) |
+| `times.js` | the lessons with a clock with hands: their questions, answers to choose from, and where the hands point (no drawing) |
 | `clock.js` | the clock face: an SVG drawing, dragging, and the arrow keys |
-| `game.js` | the levels screen, a round, and the results |
-| `menu.html`, `menu/` | the website's menu of levels (made by `edugame menu`; never in a zip) |
+| `lessons.js` | the lessons without a clock with hands: their Learn pages, tasks, and quizzes (no drawing) |
+| `figures.js` | their drawings: an hourglass, a candle, a sundial, digital clocks, and a day |
+| `tasks.js`, `learn.js`, `learn.css` | one task on the screen, the Learn pages, and how they look |
+| `game.js` | the list of lessons, a round, and the results |
+| `menu.html`, `menu/` | the website's menu of lessons (made by `edugame menu`; never in a zip) |
 | `lang/` | every word the game shows |
 | `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (not in the game yet) |
 | `icon.svg` | the icon: a pocket watch just before sunrise |

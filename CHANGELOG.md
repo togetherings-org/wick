@@ -35,9 +35,23 @@
 - **New logos:** the icon is a copper pocket watch just before sunrise, and there's a wide picture for Kolibri
   (`art/wide.svg`), with the watch and its chain beside the name. The "i" is a candle marked with lines, as candles once
   were to tell the time, in a copper chamberstick. A mantel clock (`art/mantel-clock.svg`) is there for the game to use later.
-- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the new lesson plan (#26): the six
-  levels are lessons 5 to 9 and 12. Pictures for the ten lessons and three reviews still to be made wait in
-  `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
+- **Four new lessons and a review**, the first unit of the lesson plan (#26), in English and French:
+  - **1. How we measure time** (`measuring-time`): long and short, steady things, sundials, candles and hourglasses, and
+    seconds, minutes, and hours. Learners can move the sun round a sundial, burn a candle down, and try to feel 10 seconds.
+  - **2. Digital clocks** (`digital-clocks`): hours and minutes, saying a time, what comes after 59, which comes first,
+    and setting a clock.
+  - **3. The 24-hour clock** (`24-hour-clock`): a day from 00:00 to 23:59, after 12 comes 13, and the parts of the day.
+  - **4. a.m. and p.m.** (`am-and-pm`): the day in two halves, changing between 12 and 24 hours, and noon and midnight. In
+    French it teaches "du matin", "de l'après-midi", and "du soir", with AM and PM as clocks show them.
+  - **Review I: introduction to time** (`review-1`): ten questions from all four, and what to look at again.
+
+  Each lesson has short **Learn** pages with something to look at or move, and a few tasks to try right there. They aren't
+  scored, a wrong answer can be tried again, and **Show me** gives the answer. Then comes a **quiz** of ten new questions, and
+  8 right passes the lesson. The page a learner reached is kept.
+- **The six levels are now lessons 5 to 10,** in units called Reading analog clocks and Using time, and the game says
+  "lesson" where it said "level". Their ids, and so everyone's results, stay the same.
+- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Pictures for the
+  lessons and reviews still to be made wait in `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
 
 ## 0.1.1
 
