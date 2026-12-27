@@ -34,7 +34,7 @@ def level(game):
 # The lessons with a quiz of tasks (lessons.js, analog.js, using-time.js), and every practice task: the right answer is on the task's element, as data-answer.
 # Which of a digital clock's buttons to press next, or null when it shows the answer.
 TURN = """(function (box) {
-  var now = +box.querySelector('.task-set').getAttribute('data-time'), want = +box.getAttribute('data-answer');
+  var now = +document.querySelector('CLOCK .task-set').getAttribute('data-time'), want = +box.getAttribute('data-answer');
   var h = Math.floor(now / 60), H = Math.floor(want / 60), m = now % 60, M = want % 60;
   if (h !== H) return 'hour' + (h < H ? '+' : '-');
   if (Math.floor(m / 10) !== Math.floor(M / 10)) return 'tens' + (m < M ? '+' : '-');
@@ -42,9 +42,24 @@ TURN = """(function (box) {
 })(document.querySelector('BOX'))"""
 
 
+def turn_hand(game, time, there, most):
+    """Presses the right arrow until the hand is there, waiting for each press to show: on a slow computer the next press
+    could otherwise come before the last one was seen, and go too far."""
+    for _ in range(most):
+        now = game.js(time)
+        if there(now):
+            return
+        game.press("ArrowRight")
+        for _ in range(200):
+            if game.js(time) != now:
+                break
+
+
 def do_task(game, box="#task"):
-    """Does the task in `box` right: chooses, puts in order, or sets the digital clock."""
+    """Does the task in `box` right: chooses, puts in order, or sets the digital clock. A clock to set is often beside
+    the card (#stand), not in the task's box."""
     kind = game.js("document.querySelector('%s').getAttribute('data-kind')" % box)
+    clock = "#stand" if game.js("!!document.querySelector('#stand .task-set, #stand .task-hands')") else box
     answer = game.js("document.querySelector('%s').getAttribute('data-answer')" % box)
     if kind == "choose":
         game.click("%s button[data-value='%s']" % (box, answer))
@@ -54,24 +69,21 @@ def do_task(game, box="#task"):
         game.click(box + " .task-check")
     elif kind == "set":
         for _ in range(40):
-            turn = game.js(TURN.replace("BOX", box))
+            turn = game.js(TURN.replace("BOX", box).replace("CLOCK", clock))
             if turn is None:
                 break
-            game.click("%s button[data-turn='%s']" % (box, turn))
+            game.click("%s .task-set button[data-turn='%s']" % (clock, turn))
         game.click(box + " .task-check")
     elif kind == "hands":                             # take each hand with its key, and turn it with the arrows
-        time = "+document.querySelector('%s .task-hands').getAttribute('data-time')" % box
+        time = "+document.querySelector('%s .task-hands').getAttribute('data-time')" % clock
         want = int(answer)
-        if game.js("document.querySelector('%s .clock').classList.contains('only-second')" % box):
+        if game.js("document.querySelector('%s .task-hands .clock').classList.contains('only-second')" % clock):
             turns = [("s", 60, lambda t: t == want)]
         else:
             turns = [("m", 60, lambda t: t % 60 == want % 60), ("h", 12, lambda t: t == want)]
         for key, most, there in turns:
             game.press(key)
-            for _ in range(most):
-                if there(game.js(time)):
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, time, there, most)
         game.click(box + " .task-check")
     else:                                             # feel some seconds: start, then stop
         game.click(box + " .task-feel")
@@ -92,7 +104,6 @@ def play_pages(game, id):
 
 def play_lesson(game, id):
     """A lesson's Learn pages, then its quiz of tasks, every answer right."""
-    game.click("button.level[data-level='%s']" % id)
     if not id.startswith("review"):
         play_pages(game, id)
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the quiz started")
@@ -112,7 +123,6 @@ def first_visit(game):
         finished(game)
         return
     # The zip's level, every answer right: read the clock by choosing, set it with the keys.
-    game.click("button.level[data-level='%s']" % level(game))
     play_pages(game, level(game))
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the round started")
     for n in range(10):
@@ -123,15 +133,9 @@ def first_visit(game):
         else:
             target = answer
             game.press("m")
-            for _ in range(60):                       # one minute at a time on the any-minute level
-                if game.js(SHOWN) % 60 == target % 60:
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, SHOWN, lambda t: t % 60 == target % 60, 60)      # one minute at a time on the any-minute level
             game.press("h")
-            for _ in range(12):
-                if game.js(SHOWN) == target:
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, SHOWN, lambda t: t == target, 12)
             game.press("Enter")
         game.wait_for("!document.getElementById('next').hidden")
         game.click("#next")
@@ -147,10 +151,10 @@ def finished(game):
 
 
 def came_back(game):
-    # The learner's result on the zip's level was kept: the level shows it, passed.
-    lv = level(game)
-    game.wait_for("document.querySelector('button.level .status') !== null")
-    status = game.text("button.level[data-level='%s'] .status" % lv)
-    game.check(status.startswith("Best: 10 of 10"), "came back with: %s" % status)
-    game.check(game.js("document.querySelector('button.level').classList.contains('passed')"),
-               "the level shows as passed")
+    # The learner's result on the zip's level was kept, and the lesson opens again on its first Learn page.
+    game.wait_for("document.body.getAttribute('data-best') !== null")
+    best = game.js("document.body.getAttribute('data-best')")
+    game.check(best == "10", "came back with: %s" % best)
+    if not level(game).startswith("review"):
+        game.check(game.js("!document.getElementById('learn').hidden && document.getElementById('learnBack').hidden"),
+                   "the first Learn page is open")

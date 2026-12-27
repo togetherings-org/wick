@@ -13,7 +13,10 @@ systems, and unzipped on RACHEL. The website opens on a menu of the lessons.
 
 ## How it plays
 
-The lessons are in units (issue #26 has the whole plan). Each lesson has a few short **Learn** pages, with something to
+The lessons are in three units (issue #26 has the whole plan), and each unit has a place of its own: outdoors, a clock shelf, and
+a clock's enamel face. A candle burns down one band for each question, and in the first unit a quiz is one day: the sun rises
+at the first question and sets at the last. There's no page to start from: a lesson opens on its first Learn page, and a review on its first
+question. Each lesson has a few short **Learn** pages, with something to
 look at or move and tasks to try right there, then a **quiz** of 10 new questions. The **review** at the end of a unit is
 a quiz on all of its lessons.
 
@@ -108,25 +111,30 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `clock.js` | the clock face: an SVG drawing, dragging, and the arrow keys |
 | `lessons.js` | the lessons without a clock with hands: their Learn pages, tasks, and quizzes (no drawing) |
 | `analog.js` | the same for lessons 5 to 11 and Review II |
-| `analog-figures.js`, `analog.css` | their drawings: a clock to look at or move, and Roman numerals |
+| `analog-figures.js` | their drawings: a clock to look at or move, and Roman numerals |
 | `using-time.js` | the same for lessons 12 to 16 and Review III |
-| `using-time-figures.js`, `using-time.css` | their drawings: timetables, a map of the world, and more |
+| `using-time-figures.js` | their drawings: timetables, a map of the world, and more |
 | `figures.js` | the first unit's drawings: an hourglass, a candle, a sundial, digital clocks, and a day |
-| `tasks.js`, `learn.js`, `learn.css` | one task on the screen, the Learn pages, and how they look |
-| `game.js` | the list of lessons, a round, and the results |
-| `menu.html`, `menu/` | the website's menu of lessons (made by `edugame menu`; never in a zip) |
+| `tasks.js`, `learn.js` | one task on the screen, and the Learn pages |
+| `game.js` | a round, and the results |
+| `scene.js` | the sky, the sun, and the hills behind the first unit, and the candle |
+| `style.css` | how all of it looks, in each unit and both themes |
+| `look/`, `fonts/` | the name without the watch, the mantel clock, and the moon (drawn by `tools/pictures.py`), and the font for titles |
+| `menu.html`, `menu/` | the website's menu: the three units, and each unit's lessons (`menu/units.js`, `menu/look.css`; never in a zip) |
 | `lang/` | every word the game shows |
-| `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (not in the game yet) |
+| `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (`edugame.json`'s `look` says which face is for what) |
 | `icon.svg` | the icon: a pocket watch just before sunrise |
 | `art/wide.svg` | the wide (16:9) picture for Kolibri, with the name (`icon_wide` in `edugame.json`) |
 | `art/wide/` | each lesson's wide picture ([docs/PICTURES.md](docs/PICTURES.md)) |
-| `tools/pictures.py` | draws the lessons' pictures |
-| `art/mantel-clock.svg` | a mantel clock (not in the game yet) |
+| `tools/pictures.py`, `tools/look_pictures.py` | draw the lessons' pictures, and the game's own |
+| `art/mantel-clock.svg` | a mantel clock with a face, for other uses (the game's own is `look/mantel.svg`) |
 
 The rooster's faces are all the same size and in the same place, so one can be swapped for another. The smiling face was
 made with Google's Gemini for Wick Clocks, then redrawn as shapes; the other faces were made from it.
 
-In the pictures, the letters are shapes, so they need no font. The name was drawn from Caprasimo, and the clocks' Roman
+The titles are in [Caprasimo](https://github.com/docrepair-fonts/caprasimo-fonts), © 2023 The Caprasimo Project Authors, cut to the letters the
+game needs (`fonts/`), and the words in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), from Edugame Kit. Both are under the
+SIL Open Font License 1.1. In the pictures, the letters are shapes, so they need no font. The name was drawn from Caprasimo, and the clocks' Roman
 numerals from Gloock, both under the [SIL Open Font License 1.1](https://openfontlicense.org). The flame is the Togetherings one.
 The globe's and the map's coastlines are from [Natural Earth](https://www.naturalearthdata.com) (public domain).
 

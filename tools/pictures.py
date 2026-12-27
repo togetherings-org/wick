@@ -673,6 +673,16 @@ def main(check=False):
             file.write_text(svg, encoding="utf-8", newline="\n")
         if id_ in packages and packages[id_].get("icon_wide") != where:
             problems.append(f'edugame.json: the package "{id_}" needs "icon_wide": "{where}"')
+    import look_pictures
+    for where, svg in look_pictures.files().items():
+        file = ROOT / where
+        expected.add(file)
+        if check:
+            if not file.exists() or file.read_text(encoding="utf-8") != svg:
+                problems.append(f"{where} is missing or out of date")
+        else:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(svg, encoding="utf-8", newline="\n")
     problems += [f'the package "{p}" has no picture: add it to pictures()' for p in packages if ROOT / "art" / "wide" / f"{p}.svg" not in expected]
     for folder in ("wide", "planned"):
         for file in sorted((ROOT / "art" / folder).glob("*.svg")):
@@ -690,4 +700,5 @@ def main(check=False):
 
 
 if __name__ == "__main__":
+    sys.modules["pictures"] = sys.modules["__main__"]      # (look_pictures.py draws with the same pieces)
     main("--check" in sys.argv[1:])

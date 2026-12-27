@@ -1,0 +1,207 @@
+/* The menu's look, over the kit's menu.css and Wick Clocks' style.css. data-view on the body is "units" (the three units) or "unit"
+   (one unit's lessons), and data-unit the style: "intro" outdoors, "shelves", or "dial" (menu/units.js). */
+.menu-page #stage { overflow: hidden; padding-bottom: 40px; align-content: start; }
+.menu-page #scene { position: absolute !important; }
+html[data-look] .menu-page .eg-menu { display: contents; }
+.menu-page #egMenuCards { grid-area: lessons; min-width: 0; position: relative; }
+html[data-look] .menu-page .eg-menu-card { background: none; border: 0; padding: 0; margin: 0; }
+html[data-look] .menu-page .eg-menu-card > .eg-menu-top { display: none; }
+html[data-look] .menu-page #egMenuMore { grid-area: more; color: var(--cream); margin-top: 18px; position: relative; }
+#head { grid-area: head; color: var(--cream); }
+#unitNumber { font-weight: 700; color: #ffcf9e; font-size: 1.05rem; line-height: 1.2; }
+#unitTitle { font: 400 2.3rem/1.12 var(--title-font); margin: 0; }
+#unitTitle:focus { outline: none; }
+.menu-page #logo { width: 15rem; }
+.menu-page #bird { position: relative !important; bottom: auto; justify-self: center; }
+#sand { grid-area: sand; justify-self: center; text-align: center; color: var(--cream); }
+.hourglass { display: block; width: 6.2rem; margin: 0 auto; }
+.hourglass svg { display: block; width: 100%; height: auto; }
+.menu-page .count { display: block; font-weight: 700; font-size: 1.1rem; line-height: 1.25; margin-top: 6px; color: inherit; white-space: normal; }
+
+/* ---------- Cards: the units, and the first unit's lessons ---------- */
+#stage .unit, #stage .eg-menu-item { position: relative; display: block; align-items: stretch; gap: 0; width: 100%; padding: 0; text-align: start; background: var(--card); color: var(--ink); border: 4px solid var(--edge); border-radius: 24px;
+  font: 400 1.05rem/1.36 var(--text-font); }
+#stage .unit.done, #stage .eg-menu-item.done { background: var(--done); }
+#stage .unit.next, #stage .eg-menu-item.next { box-shadow: 0 0 0 6px var(--ring); }
+#stage .unit:hover, #stage .unit:focus-visible, #stage .eg-menu-item:hover, #stage .eg-menu-item:focus-visible { background: var(--eg-hover); color: var(--ink); border-color: var(--edge); }
+#stage .unit:focus-visible, #stage .eg-menu-item:focus-visible { outline: 4px solid #fff; outline-offset: 7px; }
+.menu-page .eg-badge { position: absolute; z-index: 1; width: 54px; height: 54px; right: -20px; top: -22px; }
+.menu-page .pic { display: block; overflow: hidden; position: relative; }
+.menu-page .pic img { display: block; width: 100%; height: 100%; }
+.menu-page .name { display: block; font: 400 1.4rem/1.13 var(--title-font); }
+.menu-page .what { display: block; color: var(--text); margin-top: 6px; }
+.menu-page .status { display: block; font-weight: 700; margin-top: 7px; color: var(--quiet); }
+.menu-page .done .status { color: var(--on-done); }
+.menu-page .next .status:last-child { color: var(--kicker); }
+.menu-page .star { font-family: "EduGame Symbols", sans-serif; font-size: 1.15em; margin-inline-end: .35em; }
+
+[data-view=unit] #wide, [data-view=unit] #units, [data-view=unit] #unitChoose, [data-view=units] #logo, [data-view=units] #sand, [data-view=units] #unitNumber, [data-view=units] #egMenuCards { display: none; }
+#wide { grid-area: wide; width: 100%; }
+#units { grid-area: units; display: grid; gap: 28px; }
+#unitChoose { font-size: 1.2rem; margin-top: 8px !important; }
+[data-view=units] #unitTitle { font-size: 1.75rem; }
+.unit .pic { border-bottom: 4px solid var(--edge); }
+.unit .pic img { object-fit: cover; }
+.unit-reading .pic { background: linear-gradient(transparent 0 calc(100% - 15px), var(--brown) calc(100% - 15px) calc(100% - 11px), var(--shelf) calc(100% - 11px)), repeating-linear-gradient(90deg, transparent 0 24px, var(--board) 24px 26px, transparent 26px 52px), var(--wall-low); }
+.unit-reading .pic img { object-fit: contain; object-position: 50% 100%; padding: 8px 0; }
+.unit-using .pic { background: var(--enamel); }
+.unit-using .pic::before { content: ""; position: absolute; inset: 6px; border: 6px solid #c0683a; border-radius: 14px; }
+.unit-using .pic img { object-fit: contain; padding: 20px 0; }
+#stage .unit .name { font-size: 1.6rem; margin: 3px 0 0; }
+.unit .many { display: block; font-weight: 700; margin-top: 4px; }
+.unit .sand { text-align: center; }
+.unit.done .count { color: var(--on-done); }
+
+@media (min-width: 761px) {
+  [data-view=units] #stage { padding-top: 22px; grid: "wide head bird" auto "units units units" auto "more more more" auto / minmax(0, 29.4rem) minmax(0, 1fr) auto; gap: 0 28px; }
+  [data-view=units] #head { padding: 72px 0 0 14px; }
+  [data-view=units] #bird { --bird: 12rem; align-self: end; margin: 60px 10px 0 0; }
+  #units { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+  #stage .unit { display: grid; grid-template: "pic pic" 11.4rem "about sand" 1fr / minmax(0, 1fr) auto; min-height: 28.5rem; }
+  .unit .pic { grid-area: pic; border-radius: 19px 19px 0 0; }
+  .unit .about { grid-area: about; padding: 22px 6px 18px 20px; } .unit .sand { grid-area: sand; padding: 22px 16px 14px 0; width: 7.4rem; }
+}
+
+/* ---------- Unit 1's lessons ---------- */
+@media (min-width: 761px) {
+  [data-view=unit] #stage { padding-top: 14px; }
+  [data-view=unit] #head { padding-inline-start: 172px; min-height: 84px; padding-inline-end: 180px; }
+  [data-view=unit][data-unit=intro] #stage { grid: "head head" auto "logo lessons" auto "sand lessons" auto "bird lessons" 1fr "more more" auto / 15.5rem minmax(0, 1fr); gap: 0 40px; }
+  [data-unit=intro] #sand { margin: 24px 0; }
+  [data-view=unit][data-unit=intro] #bird { --bird: 13rem; align-self: end; }
+  [data-unit=intro] .eg-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-top: 14px; }
+  [data-unit=intro] #stage .eg-menu-item { display: flex; height: 100%; min-height: 12.4rem; }
+  [data-unit=intro] .eg-menu-list li { display: block; }
+  [data-unit=intro] .eg-menu-item .pic { flex: none; width: 10rem; border-inline-end: 4px solid var(--edge); border-radius: 19px 0 0 19px; }
+  [data-unit=intro] .eg-menu-item .pic img { position: absolute; inset: 0; object-fit: cover; }
+  [data-unit=intro] .eg-menu-item .about { align-self: center; padding: 14px 16px 14px 20px; }
+  [data-unit=intro] [data-review] .pic { width: 12rem; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  [data-view=unit][data-unit=intro] .eg-menu-list { grid-template-columns: minmax(0, 1fr); }
+  [data-view=unit][data-unit=intro] .eg-menu-list li { grid-column: auto; }
+}
+
+/* ---------- Unit 2's lessons: clocks on shelves, each with its name under it ---------- */
+[data-unit=shelves] #scene { background: repeating-linear-gradient(90deg, transparent 0 58px, var(--board) 58px 61px, transparent 61px 120px), linear-gradient(var(--wall), var(--wall-low)); }
+.menu-page[data-unit=shelves] .eg-menu-list { gap: 0 18px; margin: 0; }
+[data-unit=shelves] .eg-menu-list li { position: relative; grid-column: auto; display: block; }
+/* a shelf from side to side, under the first clock of each row */
+[data-unit=shelves] .eg-menu-list li::before { content: ""; display: none; position: absolute; left: 0; right: 0; top: calc(var(--clock) * 1.271 - 8px); height: 44px;
+  border-image: linear-gradient(var(--brown) 0 4px, var(--shelf) 4px, var(--shelf-low) 24px, var(--brown) 24px 28px, var(--front) 28px, var(--front-low) 40px, var(--brown) 40px) fill 0 / 0 / 0 100vw; }
+[data-unit=shelves] #stage .eg-menu-item, [data-unit=shelves] #stage .eg-menu-item:hover, [data-unit=shelves] #stage .eg-menu-item:focus-visible { background: none; border: 0; box-shadow: none; border-radius: 16px; padding-bottom: 20px; }
+[data-unit=shelves] .eg-menu-item .pic { width: var(--clock); margin: 0 auto; }
+[data-unit=shelves] .eg-menu-item .what { display: none; }
+[data-unit=shelves] .eg-menu-item .about { display: flex; flex-direction: column; justify-content: center; height: 5.5rem; margin-top: 8px; text-align: center; background: var(--card); border: 3px solid var(--edge); border-radius: 14px; padding: 4px 8px; }
+[data-unit=shelves] .eg-menu-item.done .about { background: var(--done); }
+[data-unit=shelves] .eg-menu-item.next .about { box-shadow: 0 0 0 6px var(--ring); }
+[data-unit=shelves] .eg-menu-item:hover .about, [data-unit=shelves] .eg-menu-item:focus-visible .about { background: var(--eg-hover); }
+[data-unit=shelves] #stage .eg-menu-item:focus-visible { outline-offset: 0; }
+[data-unit=shelves] .eg-menu-item .name { font-size: 1.16rem; line-height: 1.08; }
+[data-unit=shelves] .eg-menu-item .status { font-size: .95rem; line-height: 1.2; margin-top: 3px; }
+[data-unit=shelves] .eg-menu-item .status + .status { display: none; }
+[data-unit=shelves] .eg-badge { right: calc(50% - var(--clock) / 2 - 4px); top: 4px; }
+@media (min-width: 761px) {
+  [data-unit=shelves] { --clock: clamp(7.4rem, 14vw, 10.4rem); }
+  [data-view=unit][data-unit=shelves] #stage { grid: "head head" auto "sand lessons" 1fr "bird lessons" 1fr "more more" auto / clamp(9.5rem, 17vw, 13rem) minmax(0, 1fr); gap: 0 26px; }
+  .menu-page[data-unit=shelves] #logo { position: absolute; left: auto; right: calc(max(24px, 50vw - 36.75rem) + 200px); top: 4px; width: 10rem; }
+  [data-unit=shelves] .eg-menu-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-unit=shelves] .eg-menu-list li:nth-child(4n+1)::before { display: block; }
+  [data-unit=shelves] .eg-menu-list li:nth-child(5)::before { height: 60rem; border-image-source: linear-gradient(var(--brown) 0 4px, var(--shelf) 4px, var(--shelf-low) 24px, var(--brown) 24px 28px, var(--front) 28px, var(--front-low) 14rem); }
+  /* the hourglass and the rooster stand on the shelves too: a clock is 1.271 times as tall as it's wide */
+  [data-unit=shelves] #sand { z-index: 1; height: calc(var(--clock) * 1.271 + 5.5rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  [data-unit=shelves] #sand .count { height: 5.5rem; margin: 0; padding-top: 42px; }
+  [data-unit=shelves] #bird { z-index: 1; --bird: clamp(8.6rem, 15vw, 12.4rem); align-self: end; margin-bottom: calc(5.5rem + 26px); }
+  [data-unit=shelves] #egMenuCards { display: block; }
+}
+
+/* ---------- Unit 3's lessons: round a big clock ---------- */
+[data-unit=dial] #scene { background: var(--wall); }
+.dial .face-1 { stop-color: #fffdf7; } .dial .face-2 { stop-color: #fdf4e1; } .dial .face-3 { stop-color: #f0dcb8; }
+:root[data-theme=dark] .dial .face-1 { stop-color: #35231a; } :root[data-theme=dark] .dial .face-2 { stop-color: #2b1b14; } :root[data-theme=dark] .dial .face-3 { stop-color: #1f130e; }
+.dial .marks path { stroke: var(--mark); stroke-width: 6; } .dial .marks .small { stroke-width: 2.5; }
+.dial .long { stroke: #1d3f66; fill: #1d3f66; } .dial .short { stroke: #b5491a; fill: #b5491a; } .dial .cap { fill: #1d3f66; }
+:root[data-theme=dark] .dial .long { stroke: #e9d9bd; fill: #e9d9bd; } :root[data-theme=dark] .dial .short { stroke: #f08a4e; fill: #f08a4e; } :root[data-theme=dark] .dial .cap { fill: #e9d9bd; }
+.dial .hands { stroke-linecap: round; stroke-linejoin: round; } .dial .cap, .dial .hands circle { stroke: none; }
+.dial .short { transition: transform .35s ease-out; }
+.dial svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .dial .short { transition: none; } }
+@media (min-width: 761px) {
+  [data-unit=dial] { --dial: clamp(39rem, min(97vh, 100vw - 21rem), 49.5rem); }
+  [data-view=unit][data-unit=dial] #stage { padding-top: 10px; grid: "head lessons" auto "logo lessons" auto "sand lessons" auto "bird lessons" 1fr "more more" auto / 15.5rem minmax(0, 1fr); gap: 0 10px; }
+  [data-view=unit][data-unit=dial] #head { padding: 78px 0 0; min-height: 0; }
+  [data-unit=dial] #logo { width: 13.6rem; margin-top: 10px; }
+  [data-unit=dial] #sand { margin: 14px 0; } [data-unit=dial] #sand .hourglass { width: 5.6rem; }
+  [data-unit=dial] #bird { --bird: 12.6rem; align-self: end; }
+  [data-unit=dial] .eg-menu-card { position: relative; width: var(--dial); height: var(--dial); max-width: 100%; margin: 0 auto !important; }
+  .dial { position: absolute; inset: 0; }
+  [data-unit=dial] .eg-menu-list { display: block; margin: 0; }
+  [data-unit=dial] .eg-menu-list li { position: absolute; width: 25%; left: calc(50% + var(--x) * 50%); top: calc(50% + var(--y) * 50%); transform: translate(-50%, -50%); }
+  [data-unit=dial] li:nth-child(1) { --x: 0; --y: -.66; } [data-unit=dial] li:nth-child(2) { --x: .56; --y: -.36; } [data-unit=dial] li:nth-child(3) { --x: .56; --y: .29; }
+  [data-unit=dial] li:nth-child(4) { --x: 0; --y: .62; } [data-unit=dial] li:nth-child(5) { --x: -.56; --y: .29; } [data-unit=dial] li:nth-child(6) { --x: -.56; --y: -.36; }
+  [data-unit=dial] #stage .eg-menu-item, [data-unit=dial] #stage .eg-menu-item:hover, [data-unit=dial] #stage .eg-menu-item:focus-visible { background: none; border: 0; box-shadow: none; text-align: center; padding: 4px 0; }
+  [data-unit=dial] #stage .eg-menu-item:focus-visible { outline-color: var(--ring); outline-offset: 0; }
+  [data-unit=dial] .eg-menu-item .pic { width: 64%; margin: 0 auto; overflow: visible; }
+  [data-unit=dial] .eg-menu-item .pic img { height: auto; }
+  [data-unit=dial] .eg-menu-item .what, [data-unit=dial] .eg-menu-item .status + .status { display: none; }
+  [data-unit=dial] .eg-menu-item .name { font-size: 1.18rem; line-height: 1.1; display: inline-block; padding: 4px 10px; border: 3px solid transparent; border-radius: 13px; }
+  [data-unit=dial] .eg-menu-item.next .name { background: var(--ring); color: #391812; border-color: #391812; }
+  [data-unit=dial] .eg-menu-item:hover .name, [data-unit=dial] .eg-menu-item:focus-visible .name { background: var(--eg-hover); color: var(--ink); border-color: var(--edge); }
+  [data-unit=dial] .eg-menu-item .status { font-size: .95rem; line-height: 1.2; margin-top: 1px; }
+  [data-unit=dial] .eg-badge { right: 12%; top: -6px; width: 48px; height: 48px; }
+}
+
+/* ---------- Under the page: Download, and the footer ---------- */
+html[data-look] .menu-page .eg-menu-get { max-width: none; margin: 0; padding: 26px max(24px, calc(50vw - 24rem)) 10px; background: var(--board); color: var(--cream); font: 1rem/1.5 var(--text-font); position: relative; }
+html[data-look] .menu-page .eg-menu-get h2 { font: 400 1.4rem/1.2 var(--title-font); color: var(--cream); }
+html[data-look] .menu-page .eg-menu-get a { color: var(--cream); }
+html[data-look] .menu-page .eg-footer { margin: 0; padding: 14px 24px 22px; background: var(--board); color: var(--cream); position: relative; }
+
+/* ---------- Phones: a list for every unit ---------- */
+@media (max-width: 760px) {
+  .menu-page #stage { padding: 64px 16px 26px; }
+  .menu-page #bird { --bird: 6.4rem; padding: 0; }
+  .hourglass { width: 3.6rem; } .menu-page .count { font-size: .98rem; margin-top: 3px; }
+  .menu-page .eg-badge { width: 44px; height: 44px; right: -10px; top: -14px; }
+  .menu-page .name { font-size: 1.28rem; } .menu-page .what { font-size: 1rem; line-height: 1.3; margin-top: 4px; }
+  .menu-page .eg-menu-list { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; margin: 0; }
+  .menu-page .eg-menu-list li { grid-column: auto; }
+  #unitTitle { font-size: 1.7rem; }
+
+  [data-view=units] #stage { grid: "wide wide" auto "head bird" auto "units units" auto "more more" auto / minmax(0, 1fr) auto; gap: 8px 10px; }
+  #wide { width: 90%; justify-self: center; margin-top: -4px; }
+  [data-view=units] #unitTitle { font-size: 1.42rem; } #unitChoose { font-size: 1.08rem; margin-top: 4px !important; }
+  #units { gap: 16px; margin-top: 6px; }
+  #stage .unit { display: flex; min-height: 12.2rem; border-radius: 20px; }
+  .unit .pic { flex: none; width: 6.4rem; border: 0; border-inline-end: 4px solid var(--edge); border-radius: 15px 0 0 15px; }
+  .unit .pic img { position: absolute; inset: 0; }
+  .unit-using .pic img, .unit-reading .pic img { padding: 0 6px; object-position: 50% 50%; } .unit-reading .pic img { object-position: 50% calc(100% - 12px); }
+  .unit .about { flex: 1; align-self: center; padding: 10px 4px 10px 12px; } #stage .unit .name { font-size: 1.32rem; }
+  .unit .sand { width: 4.7rem; flex: none; align-self: center; padding-inline-end: 6px; }
+
+  [data-view=unit] #stage { grid: "head head head" auto "logo sand bird" auto "lessons lessons lessons" auto "more more more" auto / 1fr auto auto; gap: 10px 12px; }
+  .menu-page[data-view=unit] #logo { width: min(9.4rem, 38vw); position: relative !important; align-self: center; margin: 0; }
+  .menu-page #sand { margin: 0; }
+  #stage .eg-menu-item { display: flex !important; min-height: 8rem; border-radius: 20px; }
+  .eg-menu-item .pic { flex: none; width: 6.4rem; border-inline-end: 4px solid var(--edge); border-radius: 15px 0 0 15px; }
+  .eg-menu-item .pic img { position: absolute; inset: 0; object-fit: cover; }
+  .eg-menu-item .about { flex: 1; align-self: center; padding: 10px 14px; }
+
+  /* two clocks to a shelf */
+  [data-unit=shelves] { --clock: min(8.8rem, 38vw); }
+  .menu-page[data-unit=shelves] .eg-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 12px !important; margin-top: 8px; }
+  [data-unit=shelves] .eg-menu-list li:nth-child(2n+1)::before { display: block; }
+  [data-unit=shelves] #stage .eg-menu-item { display: block !important; padding-bottom: 22px; }
+  [data-unit=shelves] .eg-menu-item .pic { width: var(--clock); height: calc(var(--clock) * 1.271); border: 0; border-radius: 0; }
+  [data-unit=shelves] .eg-menu-item .about { height: 4.9rem; padding: 3px 5px; } [data-unit=shelves] .eg-menu-item .name { font-size: 1.08rem; }
+
+  /* the clock is small, over the list */
+  [data-view=unit][data-unit=dial] #stage { grid: "head head head" auto ". sand bird" auto "lessons lessons lessons" auto "more more more" auto / 10.6rem minmax(0, 1fr) auto; }
+  .menu-page[data-view=unit][data-unit=dial] #logo { position: absolute !important; right: 18px; top: 68px; width: 8.2rem; }
+  [data-unit=dial] #sand, [data-unit=dial] #bird { min-height: 10.6rem; display: flex; flex-direction: column; justify-content: center; }
+  .dial { position: absolute; left: 0; top: calc(-10.6rem - 10px); width: 10.4rem; }
+  .dial .hands { transform: scale(1.7); } .dial .marks path { stroke-width: 14; } .dial .marks .small { display: none; }
+  [data-unit=dial] .eg-menu-item { min-height: 5.4rem !important; }
+  [data-unit=dial] .eg-menu-item .pic { border: 0; width: 5.4rem; margin: 6px 0 6px 8px; } [data-unit=dial] .eg-menu-item .pic img { object-fit: contain; }
+  [data-unit=dial] .eg-menu-item .what { display: none; }
+}

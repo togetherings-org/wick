@@ -1,7 +1,11 @@
 /* A lesson's Learn pages: short words, something to look at or move, and a few tasks to try, not scored. Then the quiz,
    which game.js runs. Any page can be left without doing its tasks, and the quiz can be started from any page.
 
-   var learn = WickLearn.make({words: EduGame.t, onquiz: fn(id), onpage: fn(id, page)});
+   var learn = WickLearn.make({words: EduGame.t, onquiz: fn(id), onpage: fn(id, page), bird: fn(mood, words), stand: element,
+     onshelf: fn(), placed: fn(), focus: fn(element)});
+   bird: the rooster's face, and its bubble. stand: where a clock goes when onshelf() says so (the second unit): the page's
+   own clock or, on a page without one, the clock to set. placed: called when that may have changed.
+   focus: moves the keyboard to an element, when that's allowed.
    learn.open("measuring-time", 0);   // shows a page in the #learn section */
 (function () {
   "use strict";
@@ -11,7 +15,8 @@
   function make(opts) {
     var tr = opts.words, lesson = null, page = 0, index = 0, current = null, seen = {}, feedback = null, finished = false;
     var figure = null;                         // this page's figure, kept while the page is open
-    var tasks = WickTasks.make($("practiceTask"), { words: tr, onanswer: answered, help: opts.help });
+    var tasks = WickTasks.make($("practiceTask"), { words: tr, onanswer: answered, help: opts.help,
+      stand: function (task) { return opts.onshelf() && !figure && (task.kind === "hands" || (task.figure && task.figure.type === "clock")) ? opts.stand : null; } });
 
     function here() { return lesson.pages[page]; }
 
@@ -32,12 +37,16 @@
       draw();
       opts.onpage(lesson.id, page);
       window.scrollTo(0, 0);
-      $("learnTitle").focus();
+      opts.focus($("learnTitle"));
     }
 
     function draw() {
       if (!lesson) return;
       var last = page === lesson.pages.length - 1, text = $("learnText");
+      $("learnLesson").textContent = tr(window.WickTimes.level(lesson.id).name);
+      var dots = $("dots");
+      dots.textContent = "";
+      lesson.pages.forEach(function (p, i) { dots.appendChild(document.createElement("i")).className = i === page ? "here" : ""; });
       $("learnPage").textContent = tr("learn.page", { n: page + 1, total: lesson.pages.length });
       $("learnTitle").textContent = tr("learn." + here().id + ".title");
       text.textContent = "";
@@ -46,7 +55,9 @@
         p.textContent = line;
         text.appendChild(p);
       });
-      WickFigures.draw($("learnFigure"), figure, tr);
+      opts.stand.textContent = "";
+      WickFigures.draw($("learnFigure"), figure, tr, opts.onshelf() && figure && figure.type === "clock" ? opts.stand : null);
+      $("learnFigure").hidden = !figure;
       $("learnBack").hidden = page === 0;
       $("learnNext").textContent = tr(last ? "learn.to_quiz" : "learn.next");
       $("learnSkip").hidden = last;
@@ -79,28 +90,29 @@
       // For tests, and play steps: what the right answer is
       $("practiceTask").setAttribute("data-kind", current.kind);
       $("practiceTask").setAttribute("data-answer", [].concat(current.answer).join(","));
-      var fb = $("practiceFeedback");
-      fb.className = "feedback" + (feedback ? feedback.ok ? " good" : " bad" : "");
-      fb.textContent = !feedback ? "" : current.kind === "feel" ? tasks.feelWords(current.state.took)
-        : tr(feedback.shown ? "practice.shown" : feedback.ok ? "right" : "practice.try_again");
-      $("practiceExplain").textContent = feedback && current.explain && (feedback.ok || feedback.shown) ? L.text(current.explain, tr) : "";
+      // The bubble has only "Right!" and "Not quite.": everything else is on the page
+      var good = feedback && feedback.ok, felt = current.kind === "feel";
+      if (!feedback || feedback.shown || felt) opts.bird("waiting"); else opts.bird(good ? "right" : "wrong", tr(good ? "right" : "quiz.wrong"));
+      $("practiceExplain").textContent = !feedback ? "" : felt ? tasks.feelWords(current.state.took)
+        : !good && !feedback.shown ? tr("practice.try_again")
+        : (feedback.shown ? tr("practice.shown") + " " : "") + (current.explain ? L.text(current.explain, tr) : "");
       $("practiceShow").hidden = done || current.kind === "feel" || !feedback;
       finished = done && index >= total - 1;
       $("practiceNext").hidden = !done;
-      $("practiceNext").className = finished ? "quiet" : "";
       $("practiceNext").textContent = tr(finished ? "practice.more" : "practice.another");
       $("practiceDone").textContent = finished ? tr("practice.done") : "";
+      opts.placed(figure ? figure.type : opts.stand.firstChild ? "clock" : "none");
     }
 
     function spoken() {
-      EduGame.say([$("practiceFeedback").textContent, $("practiceExplain").textContent, $("practiceDone").textContent].join(" "));
+      EduGame.say([feedback && !feedback.shown && current.kind !== "feel" ? tr(feedback.ok ? "right" : "quiz.wrong") : "", $("practiceExplain").textContent, $("practiceDone").textContent].join(" "));
     }
 
     function answered(ok) {
       // Not an EduGame.move(): Edugame Hub takes moves only in a round, and practice isn't one
       feedback = { ok: ok };
       drawTask();
-      if (ok) $("practiceNext").focus();
+      if (ok) opts.focus($("practiceNext"));
       spoken();
     }
 
@@ -108,14 +120,14 @@
       feedback = { shown: true };
       tasks.reveal();
       drawTask();
-      $("practiceNext").focus();
+      opts.focus($("practiceNext"));
       spoken();
     });
     $("practiceNext").addEventListener("click", function () {
       index += 1;
       next();
       drawTask();
-      $("practicePrompt").focus();
+      opts.focus($("practicePrompt"));
       EduGame.say($("practicePrompt").textContent + " " + $("practiceSubject").textContent);
     });
     $("learnBack").addEventListener("click", function () { go(page - 1); });

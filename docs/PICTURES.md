@@ -7,12 +7,14 @@ each review. Kolibri shows the wide ones on its cards, and everywhere else uses 
 |---|---|
 | `art/wide/<lesson>.svg` | the picture of a lesson in the game (`"icon_wide"` in `edugame.json`) |
 | `art/planned/<name>.svg` | a picture ready for a lesson or review that isn't made yet |
+| `look/*.svg` | the game's own pictures: the name without the watch, the mantel clock, and the moon |
+| `menu/pictures/*.svg` | the website's menu: each lesson's picture, cut from its wide one, and the units' |
 
-`python tools/pictures.py` draws all of these. It only needs Python. **Never edit them by hand:** change
+`python tools/pictures.py` draws all of these (the last two rows are in `tools/look_pictures.py`). It only needs Python. **Never edit them by hand:** change
 `tools/pictures.py` and run it again. GitHub's checks (`python tools/pictures.py --check`) fail when a picture is missing
 or out of date. The icon, the wide logo, the mantel clock, and the rooster are drawn separately.
 
-The pictures are never in the game's zips. They're in each release's icons zip, as PNGs to upload to Kolibri Studio.
+The wide pictures are never in the game's zips. They're in each release's icons zip, as PNGs to upload to Kolibri Studio.
 
 ## When a planned lesson is made
 

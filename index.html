@@ -1,94 +1,113 @@
 <!doctype html>
+<!--
+  A lesson: its Learn pages, its quiz, and the results. What's behind them (#scene) and where everything goes depend on the
+  lesson's unit and on what's showing: data-unit and data-view on the body (style.css). There's no page to start from: a lesson
+  opens on its first Learn page, and a review on its first question.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wick Clocks</title>
+  <!-- edugame-config.js and edugame.js are made by "edugame build"; keep these two lines. -->
+  <script src="edugame-config.js"></script>
+  <script src="edugame.js"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="learn.css">
-  <link rel="stylesheet" href="analog.css">
-  <link rel="stylesheet" href="using-time.css">
 </head>
-<body>
+<body data-unit="" data-view="" data-shown="none">
+<div id="stage">
+  <div id="scene" aria-hidden="true"></div>
+  <div id="ground" aria-hidden="true"></div>
+  <img id="logo" src="look/name.svg" alt="">
+  <!-- What a question is about, and the clock to set. In the second unit, a Learn page's clock too. -->
+  <div id="exhibit">
+    <div id="clockArea" hidden><div id="clock" class="clock-holder"></div></div>
+    <div id="stand"></div>
+  </div>
   <main>
-    <section id="levels">
-      <p data-t="intro"></p>
-      <ol id="levelList" class="level-list" data-t-attr="aria-label:levels_label"></ol>
-    </section>
-
     <section id="learn" hidden>
-      <div class="bar">
-        <span id="learnPage" class="muted"></span>
-        <button type="button" id="learnQuit" class="quiet small" data-t="back_to_levels">Lessons</button>
-      </div>
-      <h2 id="learnTitle" class="question" tabindex="-1"></h2>
-      <div id="learnText" class="learn-text"></div>
-      <div id="learnFigure"></div>
-      <section id="practice" class="practice" aria-labelledby="practiceTitle">
-        <div class="bar">
-          <h3 id="practiceTitle" class="kind" data-t="practice.title"></h3>
-          <span id="practiceCount" class="muted small-text"></span>
+      <div class="card">
+        <div id="words" class="box">
+          <p id="learnLesson" class="kind"></p>
+          <h2 id="learnTitle" class="question" tabindex="-1"></h2>
+          <div class="two">
+            <div id="learnText" class="learn-text"></div>
+            <div id="learnFigure"></div>
+          </div>
         </div>
-        <p id="practicePrompt" class="practice-prompt" tabindex="-1"></p>
-        <p id="practiceSubject" class="subject"></p>
-        <div id="practiceTask"></div>
-        <p id="practiceFeedback" class="feedback"></p>
-        <p id="practiceExplain" class="explain"></p>
-        <p id="practiceDone" class="muted small-text"></p>
-        <div class="buttons">
-          <button type="button" id="practiceShow" class="quiet small" data-t="practice.show" hidden></button>
-          <button type="button" id="practiceNext" hidden></button>
+        <div id="try" class="box">
+          <section id="practice" class="practice" aria-labelledby="practiceTitle">
+            <div class="bar">
+              <h3 id="practiceTitle" class="kind" data-t="practice.title"></h3>
+              <span id="practiceCount" class="count"></span>
+            </div>
+            <p id="practicePrompt" class="practice-prompt" tabindex="-1"></p>
+            <p id="practiceSubject" class="subject"></p>
+            <div id="practiceTask"></div>
+            <div class="after">
+              <div>
+                <p id="practiceExplain" class="explain"></p>
+                <p id="practiceDone" class="explain"></p>
+              </div>
+              <button type="button" id="practiceShow" data-t="practice.show" hidden></button>
+              <button type="button" id="practiceNext" hidden></button>
+            </div>
+          </section>
+          <div class="learn-buttons">
+            <button type="button" id="learnBack" class="second" data-t="learn.back"></button>
+            <p class="pages"><span id="dots" aria-hidden="true"></span><span id="learnPage"></span></p>
+            <button type="button" id="learnSkip" class="second" data-t="learn.skip"></button>
+            <button type="button" id="learnNext" class="main"></button>
+          </div>
         </div>
-      </section>
-      <div class="buttons learn-buttons">
-        <button type="button" id="learnBack" class="quiet" data-t="learn.back"></button>
-        <button type="button" id="learnNext"></button>
       </div>
-      <div class="buttons"><button type="button" id="learnSkip" class="quiet small" data-t="learn.skip"></button></div>
     </section>
 
     <section id="play" hidden>
-      <div class="bar">
-        <span id="progress" class="muted"></span>
-        <button type="button" id="quit" class="quiet small" data-t="back_to_levels">Lessons</button>
-      </div>
-      <p id="kind" class="kind"></p>
-      <p id="prompt" class="question" tabindex="-1"></p>
-      <p id="subject" class="subject" hidden></p>
-      <div id="task" hidden></div>
-      <div class="clock-area" id="clockArea">
-        <div id="clock" class="clock-holder"></div>
+      <div class="card box">
+        <p id="kind" class="kind"></p>
+        <h2 id="prompt" class="question" tabindex="-1"></h2>
+        <p id="subject" class="subject" hidden></p>
+        <div id="task" hidden></div>
         <p id="legend" class="legend" aria-hidden="true">
           <span class="key-hour" data-t="legend.hour"></span>
           <span class="key-minute" data-t="legend.minute"></span>
         </p>
+        <div id="choices" class="choices"></div>
+        <div id="setting" class="setting">
+          <p class="hint" id="setHint" data-t="set_hint"></p>
+          <button type="button" id="check" class="main" data-t="check">Check</button>
+        </div>
+        <p id="explain" class="explain"></p>
+        <button type="button" id="next" class="main" data-t="next" hidden>Next</button>
       </div>
-      <div id="choices" class="choices"></div>
-      <div id="setting" class="setting">
-        <p class="muted small-text" id="setHint" data-t="set_hint"></p>
-        <button type="button" id="check" data-t="check">Check</button>
-      </div>
-      <p id="feedback" class="feedback"></p>
-      <p id="explain" class="explain"></p>
-      <button type="button" id="next" data-t="next" hidden>Next</button>
     </section>
 
     <section id="done" hidden>
-      <p id="result" class="result"></p>
-      <p id="passText"></p>
-      <p id="lookAgain" hidden></p>
-      <p id="newBest" data-t="new_best" hidden></p>
-      <div class="buttons">
-        <button type="button" id="nextLevel" data-t="next_level" hidden>Next lesson</button>
-        <button type="button" id="again" data-t="again">Play again</button>
-        <button type="button" id="relearn" class="quiet" data-t="learn.again" hidden></button>
-        <button type="button" id="toLevels" class="quiet" data-t="back_to_levels">Lessons</button>
+      <div class="card box">
+        <img id="seal" alt="" hidden>
+        <p id="doneLesson" class="kind"></p>
+        <h2 id="passText" class="question"></h2>
+        <p id="result" class="result"></p>
+        <p id="newBest" data-t="new_best" hidden></p>
+        <p id="passHint" hidden></p>
+        <p id="lookAgain" hidden></p>
+        <p id="helpNote" data-t="help_off_known" hidden></p>
+        <div class="buttons">
+          <button type="button" id="nextLevel" class="main" data-t="next_level" hidden>Next lesson</button>
+          <button type="button" id="again" data-t="again">Play again</button>
+          <button type="button" id="relearn" class="second" data-t="learn.again" hidden></button>
+        </div>
       </div>
     </section>
   </main>
-  <!-- edugame-config.js and edugame.js are made by "edugame build"; keep these two lines. -->
-  <script src="edugame-config.js"></script>
-  <script src="edugame.js"></script>
+  <div id="candle" aria-hidden="true"></div>
+  <p id="progress"></p>
+  <div id="bird">
+    <div id="bubble" hidden><span id="feedback"></span></div>
+    <img id="mascot" alt="">
+  </div>
+</div>
   <script src="times.js"></script>
   <script src="clock.js"></script>
   <script src="lessons.js"></script>
@@ -98,6 +117,7 @@
   <script src="analog-figures.js"></script>
   <script src="using-time-figures.js"></script>
   <script src="tasks.js"></script>
+  <script src="scene.js"></script>
   <script src="learn.js"></script>
   <script src="game.js"></script>
 </body>

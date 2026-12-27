@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  var T = window.WickTimes;
+  var T = window.WickTimes, count = 0;
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -41,8 +41,15 @@
   function hand(svg, kind, length, width) {
     var g = el("g", { "class": "hand " + kind, "data-hand": kind }, svg);
     el("line", { "class": "hand-hit", x1: 0, y1: 0, x2: 0, y2: -length - 8 }, g);
-    el("line", { "class": "hand-line", x1: 0, y1: 7, x2: 0, y2: -length, "stroke-width": width }, g);
-    el("circle", { "class": "hand-knob", cx: 0, cy: -length, r: kind === "hour" ? 9 : 8 }, g);
+    if (kind === "second") el("line", { "class": "hand-line", x1: 0, y1: 16, x2: 0, y2: -length, "stroke-width": width }, g);
+    else {
+      // An arrow, with a ring on it. The short hand is wider, so the two can be told apart without their colours.
+      var short = kind === "hour", neck = length - (short ? 19 : 14), w = short ? 9 : 6;
+      el("line", { "class": "hand-line", x1: 0, y1: 13, x2: 0, y2: -neck, "stroke-width": width }, g);
+      el("path", { "class": "hand-tip", d: "M" + -w + " " + (2 - neck) + "L0 " + -length + "L" + w + " " + (2 - neck) + "L0 " + (7 - neck) + "z" }, g);
+      el("circle", { "class": "hand-eye", cx: 0, cy: short ? -22 : -44, r: short ? 5 : 4 }, g);
+    }
+    el("circle", { "class": "hand-knob", cx: 0, cy: 3 - length, r: kind === "second" ? 8 : 10 }, g);
     return g;
   }
 
@@ -54,39 +61,54 @@
     function moves(which) { return canMove === which || (canMove === true && which !== "second"); }
 
     var svg = el("svg", { viewBox: "-125 -125 250 250", "class": "clock", role: "group" });
-    el("circle", { "class": "face", r: 100 }, svg);
+    // The colours of the metal and the enamel: each clock has its own, as one from a hidden clock wouldn't be drawn
+    var id = "wickClock" + (count += 1), defs = el("defs", {}, svg);
+    [["m", "linearGradient", { x1: 0, y1: 0, x2: 1, y2: 1 }, ["0 #f3a878", ".22 #d9814f", ".55 #b85f33", ".85 #8f3f1c", "1 #b85f33"]],
+      ["i", "linearGradient", { x1: 0, y1: 0, x2: 1, y2: 1 }, ["0 #8a3d1b", ".55 #b85f33", "1 #e8935f"]],
+      ["f", "radialGradient", { cx: 0.42, cy: 0.36, r: 0.75 }, ["0 #fffdf7", ".7 #fdf2dc", "1 #ecd6b0"]]].forEach(function (g) {
+      g[2].id = id + g[0];
+      var e = el(g[1], g[2], defs);
+      g[3].forEach(function (s) { el("stop", { offset: s.split(" ")[0], "stop-color": s.split(" ")[1] }, e); });
+    });
+    el("circle", { "class": "rim-edge", r: 124.5 }, svg);
+    el("circle", { r: 120.5, fill: "url(#" + id + "m)" }, svg);
+    el("circle", { "class": "rim-in", r: 109, fill: "url(#" + id + "i)" }, svg);
+    el("circle", { "class": "rim-band", r: 119.5 }, svg);
+    el("circle", { "class": "rim-edge", r: 102.5 }, svg);
+    el("circle", { "class": "face", r: 100, fill: "url(#" + id + "f)" }, svg);
     var gone = el("path", { "class": "gone", d: "" }, svg);
     for (var i = 0; i < 60; i++) {
-      var a = point(i * 6, 100), b = point(i * 6, i % 5 ? 94 : 88);
+      var a = point(i * 6, 97), b = point(i * 6, i % 5 ? 92 : 87.5);
       el("line", { "class": i % 5 ? "tick" : "tick big", x1: a.x, y1: a.y, x2: b.x, y2: b.y }, svg);
     }
     // Numbers are sized in the clock's own units (font-size attributes, not CSS), so they keep their place on
     // the face; they grow with the Text size option because the whole clock does (.clock-holder, in rem).
     for (var h = 1; h <= 12; h++) {
-      var p = point(h * 30, 74);
-      labels[h] = el("text", { "class": "numeral", x: p.x, y: p.y, "font-size": 19 }, svg);
+      var p = point(h * 30, 71);
+      labels[h] = el("text", { "class": "numeral", x: p.x, y: p.y, "font-size": 20 }, svg);
     }
     function writeNumbers() {
       labels.forEach(function (e, h) {
         e.textContent = h === opts.hidden ? "?" : name(h);
-        e.setAttribute("font-size", numerals === "arabic" || h === opts.hidden ? 19 : 17);
+        e.setAttribute("font-size", numerals === "arabic" || h === opts.hidden ? 20 : 17);
       });
     }
     writeNumbers();
     var ring = el("g", { "class": "minute-ring", "aria-hidden": "true" }, svg);
     for (var m = 0; m < 60; m += 5) {
-      var q = point(m * 6, 113);
-      el("text", { x: q.x, y: q.y, "font-size": 9.5 }, ring).textContent = (m < 10 ? "0" : "") + m;
+      var q = point(m * 6, 111);
+      el("text", { x: q.x, y: q.y, "font-size": 10 }, ring).textContent = (m < 10 ? "0" : "") + m;
     }
     var ghostG = el("g", { "class": "ghost", "aria-hidden": "true" }, svg);
     var ghostHour = el("line", { x1: 0, y1: 0, x2: 0, y2: -52 }, ghostG);
     var ghostMinute = el("line", { x1: 0, y1: 0, x2: 0, y2: -84 }, ghostG);
     var ghostSecond = el("line", { "class": "ghost-second", x1: 0, y1: 0, x2: 0, y2: -88 }, ghostG);
     var was = el("line", { "class": "was", x1: 0, y1: 0, x2: 0, y2: -84, "aria-hidden": "true" }, svg);
-    var hourHand = hand(svg, "hour", 52, 9);
-    var minuteHand = hand(svg, "minute", 84, 5);
-    var secondHand = hand(svg, "second", 88, 2);
-    el("circle", { "class": "cap", r: 6 }, svg);
+    var hourHand = hand(svg, "hour", 54, 9);
+    var minuteHand = hand(svg, "minute", 90, 5.5);
+    var secondHand = hand(svg, "second", 91, 2.6);
+    el("circle", { "class": "cap", r: 7 }, svg);
+    el("circle", { "class": "cap-in", r: 3 }, svg);
     holder.appendChild(svg);
 
     function describe(t) {

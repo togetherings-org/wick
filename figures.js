@@ -10,7 +10,8 @@
      {type: "scale"}, {type: "units"}            pictures for one page each
    With `play` the learner can move it with a slider; with `tick` a button moves it on by that many minutes; with
    `say` the time is written in words under it. Nothing moves by itself.
-   Each has words for screen readers (fig.* in lang/). Colours are in learn.css. */
+   Each has words for screen readers (fig.* in lang/). Colours are in style.css.
+   With a fourth argument, an element, a clock with hands goes there, and only its words and buttons in `holder`. */
 (function () {
   "use strict";
   var L = window.WickLessons, count = 0;
@@ -203,10 +204,11 @@
   // Figures from another file, which run themselves: add("clock", function (holder, figure, tr) {})
   var MORE = {};
 
-  function draw(holder, figure, tr) {
+  function draw(holder, figure, tr, stand) {
     holder.textContent = "";
+    if (stand) stand.textContent = "";
     if (!figure) return;
-    if (MORE[figure.type]) { MORE[figure.type](holder, figure, tr); return; }
+    if (MORE[figure.type]) { MORE[figure.type](holder, figure, tr, stand); return; }
     var f = {}, k;
     for (k in figure) if (Object.prototype.hasOwnProperty.call(figure, k)) f[k] = figure[k];
     var box = make("div", "fig fig-type-" + f.type, holder), said = null;
