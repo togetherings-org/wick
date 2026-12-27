@@ -10,11 +10,13 @@
 - Every five minutes has its own words (`time.0` to `time.55`); other minutes are built from `time.past`, `time.to`,
   `hours`, and `minutes`. Every time a level asks about needs words in every language: `tests/times_test.js` checks.
 - A level's `snap` is the hands' step while setting the clock; the elapsed level asks about `DURATIONS`.
-- **Lessons without a clock with hands** (`lesson: true` in `LEVELS`: lessons 1 to 4, and the review) are in `lessons.js`:
+- **Lessons with Learn pages** (`lesson: true` in `LEVELS`) are in `lessons.js`, and the third unit's in `using-time.js`:
   their Learn pages, the tasks to practise on each page, and how many of each kind their quiz asks. It has no drawing, and
   `tests/lessons_test.js` checks every kind of task in every language. `figures.js` draws, `tasks.js` runs one task,
   `learn.js` runs the Learn pages, and `game.js` runs the quiz. A time there is minutes after **midnight** (0 to 1439).
-  Everything a quiz asks is practised on a page first. Players see "lesson", never "level".
+  (`hands` tasks and `clock` figures use times.js's times, after 12:00.) Everything a quiz asks is practised on a page first.
+  Questions about time zones use only cities whose clocks never change (a test checks), and nothing says when a real
+  country changes its clocks: those rules are argued about, and do change. Players see "lesson", never "level".
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.

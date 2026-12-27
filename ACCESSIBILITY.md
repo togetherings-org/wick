@@ -21,8 +21,9 @@ we'd like to fix it.
 - **Screen readers:** the clock says where its hands point (the numbers, or how many small marks past a number on the
   any-minute level), never the time itself, which is the learner's to read; each hand is a slider with its value in
   words, and right and wrong answers and the elapsed level's questions are read out (`EduGame.say`).
-- **Learn pages and quizzes** (lessons 1 to 4, and the review): everything works with Tab, Enter, and the arrow keys, and 1 to 4
-  choose an answer. A new page or question moves the keyboard to its title or question. Every drawing has a description, and
+- **Learn pages and quizzes** (the lessons that have them, and the reviews): everything works with Tab, Enter, and the arrow keys, and 1 to 4
+  choose an answer. A new page or question moves the keyboard to its title or question. Every drawing has a description (timetables are real tables,
+  with headings, and the map says which cities are light and which are dark), and
   the sliders say in words what they show. A digital clock's description says its time, since reading its digits aloud is what
   a sighted learner does too. Right and wrong answers have words, a border, and a line through, not only a colour.
 - **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough

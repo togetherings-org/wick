@@ -21,7 +21,9 @@
         "measuring-time": "level.measuring_time", "digital-clocks": "level.digital_clocks", "24-hour-clock": "level.24_hour_clock",
         "am-and-pm": "level.am_and_pm", "review-1": "level.review_1",
         "hours": "level.hours", "half-hours": "level.half_hours", "quarter-hours": "level.quarter_hours",
-        "five-minutes": "level.five_minutes", "any-minute": "level.any_minute", "elapsed-time": "level.elapsed_time"
+        "five-minutes": "level.five_minutes", "any-minute": "level.any_minute", "elapsed-time": "level.elapsed_time",
+        "timetables": "level.timetables", "planning-backwards": "level.planning_backwards", "time-zones": "level.time_zones",
+        "clock-changes": "level.clock_changes", "review-3": "level.review_3"
       },
       "total": { "label": "all_levels", "count_label": "levels_passed" }
     },
@@ -38,7 +40,12 @@
     { "id": "quarter-hours", "icon_wide": "art/wide/quarter-hours.svg", "title": "level.quarter_hours", "description": "level.quarter_hours_about", "config": { "level": "quarter-hours", "menu": { "group": "reading" } } },
     { "id": "five-minutes", "icon_wide": "art/wide/five-minutes.svg", "title": "level.five_minutes", "description": "level.five_minutes_about", "config": { "level": "five-minutes", "menu": { "group": "reading" } } },
     { "id": "any-minute", "icon_wide": "art/wide/any-minute.svg", "title": "level.any_minute", "description": "level.any_minute_about", "config": { "level": "any-minute", "menu": { "group": "reading" } } },
-    { "id": "elapsed-time", "icon_wide": "art/wide/elapsed-time.svg", "title": "level.elapsed_time", "description": "level.elapsed_time_about", "config": { "level": "elapsed-time", "menu": { "group": "using" } } }
+    { "id": "elapsed-time", "icon_wide": "art/wide/elapsed-time.svg", "title": "level.elapsed_time", "description": "level.elapsed_time_about", "config": { "level": "elapsed-time", "menu": { "group": "using" } } },
+    { "id": "timetables", "icon_wide": "art/wide/timetables.svg", "title": "level.timetables", "description": "level.timetables_about", "config": { "level": "timetables", "menu": { "group": "using" } } },
+    { "id": "planning-backwards", "icon_wide": "art/wide/planning-backwards.svg", "title": "level.planning_backwards", "description": "level.planning_backwards_about", "config": { "level": "planning-backwards", "menu": { "group": "using" } } },
+    { "id": "time-zones", "icon_wide": "art/wide/time-zones.svg", "title": "level.time_zones", "description": "level.time_zones_about", "config": { "level": "time-zones", "menu": { "group": "using" } } },
+    { "id": "clock-changes", "icon_wide": "art/wide/clock-changes.svg", "title": "level.clock_changes", "description": "level.clock_changes_about", "config": { "level": "clock-changes", "menu": { "group": "using" } } },
+    { "id": "review-3", "icon_wide": "art/wide/review-3.svg", "title": "level.review_3", "description": "level.review_3_about", "config": { "level": "review-3", "menu": { "group": "using", "review": true } } }
   ],
   "pages": { "menu": { "page": "menu.html", "files": ["menu/*"] } },
   "exclude": [

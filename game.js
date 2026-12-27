@@ -1,12 +1,11 @@
 /* Wick Clocks: the levels (players see "lessons"), a round of questions, and the results.
 
-   The lessons without a clock with hands (lessons.js) open on their Learn pages (learn.js), and their round is a quiz
-   of tasks (tasks.js). A review opens on its quiz. The rest of this comment is about the levels with a clock.
+   Lessons (lessons.js, using-time.js) open on their Learn pages (learn.js), and their round is a quiz
+   of tasks (tasks.js). A review opens on its quiz. The rest of this comment is about the levels that are
+   only a round with the clock.
 
    Each level is a scoreboard of its own (its id is the board). A round is ten questions, taking
    turns to read the clock (choose the time it shows) and to set it (move the hands to a time).
-   The elapsed-time level asks how long from one time to another (choose the length of time) and what
-   time it will be later (set the clock), taking turns in the same way.
    The kept result on each level is the best round: most right answers, then the fastest.
    Clock help (coloured hands, minute numbers, the part of the hour gone by, and a few words on
    wrong answers) is on until the learner knows the level, unless they choose otherwise in Options.
@@ -36,6 +35,7 @@
 
   var L = window.WickLessons;
   var task = WickTasks.make($("task"), { words: t, onanswer: function (ok, value) { question().chosen = value; answer(ok); } });
+  WickFigures.help = function () { return learning || helpOn(current.id); };     // Learn pages always have clock help
   var learning = false, pages = {};      // the Learn page the learner is on, and the page reached in each lesson
   var learn = WickLearn.make({
     words: t,
@@ -50,7 +50,7 @@
   var clock = WickClock.make($("clock"), { words: t, onenter: function () { check(); } });
 
   // Clock help is about the clock with hands, so a package without one doesn't have the option.
-  if (!only || !T.level(only).lesson) EduGame.addOption({
+  if (!only || !T.level(only).lesson || T.level(only).clock) EduGame.addOption({
     key: "help", label: "option.help", "default": "auto", keep: "learner",
     choices: [
       { value: "auto", label: "option.help_auto" },
@@ -81,7 +81,6 @@
   }
 
   function phrase(time) { return T.phrase(time, t); }
-  function duration(d) { return T.duration(d, t); }
   var snap = T.SNAP;          // the current level's step for the hands
 
   // ---- Levels -------------------------------------------------------------------------------
@@ -112,7 +111,7 @@
       ];
       if (passed(lv.id)) parts.push(["badge done-badge", t("passed_badge")]);
       else if (lv.id === next) parts.push(["badge next-badge", t("next_badge")]);
-      if (!lv.lesson && EduGame.option("help") === "auto" && known(lv.id)) parts.push(["help-note", t("help_off_known")]);
+      if ((!lv.lesson || lv.clock) && EduGame.option("help") === "auto" && known(lv.id)) parts.push(["help-note", t("help_off_known")]);
       parts.forEach(function (p) {
         var s = document.createElement("span");
         s.className = p[0];
@@ -165,34 +164,30 @@
     $("clockArea").hidden = lesson;
     if (lesson) { showTask(q); return; }
     $("progress").textContent = t("progress", { n: index + 1, total: T.QUESTIONS, right: right });
-    $("kind").textContent = t(q.ask ? "kind." + q.ask : q.kind === "read" ? "kind.read" : "kind.set");
-    $("prompt").textContent = q.ask === "howlong" ? t("howlong.prompt", { time: phrase(q.time) })
-      : q.ask === "later" ? t("later.prompt", { duration: duration(q.duration) })
-      : q.kind === "read" ? t("read.prompt") : t("set.prompt", { time: phrase(q.time) });
+    $("kind").textContent = t(q.kind === "read" ? "kind.read" : "kind.set");
+    $("prompt").textContent = q.kind === "read" ? t("read.prompt") : t("set.prompt", { time: phrase(q.time) });
     $("legend").hidden = !help;
     clock.help(help);
     var box = $("choices");
     box.hidden = q.kind !== "read";
     box.textContent = "";
     if (q.kind === "read") {
-      // Each answer is a time (with its digits), or on the elapsed level a length of time.
+      // Each answer is a time, with its digits.
       q.choices.forEach(function (value, k) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "choice";
         b.setAttribute("data-number", String(k + 1));
         b.setAttribute("data-answer", String(value));
-        if (!q.ask) b.setAttribute("data-time", String(value));
+        b.setAttribute("data-time", String(value));
         var words = document.createElement("span");
         words.className = "words";
-        words.textContent = q.ask ? duration(value) : phrase(value);
+        words.textContent = phrase(value);
         b.appendChild(words);
-        if (!q.ask) {
-          var digits = document.createElement("span");
-          digits.className = "digits";
-          digits.textContent = T.digital(value, t);
-          b.appendChild(digits);
-        }
+        var digits = document.createElement("span");
+        digits.className = "digits";
+        digits.textContent = T.digital(value, t);
+        b.appendChild(digits);
         if (answered) {
           b.disabled = true;
           if (value === q.answer) b.className += " right";
@@ -269,7 +264,6 @@
       var fb = $("feedback");
       fb.className = "feedback " + (ok ? "good" : "bad");
       if (ok) fb.textContent = t("right");
-      else if (q.ask === "howlong") fb.textContent = t("wrong.howlong", { duration: duration(q.answer) });
       else fb.textContent = t(q.kind === "read" ? "wrong.read" : "wrong.set", { time: phrase(q.time) });
       $("explain").textContent = !ok && helpOn(current.id) ? T.explain(q, t) : "";
     };
@@ -283,7 +277,8 @@
   function taskFeedback(q, ok) {
     $("feedback").className = "feedback " + (ok ? "good" : "bad");
     $("feedback").textContent = ok ? t("right") : t("quiz.wrong") + (q.kind === "set"
-      ? " " + t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) }) : "");
+      ? " " + t("quiz.answer", { answer: L.text({ time: q.answer, as: q.as }, t) }) : q.kind === "hands"
+      ? " " + t("quiz.dashed", { time: L.text({ time: q.answer, as: "hands" }, t) }) : "");
     $("explain").textContent = ok ? "" : L.text(q.explain, t);
   }
 
@@ -356,6 +351,9 @@
     return m ? Number(m[1]) : 0;
   }
 
+  /** The clock whose hands the keys take: the round's, or the one in a lesson's task. */
+  function hands() { return learning ? learn : current.lesson ? task : clock; }
+
   EduGame.addKeys({
     id: "learn", title: "keys.learn", hint: "keys.hint_read",
     when: function () { return learning || (playing && !!current.lesson); },
@@ -379,14 +377,14 @@
   });
   EduGame.addKeys({
     id: "set", title: "keys.set", hint: "keys.hint_set",
-    when: function () { return playing && question().kind === "set"; },
+    when: function () { return learning ? learn.hands() : playing && (current.lesson ? question().kind === "hands" : question().kind === "set"); },
     keys: [
-      { keys: ["h"], label: "keys.k_hour", does: "keys.t_hour", when: function () { return !answered; },
-        run: function () { clock.focusHand("hour"); } },
-      { keys: ["m"], label: "keys.k_minute", does: "keys.t_minute", when: function () { return !answered; },
-        run: function () { clock.focusHand("minute"); } },
+      { keys: ["h"], label: "keys.k_hour", does: "keys.t_hour", when: function () { return learning || !answered; },
+        run: function () { hands().focusHand("hour"); } },
+      { keys: ["m"], label: "keys.k_minute", does: "keys.t_minute", when: function () { return learning || !answered; },
+        run: function () { hands().focusHand("minute"); } },
       { keys: ["ArrowLeft", "ArrowRight"], label: "keys.k_arrows", does: "keys.t_arrows", hint: false,
-        when: function () { return !answered; } },
+        when: function () { return learning || !answered; } },
       { keys: ["PageUp", "PageDown"], label: "keys.k_page", does: "keys.t_page", hint: false,
         when: function () { return !answered && snap < 5; } },
       { keys: ["Enter"], label: "keys.k_check", does: "keys.t_check", hint: false },

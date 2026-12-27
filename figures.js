@@ -193,11 +193,11 @@
 
   var DRAW = { glass: glass, candle: candle, sundial: sundial, digital: digital, day: day, scale: scale, units: units, pair: pair };
 
-  // What each slider changes: [the word for it, smallest, largest, step, read from the figure, put into it]
+  // What each slider changes: [the word for it, smallest, largest, step, the figure's part it is, what it says]
   var PLAY = {
-    sundial: ["fig.move_sun", 360, 1080, 60, "time"],
-    candle: ["fig.burn", 0, 6, 1, "gone"],
-    day: ["fig.move_day", 0, 1425, 15, "time"]
+    sundial: ["fig.move_sun", 360, 1080, 60, "time", function (f, tr) { return tr("fig.sundial", { n: L.hour12(f.time) }); }],
+    candle: ["fig.burn", 0, 6, 1, "gone", function (f, tr) { return tr("fig.candle", { parts: f.parts, gone: f.gone }); }],
+    day: ["fig.move_day", 0, 1425, 15, "time", function (f, tr) { return L.sayTime(f.time, f.as === "24" ? "24" : "ampm", tr); }]
   };
 
   function draw(holder, figure, tr) {
@@ -208,7 +208,7 @@
     var box = make("div", "fig fig-type-" + f.type, holder), said = null;
     function again() {
       box.textContent = "";
-      DRAW[f.type](box, f, tr);
+      DRAW[f.type](box, f, tr, figure);
       if (said) said.textContent = L.sayTime(f.time, "spoken", tr);
     }
     if (f.say) said = make("p", "fig-said", holder);
@@ -218,8 +218,7 @@
       input = make("input", null, label);
       input.type = "range"; input.min = p[1]; input.max = p[2]; input.step = p[3]; input.value = f[p[4]];
       var words = function () {
-        input.setAttribute("aria-valuetext", f.type === "candle" ? tr("fig.candle", { parts: f.parts, gone: f.gone })
-          : f.type === "sundial" ? tr("fig.sundial", { n: L.hour12(f.time) }) : L.sayTime(f.time, f.as === "24" ? "24" : "ampm", tr));
+        input.setAttribute("aria-valuetext", p[5](f, tr));
       };
       words();
       input.addEventListener("input", function () {
@@ -246,5 +245,14 @@
     again();
   }
 
-  window.WickFigures = { draw: draw };
+  /** Adds drawings, {type: function (holder, figure, tr, kept)}, and what their sliders change (as in PLAY). `kept` is the
+      page's own figure: what's put there stays when the language changes. */
+  function add(drawings, sliders) {
+    var k;
+    for (k in drawings) if (Object.prototype.hasOwnProperty.call(drawings, k)) DRAW[k] = drawings[k];
+    for (k in sliders) if (Object.prototype.hasOwnProperty.call(sliders, k)) PLAY[k] = sliders[k];
+  }
+
+  window.WickFigures = { draw: draw, add: add, make: make, svg: svg,
+    help: function () { return true; } };              // whether clocks with hands show clock help: game.js says
 })();

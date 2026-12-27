@@ -12,9 +12,8 @@ the first visit should finish the game, to check Kolibri counts it as done.
 SHOWN = ("Math.round(parseFloat(document.querySelector('.clock .hand.hour')"
          ".getAttribute('transform').split('(')[1]) * 2) % 720")
 # The right answer to the question on screen, found as a learner would: from the hands and the prompt's words. A
-# "read" question's answer is the time on the clock (or, on the elapsed level, how long from it to the time in the
-# prompt); a "set" question's is the time the prompt names (or the time the prompt's length of time after the clock's
-# time). Call it before moving any hand. The browser test uses it too.
+# "read" question's answer is the time on the clock; a "set" question's is the time the prompt names. Call it before
+# moving any hand. The browser test uses it too.
 SOLVE = """(function (id) {
   var T = WickTimes, t = EduGame.t, lv = T.level(id);
   var prompt = document.getElementById('prompt').textContent;
@@ -23,9 +22,7 @@ SOLVE = """(function (id) {
   function named(key, word) {
     return T.timesOf(lv).filter(function (x) { var v = {}; v[word] = T.phrase(x, t); return t(key, v) === prompt; })[0];
   }
-  if (!lv.elapsed) return reading ? shown : named('set.prompt', 'time');
-  if (reading) return T.wrap(named('howlong.prompt', 'time') - shown);
-  return T.wrap(shown + T.DURATIONS.filter(function (d) { return t('later.prompt', {duration: T.duration(d, t)}) === prompt; })[0]);
+  return reading ? shown : named('set.prompt', 'time');
 })('%%s')""" % SHOWN.replace("%", "%%")
 
 
@@ -62,6 +59,15 @@ def do_task(game, box="#task"):
                 break
             game.click("%s button[data-turn='%s']" % (box, turn))
         game.click(box + " .task-check")
+    elif kind == "hands":                             # M and H take a hand, and the arrows turn it
+        now = "+document.querySelector('%s .task-hands').getAttribute('data-time')" % box
+        for key, over in (("m", 60), ("h", 720)):
+            game.press(key)
+            for _ in range(13):
+                if (game.js(now) - int(answer)) % over == 0:
+                    break
+                game.press("ArrowRight")
+        game.click(box + " .task-check")
     else:                                             # feel some seconds: start, then stop
         game.click(box + " .task-feel")
         game.click(box + " .task-feel")
@@ -88,7 +94,7 @@ def play_lesson(game, id):
 
 
 def is_lesson(id):
-    return id in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm") or id.startswith("review")
+    return id not in ("hours", "half-hours", "quarter-hours", "five-minutes", "any-minute")
 
 
 def first_visit(game):

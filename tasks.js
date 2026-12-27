@@ -1,5 +1,5 @@
 /* Shows one task from lessons.js, in a Learn page's practice or in a quiz: choose an answer, put things in order, set a
-   digital clock, or feel how long some seconds are.
+   digital clock or a clock with hands, or feel how long some seconds are.
 
    var task = WickTasks.make(element, {words: EduGame.t, onanswer: function (right) {}});
    task.show(aTask, {retry: true});   // retry: a wrong answer can be tried again (practice); without it, one try (a quiz)
@@ -111,6 +111,27 @@
       if (!s.done) button("task-check", box, tr("check"), function () { answered(s.time); });
     }
 
+    // ---- Set a clock with hands -------------------------------------------------------------------------
+
+    var clock = null;
+    function hands() {
+      var s = task.state, wrap = el("div", "clock-holder task-hands", box);
+      function note() { wrap.setAttribute("data-time", String(s.time)); }     // for tests, and play steps
+      function done() { if (!s.done) answered(s.time); }
+      clock = WickClock.make(wrap, { words: tr, numerals: task.numerals, onenter: done, onchange: function (t) { s.time = t; note(); } });
+      clock.help(WickFigures.help());
+      clock.set(s.time);
+      if (WickFigures.help()) clock.since(task.from);        // the time moved on so far
+      note();
+      if (s.done) {
+        if (s.time !== task.answer) clock.ghost(task.answer);
+        return;
+      }
+      clock.interactive(true);
+      el("p", "muted small-text", box, tr("set_hint"));
+      button("task-check", box, tr("check"), done);
+    }
+
     // ---- Feel some seconds ------------------------------------------------------------------------------
 
     function feel() {
@@ -139,11 +160,13 @@
 
     function draw(focus) {
       box.textContent = "";
+      clock = null;
       if (!task) return;
       if (task.figure) WickFigures.draw(el("div", null, box), task.figure, tr);
       if (task.kind === "choose") choices();
       else if (task.kind === "order") order(focus);
       else if (task.kind === "set") setting(focus);
+      else if (task.kind === "hands") hands();
       else { var b = feel(); if (focus === "feel") b.focus(); }
     }
 
@@ -157,9 +180,12 @@
       pick: pick,
       reveal: function () {
         task.state.done = true;
-        if (task.kind === "set") task.state.time = task.answer;
+        if (task.kind === "set" || task.kind === "hands") task.state.time = task.answer;
         draw();
       },
+      // The hands to take with a key (H, M), while there's a clock to set
+      hands: function () { return !!clock && !task.state.done; },
+      focusHand: function (which) { if (clock) clock.focusHand(which); },
       feelWords: feelWords,
       redraw: draw
     };

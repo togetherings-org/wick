@@ -35,8 +35,16 @@ show it. Each has a few short **Learn** pages, with something to look at or move
   short hand on. They move in the lesson's steps: five minutes, quarters in lesson 7, and single minutes in lesson 9
   (where Page Up and Page Down move five minutes at a time).
 
-Lesson 10 takes turns in the same way with time gone by: **how long** from the time on the clock to a time in words
-(choose from four lengths of time), and **what time it will be** a length of time later (set the clock).
+**Lessons 10 to 14** use time, and work like lessons 1 to 4, with Learn pages and a quiz:
+
+| Lesson | Board | What it teaches |
+|---|---|---|
+| 10. How long? | `elapsed-time` | how long from one time to another, and what time it will be later |
+| 11. Timetables | `timetables` | the next bus, how long to wait, stops and buses, and which lesson is on |
+| 12. Planning backwards | `planning-backwards` | from when you must be there back to when to leave |
+| 13. Time around the world | `time-zones` | day and night, time zones, UTC, and when the day is different |
+| 14. Clock changes | `clock-changes` | daylight saving time and standard time, and what a change does |
+| ★ Review III: using time | `review-3` | all five |
 
 Get 8 of 10 right to pass a lesson. Each lesson has its own scoreboard, kept by most right answers, then the fastest
 time, and a total scoreboard counts the lessons passed.
@@ -48,7 +56,6 @@ time, and a total scoreboard counts the lessons passed.
 | 7. Quarter past and quarter to | `quarter-hours` | quarter past and quarter to, with o'clock and half past |
 | 8. Five-minute steps | `five-minutes` | five past, twenty to, and the rest, with the quarters and halves |
 | 9. Any minute | `any-minute` | any minute (23 minutes past 4, 23 minutes to 5), with some five-minute times |
-| 10. How long? | `elapsed-time` | 10 minutes to an hour and a half, from five-minute times |
 
 ### Clock help
 
@@ -74,9 +81,9 @@ that count half hours towards the next hour). See the notes in `lang/en.json`.
 pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                     # play it on the kit's test page
 node tests/times_test.js              # times, rounds, hands, and the words for every time
-node tests/lessons_test.js            # lessons 1 to 4 and the review: every kind of question, in each language
+node tests/lessons_test.js            # the lessons with Learn pages: every kind of question, in each language
 python tools/pictures.py --check      # every lesson has its picture, and it's up to date
-python -m tests.e2e_browser           # plays the lessons in Chromium (needs Playwright; --only lessons for 1 to 4)
+python -m tests.e2e_browser           # plays the lessons in Chromium (needs Playwright; --only lessons for those)
 edugame build . -o dist               # a zip for each lesson (edugame build . --package hours: just one)
 edugame kolibri-test .                # plays it in a real Kolibri (needs pip install kolibri playwright)
 ```
@@ -86,7 +93,9 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `times.js` | the lessons with a clock with hands: their questions, answers to choose from, and where the hands point (no drawing) |
 | `clock.js` | the clock face: an SVG drawing, dragging, and the arrow keys |
 | `lessons.js` | the lessons without a clock with hands: their Learn pages, tasks, and quizzes (no drawing) |
+| `using-time.js` | the third unit's lessons, added to `lessons.js` |
 | `figures.js` | their drawings: an hourglass, a candle, a sundial, digital clocks, and a day |
+| `using-time-figures.js` | the third unit's drawings: timetables, a world map, and more |
 | `tasks.js`, `learn.js`, `learn.css` | one task on the screen, the Learn pages, and how they look |
 | `game.js` | the list of lessons, a round, and the results |
 | `menu.html`, `menu/` | the website's menu of lessons (made by `edugame menu`; never in a zip) |

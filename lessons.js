@@ -1,4 +1,5 @@
-/* The lessons that don't use the clock with hands: what their Learn pages say and practise, and their quizzes.
+/* The lessons with Learn pages: what the pages say and practise, and their quizzes. The first unit's are here, and the
+   third unit's are in using-time.js, which adds them with WickLessons.add().
    No drawing here, so tests can run it in Node (tests/lessons_test.js).
 
    A lesson has pages. A page has a title and words (lang/: learn.<page>.title, learn.<page>.text), a figure to look at
@@ -8,18 +9,19 @@
    Here a time is minutes after midnight, 0 to 1439, and midnight is 0: never test a time for truth.
 
    A task is what tasks.js shows:
-     kind     "choose" (one of choices), "order" (tap the choices in order), "set" (set a digital clock), or
-              "feel" (press when you think some seconds have gone: only to try, never in a quiz)
+     kind     "choose" (one of choices), "order" (tap the choices in order), "set" (set a digital clock), "hands"
+              (set a clock with hands: its times are times.js's, minutes after 12:00), or "feel" (press when you think some seconds have gone: only to try, never in a quiz)
      prompt, subject, explain   words, as text() below reads them; subject is a line under the prompt
      figure   a drawing for figures.js, or null
      choices  [{value, text}], answer: a value (or for "order", the values in order; for "set", a time)
      topic    the lesson it belongs to
-   Words are {w: a word in lang/, v: its variables} or {time: minutes, as: how to say it}, so they can be said again
-   when the language changes. */
+   Words are {w: a word in lang/, v: its variables}, {time: minutes, as: how to say it}, or {minutes: a length of time},
+   so they can be said again when the language changes. */
 (function (root) {
   "use strict";
 
   var DAY = 1440, NOON = 720;
+  var T = typeof module !== "undefined" && module.exports ? require("./times.js") : root.WickTimes;
 
   var LESSONS = [
     { id: "measuring-time",
@@ -75,10 +77,12 @@
         "24"     as a 24-hour clock shows it: 07:05
         "ampm"   as a 12-hour clock shows it: 7:05 a.m. (AM and PM in French, as the clocks there show it)
         "said"   as people say which half of the day it is: 7:05 a.m., in French "7 h 05 du matin"
-        "spoken" the numbers in words: seven oh five */
+        "spoken" the numbers in words: seven oh five
+        "hands"  as a clock with hands is read: five past 7 */
   function sayTime(t, as, tr) {
     var h = Math.floor(t / 60), m = t % 60, v = { h: h, hh: two(h), mm: two(m), m: m, n: h };
     if (as === "24") return tr("time24", v);
+    if (as === "hands") return T.phrase(t % NOON, tr);
     if (as === "spoken") {
       var names = tr("number_words").split("|");
       return tr(m === 0 ? "spoken.hour" : m < 10 ? "spoken.few" : "spoken.more", { h: names[hour12(t)], m: names[m], n: hour12(t) });
@@ -96,6 +100,7 @@
     if (x === null || x === undefined) return "";
     if (typeof x !== "object") return String(x);
     if (x.time !== undefined) return sayTime(x.time, x.as, tr);
+    if (x.minutes !== undefined) return T.duration(x.minutes, tr);
     var vars = {};
     for (var k in x.v || {}) if (Object.prototype.hasOwnProperty.call(x.v, k)) {
       vars[k] = typeof x.v[k] === "object" ? text(x.v[k], tr) : x.v[k];
@@ -417,7 +422,21 @@
     return h * 60 + tens * 10 + ones;
   }
 
-  var api = { LESSONS: LESSONS, QUESTIONS: QUESTIONS, KINDS: Object.keys(MAKE), lesson: lesson, quiz: quiz, make: make, right: right, text: text,
+  /** Adds lessons, and the kinds of task they use ({kind: function (rnd) {...}}). */
+  function add(lessons, makers) {
+    lessons.forEach(function (l) { LESSONS.push(l); });
+    Object.keys(makers).forEach(function (k) {
+      if (MAKE[k]) throw new Error("Two kinds of task are called " + k);
+      MAKE[k] = makers[k];
+      KINDS.push(k);
+    });
+  }
+  // What makes a task, for the files that add lessons
+  var kit = { w: w, at: at, two: two, wrap: wrap, between: between, one: one, shuffle: shuffle, choose: choose, times: times,
+    numbers: numbers, someMinutes: someMinutes, setClock: setClock, T: T };
+
+  var KINDS = Object.keys(MAKE);
+  var api = { LESSONS: LESSONS, QUESTIONS: QUESTIONS, KINDS: KINDS, add: add, kit: kit, lesson: lesson, quiz: quiz, make: make, right: right, text: text,
     sayTime: sayTime, feel: feel, turn: turn, random: random, topicOf: topicOf, wrap: wrap, hour12: hour12, two: two };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WickLessons = api;

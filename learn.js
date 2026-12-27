@@ -124,7 +124,7 @@
     });
     $("learnSkip").addEventListener("click", function () { opts.onquiz(lesson.id); });
 
-    return { open: open, redraw: draw, pick: function (i) { tasks.pick(i); },
+    return { open: open, redraw: draw, hands: tasks.hands, focusHand: tasks.focusHand, pick: function (i) { tasks.pick(i); },
       choosing: function () { return !!current && current.kind === "choose" && !(current.state && current.state.done); } };
   }
 
