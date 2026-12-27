@@ -12,9 +12,8 @@ the first visit should finish the game, to check Kolibri counts it as done.
 SHOWN = ("Math.round(parseFloat(document.querySelector('#clock .hand.hour')"
          ".getAttribute('transform').split('(')[1]) * 2) % 720")
 # The right answer to the question on screen, found as a learner would: from the hands and the prompt's words. A
-# "read" question's answer is the time on the clock (or, on the elapsed level, how long from it to the time in the
-# prompt); a "set" question's is the time the prompt names (or the time the prompt's length of time after the clock's
-# time). Call it before moving any hand. The browser test uses it too.
+# "read" question's answer is the time on the clock; a "set" question's is the time the prompt names. Call it before
+# moving any hand. The browser test uses it too.
 SOLVE = """(function (id) {
   var T = WickTimes, t = EduGame.t, lv = T.level(id);
   var prompt = document.getElementById('prompt').textContent;
@@ -23,9 +22,7 @@ SOLVE = """(function (id) {
   function named(key, word) {
     return T.timesOf(lv).filter(function (x) { var v = {}; v[word] = T.phrase(x, t); return t(key, v) === prompt; })[0];
   }
-  if (!lv.elapsed) return reading ? shown : named('set.prompt', 'time');
-  if (reading) return T.wrap(named('howlong.prompt', 'time') - shown);
-  return T.wrap(shown + T.DURATIONS.filter(function (d) { return t('later.prompt', {duration: T.duration(d, t)}) === prompt; })[0]);
+  return reading ? shown : named('set.prompt', 'time');
 })('%%s')""" % SHOWN.replace("%", "%%")
 
 
@@ -34,7 +31,7 @@ def level(game):
     return getattr(game, "package", None) or "hours"
 
 
-# The lessons with a quiz of tasks (lessons.js, analog.js), and every practice task: the right answer is on the task's element, as data-answer.
+# The lessons with a quiz of tasks (lessons.js, analog.js, using-time.js), and every practice task: the right answer is on the task's element, as data-answer.
 # Which of a digital clock's buttons to press next, or null when it shows the answer.
 TURN = """(function (box) {
   var now = +box.querySelector('.task-set').getAttribute('data-time'), want = +box.getAttribute('data-answer');
@@ -106,7 +103,7 @@ def play_lesson(game, id):
 
 
 def is_lesson(id):
-    return id in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "seconds", "roman-numerals") or id.startswith("review")
+    return id not in ("hours", "half-hours", "quarter-hours", "five-minutes", "any-minute")
 
 
 def first_visit(game):
@@ -116,8 +113,7 @@ def first_visit(game):
         return
     # The zip's level, every answer right: read the clock by choosing, set it with the keys.
     game.click("button.level[data-level='%s']" % level(game))
-    if level(game) != "elapsed-time":
-        play_pages(game, level(game))
+    play_pages(game, level(game))
     game.check(game.wait_for("!document.getElementById('play').hidden"), "the round started")
     for n in range(10):
         answer = game.js(SOLVE % level(game))

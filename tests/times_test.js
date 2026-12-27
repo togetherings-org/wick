@@ -27,13 +27,14 @@ assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }), Object.keys(
 assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.id; }),
   ["measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "review-1",
    "hours", "half-hours", "quarter-hours", "five-minutes", "any-minute",
-   "seconds", "roman-numerals", "review-2", "elapsed-time"]);
+   "seconds", "roman-numerals", "review-2",
+   "elapsed-time", "timetables", "planning-backwards", "time-zones", "clock-changes", "review-3"]);
 // Each level is its own package, named after its board
 assert.deepStrictEqual(game.packages.map(function (p) { return p.config.level; }), T.LEVELS.map(function (l) { return l.id; }));
 assert.strictEqual(game.scoring.fields[0].max, T.QUESTIONS);
 
 // Lessons are numbered in order, and reviews have no number
-assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.number; }), [1, 2, 3, 4, null, 5, 6, 7, 8, 9, 10, 11, null, 12]);
+assert.deepStrictEqual(T.LEVELS.map(function (l) { return l.number; }), [1, 2, 3, 4, null, 5, 6, 7, 8, 9, 10, 11, null, 12, 13, 14, 15, 16, null]);
 // The rest is about the levels with a clock with hands (tests/lessons_test.js has the others)
 var CLOCKS = T.LEVELS.filter(function (l) { return !l.lesson; });
 
@@ -82,7 +83,7 @@ assert.strictEqual(T.step(T.at(4, 37), "minute", -1, 5), T.at(4, 35));
 CLOCKS.forEach(function (lv) { assert.ok([1, 5, 15].indexOf(lv.snap) >= 0, lv.id); });
 
 // Rounds: ten questions, taking turns, no time twice, only the level's times, with fair answers to choose from
-CLOCKS.filter(function (lv) { return !lv.elapsed; }).forEach(function (lv) {
+CLOCKS.forEach(function (lv) {
   var allowed = T.timesOf(lv);
   var seenRightAt = [0, 0, 0, 0];
   for (var seed = 1; seed <= 300; seed++) {
@@ -119,31 +120,6 @@ CLOCKS.filter(function (lv) { return !lv.elapsed; }).forEach(function (lv) {
   seenRightAt.forEach(function (n) { assert.ok(n > 100, lv.id + ": right answer places " + seenRightAt); });
 });
 
-// The elapsed level: taking turns, "how long" (choose the length of time from the start on the clock to the end
-// in the prompt) and "later" (set the clock to the time the length of time after the start)
-var elapsed = T.level("elapsed-time");
-assert.ok(elapsed.elapsed);
-for (var seed = 1; seed <= 300; seed++) {
-  var pairs = {};
-  T.round("elapsed-time", seed).forEach(function (q, i) {
-    assert.ok(T.DURATIONS.indexOf(q.duration) >= 0, "a length of time the level asks about: " + q.duration);
-    assert.strictEqual(q.time, T.wrap(q.from + q.duration));
-    assert.strictEqual(T.minuteOf(q.from) % 5, 0);
-    assert.ok(!pairs[q.from + "+" + q.duration], "the same question twice");
-    pairs[q.from + "+" + q.duration] = true;
-    if (i % 2 === 0) {
-      assert.strictEqual(q.kind, "read"); assert.strictEqual(q.ask, "howlong");
-      assert.strictEqual(q.show, q.from); assert.strictEqual(q.answer, q.duration);
-      assert.strictEqual(q.choices.length, 4);
-      assert.strictEqual(new Set(q.choices).size, 4);
-      assert.ok(q.choices.indexOf(q.duration) >= 0);
-      q.choices.forEach(function (c) { assert.ok(c >= 5 && c % 5 === 0, "a length of time: " + c); });
-    } else {
-      assert.strictEqual(q.kind, "set"); assert.strictEqual(q.ask, "later");
-    }
-  });
-}
-
 // Every time of every level has words in every language, and no two times share them
 game.languages.forEach(function (code) {
   var tr = words(code);
@@ -156,7 +132,7 @@ game.languages.forEach(function (code) {
 // ... and so does every length of time; every wrong answer can be explained, in words with nothing left out
 game.languages.forEach(function (code) {
   var tr = words(code);
-  var said = T.DURATIONS.concat([5, 95, 100, 105, 150]).map(function (d) { return T.duration(d, tr); });
+  var said = [10, 25, 45, 60, 75, 90, 120, 135].concat([5, 95, 100, 105, 150]).map(function (d) { return T.duration(d, tr); });
   said.forEach(function (s) { assert.ok(!/[{}]/.test(s), code + ": " + s); });
   assert.strictEqual(new Set(said).size, said.length, code + ": two lengths of time read the same");
   CLOCKS.forEach(function (lv) {

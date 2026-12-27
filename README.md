@@ -15,7 +15,7 @@ systems, and unzipped on RACHEL. The website opens on a menu of the lessons.
 
 The lessons are in units (issue #26 has the whole plan). Each lesson has a few short **Learn** pages, with something to
 look at or move and tasks to try right there, then a **quiz** of 10 new questions. The **review** at the end of a unit is
-a quiz on all of its lessons. ("How long?", from the third unit, is only a quiz so far.)
+a quiz on all of its lessons.
 
 **Lessons 1 to 4** teach what time is and how digital clocks show it.
 
@@ -59,7 +59,17 @@ time, and a total scoreboard counts the lessons passed.
 | 10. Seconds | `seconds` | the thin hand, and all three hands together |
 | 11. Roman numerals | `roman-numerals` | numbers with I, V, X, L, and C, then clocks with IIII or IV |
 | ★ Review II: reading analog clocks | `review-2` | lessons 5 to 11 |
-| 12. How long? | `elapsed-time` | 10 minutes to an hour and a half, from five-minute times |
+
+**Lessons 12 to 16** use time, with Learn pages and a quiz of tasks in each:
+
+| Lesson | Board | What it teaches |
+|---|---|---|
+| 12. How long? | `elapsed-time` | how long from one time to another, and what time it will be later |
+| 13. Timetables | `timetables` | the next bus, how long to wait, stops and buses, and which lesson is on |
+| 14. Planning backwards | `planning-backwards` | from when you must be there back to when to leave |
+| 15. Time around the world | `time-zones` | day and night, time zones, UTC, and when the day is different |
+| 16. Clock changes | `clock-changes` | daylight saving time and standard time, and what a change does |
+| ★ Review III: using time | `review-3` | lessons 12 to 16 |
 
 ### Clock help
 
@@ -99,6 +109,8 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `lessons.js` | the lessons without a clock with hands: their Learn pages, tasks, and quizzes (no drawing) |
 | `analog.js` | the same for lessons 5 to 11 and Review II |
 | `analog-figures.js`, `analog.css` | their drawings: a clock to look at or move, and Roman numerals |
+| `using-time.js` | the same for lessons 12 to 16 and Review III |
+| `using-time-figures.js`, `using-time.css` | their drawings: timetables, a map of the world, and more |
 | `figures.js` | the first unit's drawings: an hourglass, a candle, a sundial, digital clocks, and a day |
 | `tasks.js`, `learn.js`, `learn.css` | one task on the screen, the Learn pages, and how they look |
 | `game.js` | the list of lessons, a round, and the results |
@@ -107,7 +119,7 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (not in the game yet) |
 | `icon.svg` | the icon: a pocket watch just before sunrise |
 | `art/wide.svg` | the wide (16:9) picture for Kolibri, with the name (`icon_wide` in `edugame.json`) |
-| `art/wide/`, `art/planned/` | each lesson's wide picture, and those for lessons that aren't made yet ([docs/PICTURES.md](docs/PICTURES.md)) |
+| `art/wide/` | each lesson's wide picture ([docs/PICTURES.md](docs/PICTURES.md)) |
 | `tools/pictures.py` | draws the lessons' pictures |
 | `art/mantel-clock.svg` | a mantel clock (not in the game yet) |
 
@@ -116,7 +128,7 @@ made with Google's Gemini for Wick Clocks, then redrawn as shapes; the other fac
 
 In the pictures, the letters are shapes, so they need no font. The name was drawn from Caprasimo, and the clocks' Roman
 numerals from Gloock, both under the [SIL Open Font License 1.1](https://openfontlicense.org). The flame is the Togetherings one.
-The globe's coastlines are from [Natural Earth](https://www.naturalearthdata.com) (public domain).
+The globe's and the map's coastlines are from [Natural Earth](https://www.naturalearthdata.com) (public domain).
 
 On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Edugame Hub
 games page) on every pull request and every change to `main`, and attaches the zip to each release. A pull request

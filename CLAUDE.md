@@ -9,14 +9,16 @@
 - A time is minutes after 12:00 (0 to 719), and **12 o'clock is 0**: never test a time for truth (`if (time)`).
 - Every five minutes has its own words (`time.0` to `time.55`); other minutes are built from `time.past`, `time.to`,
   `hours`, and `minutes`. Every time a level asks about needs words in every language: `tests/times_test.js` checks.
-- A level's `snap` is the hands' step while setting the clock; the elapsed level asks about `DURATIONS`.
+- A level's `snap` is the hands' step while setting the clock.
 - **Learn pages and quizzes of tasks:** lessons 1 to 4 and Review I are in `lessons.js`, and lessons 5 to 11 and Review II in
-  `analog.js`, which adds to it (its drawings are in `analog-figures.js`). `lesson: true` in `LEVELS` means the quiz is tasks from
+  `analog.js`, which adds to it (its drawings are in `analog-figures.js`). Lessons 12 to 16 and Review III are in `using-time.js` in the same way. `lesson: true` in `LEVELS` means the quiz is tasks from
   there too; lessons 5 to 9 have Learn pages, but their quiz is a round from `times.js`. `lessons.js` has the lessons'
   Learn pages, the tasks to practise on each page, and how many of each kind their quiz asks. It has no drawing, and
   `tests/lessons_test.js` checks every kind of task in every language. `figures.js` draws, `tasks.js` runs one task,
   `learn.js` runs the Learn pages, and `game.js` runs the quiz. A time in `lessons.js` is minutes after **midnight** (0 to 1439), and in `analog.js` minutes after 12:00.
   Everything a quiz asks is practised on a page first. Players see "lesson", never "level".
+- **Time zones:** questions use only cities whose clocks never change (a test checks), and nothing says when a real country
+  changes its clocks: those rules are argued about, and do change.
 - **IIII for 4 is only on clocks:** nothing before the page "four" in the Roman numerals lesson shows it, and
   `tests/lessons_test.js` checks. Lessons 5 to 10 use ordinary numbers only.
 - Games run in sandboxed frames: no forms, `alert()` or pop-ups. Results are saved by `EduGame.finish()`.

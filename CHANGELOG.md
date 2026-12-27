@@ -55,11 +55,22 @@
   - **11. Roman numerals** (`roman-numerals`): how the numbers work, up to 100, and then on a clock, where 4 is often IIII.
   - **Review II: reading analog clocks** (`review-2`): ten questions, two or three of them with Roman numerals.
 - **Setting a clock is easier:** dragging the short hand goes from hour to hour, and no longer moves the long hand away from
-  where the learner put it. (How long? works as it did.)
+  where the learner put it.
+- **The third unit, Using time** (#26), in English and French, with Learn pages, practice, and a quiz in each lesson:
+  - **12. How long?** (`elapsed-time`) now teaches before it asks: counting round the clock, stopping at the o'clock, whole
+    hours first, what time it will be, and from one digital time to another. Its quiz asks about digital times too, and some
+    clocks have Roman numerals. Results from before are kept.
+  - **13. Timetables** (`timetables`): reading one, the next bus, how long to wait, stops and buses, and a school timetable.
+  - **14. Planning backwards** (`planning-backwards`): starting from the end, going back past the o'clock, adding up what's to
+    be done, leaving time to spare, and the last bus that gets you there.
+  - **15. Time around the world** (`time-zones`): day and night on a map learners can move, time zones, working out the time
+    somewhere else, UTC, and when it's already tomorrow.
+  - **16. Clock changes** (`clock-changes`): why some places move their clocks for summer, forward and back, where it's done,
+    how the time between two places changes, and the shorter and the longer night.
+  - **Review III: using time** (`review-3`): ten questions from all five.
 - **The six levels are now lessons 5 to 9 and 12,** in units called Reading analog clocks and Using time, and the game says
   "lesson" where it said "level". Their ids, and so everyone's results, stay the same.
-- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Pictures for the
-  lessons and reviews still to be made wait in `art/planned/`. Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
+- **A wide picture for each lesson**, for Kolibri (`art/wide/`), with its number in the lesson plan (#26). Each unit runs from sunrise to night. `tools/pictures.py` draws them all (docs/PICTURES.md).
 
 ## 0.1.1
 

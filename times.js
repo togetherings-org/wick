@@ -14,10 +14,9 @@
 
   // Each level's id is also its scoreboard (board) and must never change once learners have played.
   // "groups" are sets of minute positions, and "weights" how many of a round's ten questions come from each;
-  // "snap" is the step the hands move in while setting the clock (minutes). An "elapsed" level asks how long
-  // from one time to another, and what time it will be later, instead of reading and setting.
-  // Levels with `lesson` have a quiz of tasks in place of a round (lessons.js, and analog.js for those with `hands`: a
-  // clock with hands). Every level but the elapsed one opens on Learn pages. A review has no number.
+  // "snap" is the step the hands move in while setting the clock (minutes).
+  // Levels with `lesson` have a quiz of tasks in place of a round (lessons.js, analog.js, and
+  // using-time.js), and those with `hands` too show a clock with hands. Every level but a review opens on Learn pages. A review has no number.
   var LEVELS = [
     { id: "measuring-time", name: "level.measuring_time", about: "level.measuring_time_about", lesson: true },
     { id: "digital-clocks", name: "level.digital_clocks", about: "level.digital_clocks_about", lesson: true },
@@ -35,8 +34,12 @@
     { id: "seconds", name: "level.seconds", about: "level.seconds_about", lesson: true, hands: true },
     { id: "roman-numerals", name: "level.roman_numerals", about: "level.roman_numerals_about", lesson: true, hands: true },
     { id: "review-2", name: "level.review_2", about: "level.review_2_about", lesson: true, hands: true, review: true },
-    { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about",
-      groups: [FIVES], weights: [1], snap: 5, elapsed: true }
+    { id: "elapsed-time", name: "level.elapsed_time", about: "level.elapsed_time_about", lesson: true, hands: true },
+    { id: "timetables", name: "level.timetables", about: "level.timetables_about", lesson: true },
+    { id: "planning-backwards", name: "level.planning_backwards", about: "level.planning_backwards_about", lesson: true },
+    { id: "time-zones", name: "level.time_zones", about: "level.time_zones_about", lesson: true },
+    { id: "clock-changes", name: "level.clock_changes", about: "level.clock_changes_about", lesson: true },
+    { id: "review-3", name: "level.review_3", about: "level.review_3_about", lesson: true, hands: true, review: true }
   ];
   var number = 0;
   LEVELS.forEach(function (lv) {
@@ -45,9 +48,6 @@
     // every minute position the level asks about
     lv.minutes = [].concat.apply([], lv.groups).sort(function (a, b) { return a - b; });
   });
-
-  // The lengths of time the elapsed level asks about, in minutes.
-  var DURATIONS = minutesBy(5, 10).concat([60, 75, 90]);
 
   var QUESTIONS = 10;      // questions in a round
   var PASS = 8;            // right answers to pass a level
@@ -149,7 +149,6 @@
       question starts the hands at `from`, and the answer is `time`. */
   function round(levelId, seed) {
     var lv = level(levelId), rnd = random(seed);
-    if (lv.elapsed) return elapsedRound(lv, rnd);
     var total = lv.weights.reduce(function (a, b) { return a + b; }, 0);
     var counts = lv.weights.map(function (w) { return Math.floor(QUESTIONS * w / total); });
     var given = counts.reduce(function (a, b) { return a + b; }, 0);
@@ -167,27 +166,6 @@
       else q.from = start(t, rnd);
       return q;
     });
-  }
-
-  /** A round of the elapsed level, taking turns: "how long" (the clock shows the start, and the
-      prompt names the end: choose the length of time) and "later" (the clock shows the time now:
-      set it to the time `duration` later). Never the same start and length twice. */
-  function elapsedRound(lv, rnd) {
-    var out = [], seen = {}, starts = timesOf(lv);
-    while (out.length < QUESTIONS) {
-      var from = starts[Math.floor(rnd() * starts.length)];
-      var d = DURATIONS[Math.floor(rnd() * DURATIONS.length)];
-      if (seen[from + "+" + d]) continue;
-      seen[from + "+" + d] = true;
-      var q = { from: from, duration: d, time: wrap(from + d) };
-      if (out.length % 2 === 0) {
-        q.kind = "read"; q.ask = "howlong"; q.show = from; q.answer = d; q.choices = durationChoices(d, rnd);
-      } else {
-        q.kind = "set"; q.ask = "later";
-      }
-      out.push(q);
-    }
-    return out;
   }
 
   /** Four lengths of time to choose from: the right one, and three from counting slips (five or ten
@@ -264,17 +242,8 @@
     return wrap(by > 0 ? t + snap - off : t - (off || snap));
   }
 
-  /** A few words on a wrong answer while clock help is on: how to read the time (or count the time gone by). */
+  /** A few words on a wrong answer while clock help is on: how to read the time. */
   function explain(q, tr) {
-    if (q.ask) {
-      var from = phrase(q.from, tr), to = phrase(q.time, tr), all = duration(q.duration, tr);
-      var a = 60 - minuteOf(q.from);                   // minutes from the start to the next o'clock
-      if (q.duration < a) return tr("explain.elapsed_same", { from: from, to: to, duration: all });
-      if (q.duration === a) return tr("explain.elapsed_to_hour", { from: from, to: to, duration: all });
-      var o = wrap(q.from + a);
-      return tr("explain.elapsed_cross", { from: from, to: to, duration: all, o: phrase(o, tr),
-        a: duration(a, tr), b: duration(q.duration - a, tr) });
-    }
     var t = q.time, h = hourOf(t), m = minuteOf(t), next = nextHour(h), time = phrase(t, tr);
     if (m % 15 === 0) return tr("explain." + m, { n: m === 45 ? next : h, h: h, next: next, time: time });
     if (m % 5 === 0) return tr(m < 30 ? "explain.past5" : "explain.to5", { n: m / 5, h: h, next: next, m: m, r: 60 - m, time: time });
@@ -284,7 +253,7 @@
   }
 
   var api = {
-    LEVELS: LEVELS, DURATIONS: DURATIONS, QUESTIONS: QUESTIONS, PASS: PASS, KNOWN: KNOWN, SNAP: SNAP,
+    LEVELS: LEVELS, QUESTIONS: QUESTIONS, PASS: PASS, KNOWN: KNOWN, SNAP: SNAP,
     level: level, wrap: wrap, hourOf: hourOf, minuteOf: minuteOf, nextHour: nextHour, at: at,
     angles: angles, roman: roman, numeral: numeral, phrase: phrase, duration: duration, digital: digital, round: round, choices: choices,
     durationChoices: durationChoices, timesOf: timesOf, start: start, dragTo: dragTo, step: step, explain: explain

@@ -1,4 +1,4 @@
-// Checks lessons.js: the Learn pages, the tasks to try, the quizzes, and the words for all of them in every language.
+// Checks lessons.js, analog.js, and using-time.js: the Learn pages, the tasks to try, the quizzes, and the words for all of them in every language.
 // Run: node tests/lessons_test.js
 "use strict";
 var fs = require("fs");
@@ -7,6 +7,7 @@ var assert = require("assert");
 var L = require("../lessons.js");
 var T = require("../times.js");
 var A = require("../analog.js");          // adds lessons 5 to 11 and Review II
+var U = require("../using-time.js");      // adds lessons 12 to 16 and Review III
 
 var root = path.join(__dirname, "..");
 var game = JSON.parse(fs.readFileSync(path.join(root, "edugame.json"), "utf8"));
@@ -30,8 +31,8 @@ function words(code) {
 var tr = {};
 game.languages.forEach(function (code) { tr[code] = words(code); });
 
-// Each lesson is a level of the game, in the same order, and the other way round (but for the elapsed one)
-assert.deepStrictEqual(L.LESSONS.map(function (l) { return l.id; }), T.LEVELS.filter(function (l) { return !l.elapsed; }).map(function (l) { return l.id; }));
+// Each lesson is a level of the game, in the same order, and the other way round
+assert.deepStrictEqual(L.LESSONS.map(function (l) { return l.id; }), T.LEVELS.map(function (l) { return l.id; }));
 var pageIds = [].concat.apply([], L.LESSONS.map(function (l) { return (l.pages || []).map(function (p) { return p.id; }); }));
 assert.strictEqual(new Set(pageIds).size, pageIds.length, "two pages with the same words");
 L.LESSONS.forEach(function (l) {
@@ -68,12 +69,26 @@ L.KINDS.forEach(function (kind) {
   var rnd = L.random(kind.length * 7919 + 1);
   for (var i = 0; i < 1500; i++) check(L.make(kind, rnd), kind);
 });
+/** Says the words in a drawing's table: they need to be there in every language too. */
+function sayFigure(f, code) {
+  if (!f) return;
+  if (f.type === "both") f.parts.forEach(function (p) { sayFigure(p, code); });
+  if (f.type !== "table") return;
+  [f.caption].concat(f.head || [], [].concat.apply([], f.rows)).forEach(function (x) {
+    var s = L.text(x, tr[code]);
+    assert.ok(s && !/[{}]|undefined|NaN/.test(s), code + " table: " + s);
+  });
+}
+L.LESSONS.forEach(function (l) {
+  (l.pages || []).forEach(function (p) { game.languages.forEach(function (code) { sayFigure(p.figure, code); }); });
+});
 function check(q, kind) {
   assert.ok(q.topic, kind + " has no lesson");
   game.languages.forEach(function (code) {
     var where = code + " " + kind + ": " + L.text(q.prompt, tr[code]);
     assert.ok(!/[{}]|undefined|NaN|\.\./.test(where + L.text(q.subject, tr[code]) + L.text(q.explain, tr[code])), where);
     if (kind === "feel") return;
+    sayFigure(q.figure, code);
     assert.ok(L.text(q.explain, tr[code]).length > 10, where);
     if (q.kind === "hands") {
       assert.ok(q.answer !== q.from && q.answer >= 0 && q.answer < (q.second ? 60 : 720), where);
@@ -126,6 +141,63 @@ many("part", function (q) { assert.ok(q.figure.time >= 60 && q.figure.time < 780
 });
 many("twelve", function (q) { assert.strictEqual(L.text({ time: Number(q.answer), as: "ampm" }, tr.en), q.prompt.w === "ask.noon" ? "12:00 p.m." : "12:00 a.m."); });
 
+// ... and in "Using time"
+many("howlong", function (q) { assert.ok(q.figure.time % 60 + Number(q.answer) <= 60); });
+many("cross", function (q) { assert.ok(q.figure.time % 60 + Number(q.answer) > 60 && Number(q.answer) < 60); });
+many("longer", function (q) { assert.ok(Number(q.answer) >= 60); });
+many("later", function (q) { assert.ok(q.from !== q.answer); });
+function rows(q) { var f = q.figure.type === "both" ? q.figure.parts[1] : q.figure; return f.rows; }
+["nextbus", "wait"].forEach(function (k) {
+  many(k, function (q) {
+    var now = q.figure.parts[0].time, next = rows(q)[0].map(function (x) { return x.time; }).filter(function (t) { return t > now; })[0];
+    assert.strictEqual(Number(q.answer), k === "wait" ? next - now : next);
+  });
+});
+many("steps", function (q) {
+  var all = rows(q).reduce(function (n, r) { return n + r[1].minutes; }, 0);
+  assert.strictEqual(Number(q.answer), q.prompt.v.time.time - all);
+});
+many("lastbus", function (q) {
+  var by = q.prompt.v.time.time - q.prompt.v.d.minutes;
+  var last = rows(q)[0].map(function (x) { return x.time; }).filter(function (t) { return t <= by; }).pop();
+  assert.strictEqual(Number(q.answer), last);
+});
+["back", "backpast", "setback"].forEach(function (k) {
+  many(k, function (q) {
+    var p = k === "setback" ? q.prompt.v.plan : q.prompt;
+    assert.strictEqual(Number(q.answer), p.v.time.time - p.v.d.minutes);
+    if (k !== "setback") assert.strictEqual(Math.floor(q.answer / 60) < Math.floor(p.v.time.time / 60), k === "backpast");
+  });
+});
+// Day and night agree with the sun, and with the clock there
+many("daynight", function (q) {
+  var c = U.CITIES[q.figure.cities[0]], sun = (q.figure.time + c[1] * 4 + 2880) % 1440, clock = (q.figure.time + c[0] * 60 + 1440) % 1440;
+  [sun, clock].forEach(function (t) { assert.strictEqual(t >= 360 && t < 1080 ? "day" : "night", q.answer); });
+});
+many("ahead", function (q) {
+  var c = q.figure.cities, a = U.CITIES[c[0]], b = U.CITIES[c[1]];
+  assert.strictEqual(q.answer, a[0] > b[0] ? c[0] : c[1]);
+  assert.strictEqual(a[0] > b[0], a[1] > b[1], "ahead is east on the map: " + c);
+});
+["zone", "zoneset"].forEach(function (k) {
+  many(k, function (q) {
+    var a = q.prompt.v.a.w.slice(5), b = q.prompt.v.b.w.slice(5);
+    assert.strictEqual(Number(q.answer), q.prompt.v.time.time + (U.CITIES[b][0] - U.CITIES[a][0]) * 60);
+  });
+});
+many("night", function (q) { assert.ok(Number(q.answer) >= 390 && Number(q.answer) <= 690); });
+// The cities really keep one time all year (as far as this computer's time zone data knows)
+var ZONES = { honolulu: "Pacific/Honolulu", mexico: "America/Mexico_City", lima: "America/Lima", buenos_aires: "America/Argentina/Buenos_Aires",
+  praia: "Atlantic/Cape_Verde", freetown: "Africa/Freetown", lagos: "Africa/Lagos", johannesburg: "Africa/Johannesburg", nairobi: "Africa/Nairobi",
+  dubai: "Asia/Dubai", karachi: "Asia/Karachi", dhaka: "Asia/Dhaka", bangkok: "Asia/Bangkok", singapore: "Asia/Singapore", tokyo: "Asia/Tokyo", brisbane: "Australia/Brisbane" };
+assert.deepStrictEqual(Object.keys(ZONES).sort(), Object.keys(U.CITIES).sort());
+Object.keys(ZONES).forEach(function (c) {
+  for (var month = 0; month < 12; month++) {
+    var hour = new Intl.DateTimeFormat("en-GB", { timeZone: ZONES[c], hour: "2-digit", hourCycle: "h23" }).format(new Date(Date.UTC(2026, month, 15, 12)));
+    assert.strictEqual(Number(hour), 12 + U.CITIES[c][0], c + " in month " + (month + 1));
+  }
+});
+
 // Quizzes: ten different questions each time
 L.LESSONS.forEach(function (l) {
   if (!l.quiz) return;
@@ -135,7 +207,8 @@ L.LESSONS.forEach(function (l) {
     assert.strictEqual(new Set(asked).size, asked.length, l.id + " asks the same thing twice (seed " + seed + ")");
     if (!l.review) quiz.forEach(function (q) { assert.strictEqual(q.topic, l.id); });
     else if (l.id === "review-1") assert.strictEqual(new Set(quiz.map(function (q) { return q.topic; })).size, 4, "the review has questions from all four lessons");
-    else checkReview2(quiz);
+    else if (l.id === "review-2") checkReview2(quiz);
+    else assert.strictEqual(new Set(quiz.map(function (q) { return q.topic; })).size, 5, "Review III has questions from all five lessons");
   }
 });
 
@@ -201,8 +274,7 @@ for (var n = 1; n <= 100; n++) {
     });
   });
   // ... and lessons 5 to 10 have ordinary numbers only
-  L.LESSONS.forEach(function (l) {
-    if (l.id === "roman-numerals") return;
+  L.LESSONS.slice(0, L.LESSONS.indexOf(L.lesson("roman-numerals"))).forEach(function (l) {
     (l.pages || []).forEach(function (p) { p.practice.forEach(function (k) { many(k, function (q) { assert.ok(!/roman/.test(JSON.stringify(q)), k); }); }); });
   });
 })();
@@ -241,7 +313,7 @@ assert.strictEqual(L.feel(14, 10), "late");
 
 // No words left over from a question that isn't asked any more
 var en = JSON.parse(fs.readFileSync(path.join(root, "lang", "en.json"), "utf8"));
-var extra = Object.keys(en).filter(function (k) { return /^(ask|why|event|thing|timer|shadow|said|spoken|half|part|four|hands)\./.test(k) && !used[k]; });
+var extra = Object.keys(en).filter(function (k) { return /^(ask|why|event|thing|timer|shadow|said|spoken|half|part|four|hands|stop|to|from|subject|plan|step|city|day|zone|season|idea|where)\./.test(k) && !used[k]; });
 assert.deepStrictEqual(extra, [], "words no task uses");
 
 console.log("lessons_test.js: all passed");

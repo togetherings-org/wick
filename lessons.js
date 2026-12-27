@@ -14,13 +14,15 @@
      figure   a drawing for figures.js, or null
      choices  [{value, text}], answer: a value (or for "order", the values in order; for "set", a time)
      topic    the lesson it belongs to
-   analog.js adds the lessons with a clock with hands, and one more kind: "hands" (move a clock's hands).
-   Words are {w: a word in lang/, v: its variables} or {time: minutes, as: how to say it}, so they can be said again
-   when the language changes. */
+   analog.js adds the lessons with a clock with hands, and one more kind: "hands" (move a clock's hands); using-time.js
+   adds the third unit.
+   Words are {w: a word in lang/, v: its variables}, {time: minutes, as: how to say it}, or {minutes: a length of time},
+   so they can be said again when the language changes. */
 (function (root) {
   "use strict";
 
   var DAY = 1440, NOON = 720;
+  var T = typeof module !== "undefined" && module.exports ? require("./times.js") : root.WickTimes;
 
   var LESSONS = [
     { id: "measuring-time",
@@ -100,6 +102,7 @@
     if (x === null || x === undefined) return "";
     if (typeof x !== "object") return String(x);
     if (x.time !== undefined) return sayTime(x.time, x.as, tr);
+    if (x.minutes !== undefined) return T.duration(x.minutes, tr);
     var vars = {};
     for (var k in x.v || {}) if (Object.prototype.hasOwnProperty.call(x.v, k)) {
       vars[k] = typeof x.v[k] === "object" ? text(x.v[k], tr) : x.v[k];
@@ -421,16 +424,16 @@
     return h * 60 + tens * 10 + ones;
   }
 
-  /** More lessons, kinds of task, and ways of saying a time (analog.js: the lessons with a clock with hands). */
+  /** More lessons, kinds of task, and ways of saying a time (analog.js, using-time.js). */
   function add(more) {
     more.lessons.forEach(function (l) { LESSONS.push(l); });
     Object.keys(more.make).forEach(function (k) { MAKE[k] = more.make[k]; KINDS.push(k); });
-    Object.keys(more.say).forEach(function (k) { SAY[k] = more.say[k]; });
+    Object.keys(more.say || {}).forEach(function (k) { SAY[k] = more.say[k]; });
   }
 
   var KINDS = Object.keys(MAKE);
   var api = { LESSONS: LESSONS, QUESTIONS: QUESTIONS, KINDS: KINDS, add: add, choose: choose, one: one, between: between, shuffle: shuffle,
-    words: w, numbers: numbers, lesson: lesson, quiz: quiz, make: make, right: right, text: text,
+    words: w, at: at, times: times, numbers: numbers, someMinutes: someMinutes, setClock: setClock, lesson: lesson, quiz: quiz, make: make, right: right, text: text,
     sayTime: sayTime, feel: feel, turn: turn, random: random, topicOf: topicOf, wrap: wrap, hour12: hour12, two: two };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WickLessons = api;

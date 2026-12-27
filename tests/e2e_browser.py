@@ -8,10 +8,9 @@ Plays Wick Clocks in Chromium on Edugame Kit's test page (as a learning system, 
   * clock help switches off once a level is known, and Options can turn it back on
   * the game plays in French, the list of keys opens and holds the keyboard, nothing is wider than a phone
     (390 px), and the browser shows no errors or warnings
-  * levels 3 to 6 play through in their own packages (quarters, five-minute steps, any minute with the hands
-    moving a minute at a time, and how long: choosing a length of time and setting the clock later), with the
-    elapsed level in French too, and a wrong answer explained while clock help is on
-  * lessons 1 to 11 (lessons.js, analog.js) open on their Learn pages, whose tasks can be tried again after a wrong answer and
+  * levels 3 to 6 play through in their own packages (quarters, five-minute steps, and any minute, with the
+    hands moving a minute at a time), and a wrong answer is explained while clock help is on
+  * the lessons (lessons.js, analog.js, using-time.js) open on their Learn pages, whose tasks can be tried again after a wrong answer and
     shown, then their quiz; the reviews are quizzes, and say what to look at again; in English and French
   * a clock's hands move in the Learn pages and tasks, with the keyboard and by dragging, the seconds too
   * a level's own package plays only that level, and the website's menu lists every level, each at its own page
@@ -44,7 +43,7 @@ def words(code):
 
 
 def solve(game, level):
-    """The right answer to the question on screen (a time, or on the elapsed level a length of time to choose), found
+    """The right answer to the question on screen (a time), found
     from the hands and the prompt's words as the Kolibri play steps find it. Call it before moving a hand."""
     answer = game.evaluate(SOLVE % level)
     assert answer is not None, game.locator("#prompt").inner_text()
@@ -54,9 +53,8 @@ def solve(game, level):
 def to_round(game, level):
     """Opens a level whose quiz is a round of reading and setting the clock, past its Learn pages."""
     game.locator("button.level[data-level='%s']" % level).click()
-    if level != "elapsed-time":
-        game.locator("#learn:not([hidden])").wait_for()
-        game.locator("#learnSkip").click()
+    game.locator("#learn:not([hidden])").wait_for()
+    game.locator("#learnSkip").click()
     game.locator("#play:not([hidden])").wait_for()
 
 
@@ -268,9 +266,6 @@ def check_new_level(context, level, code, shots, page_keys=False):
         to_round(game, level)
         assert game.locator("#clock .clock.helping").count() == 1
         game.locator("#play:not([hidden])").wait_for()
-        if level == "elapsed-time":
-            assert game.locator("#kind").text_content() == words(code)["kind.howlong"]
-            assert game.locator("#choices button.choice .digits").count() == 0          # lengths of time, not times
         play_round(page, game, code, wrong={0}, shots=shots, name="%s-%s" % (code, level), level=level,
                    page_keys=page_keys)
         store, record = saved(page)
@@ -384,10 +379,10 @@ def check_lesson(context, level, code, shots):
                 page.keyboard.press("ArrowRight")
                 assert slider.get_attribute("aria-valuetext") != before, before
             if game.locator("#learnFigure .fig-tick button").count():
-                label = ("document.querySelector('#learnFigure svg').getAttribute('aria-label')"
-                         " + document.querySelector('#learnFigure svg').textContent")
+                label = ("[].map.call(document.querySelectorAll('#learnFigure svg'), (e) => e.getAttribute('aria-label')).join()"
+                         " + document.querySelector('#learnFigure').textContent")
                 before = game.evaluate(label)
-                game.locator("#learnFigure .fig-tick button").first.click()
+                game.locator("#learnFigure .fig-tick button:not([aria-pressed=true])").first.click()
                 game.wait_for_function("(before) => (%s) !== before" % label, arg=before, timeout=5000)
                 if game.evaluate("!!WickLessons.lesson('%s').pages[%d].figure.run" % (level, n)):      # it stops when told to
                     game.locator("#learnFigure .fig-tick button").first.click()
@@ -445,7 +440,7 @@ def check_lesson(context, level, code, shots):
             page.screenshot(path=os.path.join(shots, "%s-%s-done.png" % (code, level)))
         # Clock help is about the clock with hands: Options has it only in the lessons with one
         game.locator(".eg-options-button").click()
-        assert (game.locator(".eg-card input[name=eg-opt-help]").count() > 0) == (level in ("seconds", "roman-numerals"))
+        assert (game.locator(".eg-card input[name=eg-opt-help]").count() > 0) == (level in ("seconds", "roman-numerals", "elapsed-time"))
         page.keyboard.press("Escape")
         page.close()
 
@@ -602,7 +597,7 @@ def check_site(browser, shots):
             page.wait_for_url("**/en/")
             items = page.locator(".eg-menu-item")
             items.first.wait_for()
-            assert items.count() == 14, items.count()                               # every level
+            assert items.count() == 19, items.count()                               # every level
             page.locator("[data-eg=get] h2:has-text('Download Wick Clocks')").wait_for()
             if shots:
                 page.screenshot(path=os.path.join(shots, "site-menu-%s.png" % scheme), full_page=True)
@@ -644,10 +639,11 @@ def main():
             print("%s: OK" % code)
         for code in GAME.languages:
             for level in ("measuring-time", "digital-clocks", "24-hour-clock", "am-and-pm", "hours", "half-hours",
-                          "quarter-hours", "five-minutes", "any-minute", "seconds", "roman-numerals"):
+                          "quarter-hours", "five-minutes", "any-minute", "seconds", "roman-numerals", "elapsed-time", "timetables",
+                          "planning-backwards", "time-zones", "clock-changes"):
                 check_lesson(context, level, code, args.screenshots)
                 print("%s (%s): OK" % (level, code))
-            for review in ("review-1", "review-2"):
+            for review in ("review-1", "review-2", "review-3"):
                 check_review(context, code, args.screenshots, review)
                 print("%s (%s): OK" % (review, code))
         check_hands(context, args.screenshots)
@@ -656,7 +652,7 @@ def main():
             browser.close()
             sys.exit("\n".join(errors) if errors else 0)
         for level, code in (("quarter-hours", "en"), ("five-minutes", "en"), ("any-minute", "en"),
-                            ("elapsed-time", "en"), ("elapsed-time", "fr")):
+                            ("any-minute", "fr")):
             check_new_level(context, level, code, args.screenshots, page_keys=level == "any-minute")
             print("%s (%s): OK" % (level, code))
         check_explained(context, args.screenshots)

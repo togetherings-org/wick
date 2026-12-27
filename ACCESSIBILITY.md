@@ -20,12 +20,13 @@ we'd like to fix it.
 - **Keyboard:** the clock's hands move with the arrow keys as well as by dragging (on the any-minute level, Page Up and Page Down move the long hand five minutes at a time), the answer buttons with the arrow keys and Enter, and the keys are in the list of keys.
 - **Screen readers:** the clock says where its hands point (the numbers, or how many small marks past a number on the
   any-minute level), never the time itself, which is the learner's to read; each hand is a slider with its value in
-  words, and right and wrong answers and the elapsed level's questions are read out (`EduGame.say`).
+  words, and right and wrong answers are read out (`EduGame.say`).
 - **Clocks in the Learn pages:** their hands move with the arrow keys too, and the time under a clock is read out once the hand
   rests. In a task, H, M, and S take a hand. A clock with Roman numerals is described with them ("points to IX"), since reading
   them is the learner's job.
 - **Learn pages and quizzes:** everything works with Tab, Enter, and the arrow keys, and 1 to 4
-  choose an answer. A new page or question moves the keyboard to its title or question. Every drawing has a description, and
+  choose an answer. A new page or question moves the keyboard to its title or question. Every drawing has a description (timetables are real tables,
+  with headings, and the map says which cities are light and which are dark), and
   the sliders say in words what they show. A digital clock's description says its time, since reading its digits aloud is what
   a sighted learner does too. Right and wrong answers have words, a border, and a line through, not only a colour.
 - **Text size:** text is sized in `rem`, and the clock itself grows with the Text size option (on screens wide enough

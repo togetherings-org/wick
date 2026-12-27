@@ -1,13 +1,11 @@
 /* Wick Clocks: the levels (players see "lessons"), a round of questions, and the results.
 
-   Every lesson but the elapsed one opens on its Learn pages (learn.js; what they say is in lessons.js and analog.js). A
+   Every lesson opens on its Learn pages (learn.js; what they say is in lessons.js, analog.js, and using-time.js). A
    level with `lesson` has a quiz of tasks (tasks.js), and a review opens on its quiz. The rest of this comment is about
    the levels whose quiz is a round of reading and setting the clock.
 
    Each level is a scoreboard of its own (its id is the board). A round is ten questions, taking
    turns to read the clock (choose the time it shows) and to set it (move the hands to a time).
-   The elapsed-time level asks how long from one time to another (choose the length of time) and what
-   time it will be later (set the clock), taking turns in the same way.
    The kept result on each level is the best round: most right answers, then the fastest.
    Clock help (coloured hands, minute numbers, the part of the hour gone by, and a few words on
    wrong answers) is on until the learner knows the level, unless they choose otherwise in Options.
@@ -86,7 +84,6 @@
   }
 
   function phrase(time) { return T.phrase(time, t); }
-  function duration(d) { return T.duration(d, t); }
   var snap = T.SNAP;          // the current level's step for the hands
 
   // ---- Levels -------------------------------------------------------------------------------
@@ -152,7 +149,7 @@
     current = T.level(id);
     snap = current.snap || T.SNAP;
     clock.snap(snap);
-    clock.whole(!current.elapsed);
+    clock.whole(true);
     EduGame.start({ board: id }).then(function () {
       questions = current.lesson ? L.quiz(id) : T.round(id);
       index = 0;
@@ -171,34 +168,30 @@
     $("clockArea").hidden = lesson;
     if (lesson) { showTask(q); return; }
     $("progress").textContent = t("progress", { n: index + 1, total: T.QUESTIONS, right: right });
-    $("kind").textContent = t(q.ask ? "kind." + q.ask : q.kind === "read" ? "kind.read" : "kind.set");
-    $("prompt").textContent = q.ask === "howlong" ? t("howlong.prompt", { time: phrase(q.time) })
-      : q.ask === "later" ? t("later.prompt", { duration: duration(q.duration) })
-      : q.kind === "read" ? t("read.prompt") : t("set.prompt", { time: phrase(q.time) });
+    $("kind").textContent = t(q.kind === "read" ? "kind.read" : "kind.set");
+    $("prompt").textContent = q.kind === "read" ? t("read.prompt") : t("set.prompt", { time: phrase(q.time) });
     $("legend").hidden = !help;
     clock.help(help);
     var box = $("choices");
     box.hidden = q.kind !== "read";
     box.textContent = "";
     if (q.kind === "read") {
-      // Each answer is a time (with its digits), or on the elapsed level a length of time.
+      // Each answer is a time, with its digits.
       q.choices.forEach(function (value, k) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "choice";
         b.setAttribute("data-number", String(k + 1));
         b.setAttribute("data-answer", String(value));
-        if (!q.ask) b.setAttribute("data-time", String(value));
+        b.setAttribute("data-time", String(value));
         var words = document.createElement("span");
         words.className = "words";
-        words.textContent = q.ask ? duration(value) : phrase(value);
+        words.textContent = phrase(value);
         b.appendChild(words);
-        if (!q.ask) {
-          var digits = document.createElement("span");
-          digits.className = "digits";
-          digits.textContent = T.digital(value, t);
-          b.appendChild(digits);
-        }
+        var digits = document.createElement("span");
+        digits.className = "digits";
+        digits.textContent = T.digital(value, t);
+        b.appendChild(digits);
         if (answered) {
           b.disabled = true;
           if (value === q.answer) b.className += " right";
@@ -276,7 +269,6 @@
       var fb = $("feedback");
       fb.className = "feedback " + (ok ? "good" : "bad");
       if (ok) fb.textContent = t("right");
-      else if (q.ask === "howlong") fb.textContent = t("wrong.howlong", { duration: duration(q.answer) });
       else fb.textContent = t(q.kind === "read" ? "wrong.read" : "wrong.set", { time: phrase(q.time) });
       $("explain").textContent = !ok && helpOn(current.id) ? T.explain(q, t) : "";
     };

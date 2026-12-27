@@ -126,6 +126,7 @@
       clock.snap(task.snap);
       clock.whole(true);
       clock.help(helping());
+      if (task.since) clock.since(task.from);                // clock help shades how far the time has moved on
       if (task.second) { clock.seconds(s.time); clock.set(task.time); } else clock.set(s.time);
       if (s.done) {
         if (s.time !== task.answer) { if (task.second) clock.ghost(null, task.answer); else clock.ghost(task.answer); }

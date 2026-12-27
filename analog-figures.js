@@ -7,6 +7,7 @@
         digital   a digital clock with the same time; sec: a thin hand for the seconds; legend: what each hand shows
         numerals  "roman" or "roman4" (IIII for 4); swap: a button that changes between them; hidden: a number left out
         quarters  lines that cut the face in four; sides: "to" and "past" on their halves; sky: "day" or "night"
+        since     clock help shades the time gone by from this time, not from 12
         help      false: no coloured hands; ring: false: without the minutes round the edge; bare: no hands
      {type: "letters"}               I, V, and X
      {type: "roman", n: 24, max: 100}   a number and how it's written, with a slider (or list: [the numbers it has])
@@ -54,6 +55,7 @@
     c.seconds(f.sec);
     c.set(f.time);
     c.help(f.help !== false && !f.off);      // off: the learner turned clock help off
+    if (f.since !== undefined) c.since(f.since);
     if (f.play) c.interactive(f.play);
 
     if (f.legend) {
