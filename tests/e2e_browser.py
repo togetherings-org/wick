@@ -557,6 +557,26 @@ def check_hands(context, shots):
         server.shutdown()
 
 
+def check_kept(context):
+    """Opening a lesson again changes nothing in its save, not even in the helper's own copy (the Kolibri test compares it)."""
+    server, base = testing.serve(ROOT, package="measuring-time")
+    try:
+        page = context.new_page()
+        game = open_game(page, base, "en")
+        game.locator("#learnNext").click()
+        game.locator("#learnSkip").click()
+        play_quiz(game)
+        page.wait_for_timeout(300)
+        kept = saved(page)[1]
+        game = testing.open_game(page, base, lang="en", fresh=False)
+        game.locator("body[data-best='10']").wait_for()
+        assert game.evaluate("EduGame.ready().then((info) => info.save)") == kept["_save"] == {"pages": {"measuring-time": 1}}, kept
+        assert game.locator("#learnBack").is_hidden()                              # passed: from the first page again
+        page.close()
+    finally:
+        server.shutdown()
+
+
 def check_package(context, shots):
     """A level's own package (its Kolibri resource and zip): only that level, open on its first Learn page."""
     server, base = testing.serve(ROOT, package="half-hours")
@@ -600,14 +620,16 @@ def check_scene(browser, shots):
             page = context.new_page()
             game = open_game(page, base, "en")
             game.locator("#learnSkip").click()
-            page.wait_for_timeout(1800)
+            game.wait_for_function("() => document.querySelector('#scene stop').getAttribute('stop-color') === '#2c5f77'")      # sunrise
+            page.wait_for_timeout(100)
             first = game.evaluate(state)
             do_task(Steps(game))
             assert game.evaluate(state) == first                        # nothing moves with the answer
             game.locator("#next").click()
             page.wait_for_timeout(500 if motion == "reduce" else 700)
             during = game.evaluate(state)
-            page.wait_for_timeout(1300)
+            game.wait_for_function("(y) => +document.querySelector('#candle clipPath rect').getAttribute('y') === y", arg=first["wax"] + 17)
+            page.wait_for_timeout(100)
             after = game.evaluate(state)
             assert after["wax"] == first["wax"] + 17 and after["sun"] != first["sun"] and after["sky"] != first["sky"], (first, after)
             assert (during == after) == (motion == "reduce"), (motion, during, after)
@@ -615,9 +637,8 @@ def check_scene(browser, shots):
                 do_task(Steps(game))
                 game.locator("#next").click()
             game.locator("#done:not([hidden])").wait_for()
-            page.wait_for_timeout(1800)
-            assert game.locator("#candle.out").count() == 1
-            assert game.evaluate("document.querySelector('#scene image').getAttribute('opacity')") == "1"          # the moon
+            game.wait_for_function("() => document.querySelector('#scene image').getAttribute('opacity') === '1'")       # the moon
+            game.locator("#candle.out").wait_for()
             if shots:
                 page.screenshot(path=os.path.join(shots, "night-%s.png" % motion))
             context.close()
@@ -734,6 +755,8 @@ def main():
         print("explained: OK")
         check_package(context, args.screenshots)
         print("package: OK")
+        check_kept(context)
+        print("kept: OK")
         check_scene(browser, args.screenshots)
         print("scene: OK")
         check_site(browser, args.screenshots)

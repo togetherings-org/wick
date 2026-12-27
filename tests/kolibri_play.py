@@ -42,6 +42,19 @@ TURN = """(function (box) {
 })(document.querySelector('BOX'))"""
 
 
+def turn_hand(game, time, there, most):
+    """Presses the right arrow until the hand is there, waiting for each press to show: on a slow computer the next press
+    could otherwise come before the last one was seen, and go too far."""
+    for _ in range(most):
+        now = game.js(time)
+        if there(now):
+            return
+        game.press("ArrowRight")
+        for _ in range(200):
+            if game.js(time) != now:
+                break
+
+
 def do_task(game, box="#task"):
     """Does the task in `box` right: chooses, puts in order, or sets the digital clock. A clock to set is often beside
     the card (#stand), not in the task's box."""
@@ -70,10 +83,7 @@ def do_task(game, box="#task"):
             turns = [("m", 60, lambda t: t % 60 == want % 60), ("h", 12, lambda t: t == want)]
         for key, most, there in turns:
             game.press(key)
-            for _ in range(most):
-                if there(game.js(time)):
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, time, there, most)
         game.click(box + " .task-check")
     else:                                             # feel some seconds: start, then stop
         game.click(box + " .task-feel")
@@ -123,15 +133,9 @@ def first_visit(game):
         else:
             target = answer
             game.press("m")
-            for _ in range(60):                       # one minute at a time on the any-minute level
-                if game.js(SHOWN) % 60 == target % 60:
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, SHOWN, lambda t: t % 60 == target % 60, 60)      # one minute at a time on the any-minute level
             game.press("h")
-            for _ in range(12):
-                if game.js(SHOWN) == target:
-                    break
-                game.press("ArrowRight")
+            turn_hand(game, SHOWN, lambda t: t == target, 12)
             game.press("Enter")
         game.wait_for("!document.getElementById('next').hidden")
         game.click("#next")

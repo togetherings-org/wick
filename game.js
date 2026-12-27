@@ -396,7 +396,8 @@
 
   EduGame.ready().then(function (info) {
     results = info.results || {};
-    if (info.save && info.save.pages) pages = info.save.pages;
+    // A copy: the helper's own save must change only when the game saves
+    if (info.save && info.save.pages) pages = JSON.parse(JSON.stringify(info.save.pages));
     startLevel(only || T.LEVELS[0].id);
     // For tests, and play steps: the best result that was kept
     document.body.setAttribute("data-best", results[current.id] ? results[current.id].right : "");
