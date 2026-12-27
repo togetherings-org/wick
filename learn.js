@@ -95,9 +95,9 @@
       EduGame.say([$("practiceFeedback").textContent, $("practiceExplain").textContent, $("practiceDone").textContent].join(" "));
     }
 
-    function answered(ok, value) {
+    function answered(ok) {
+      // Not an EduGame.move(): Edugame Hub takes moves only in a round, and practice isn't one
       feedback = { ok: ok };
-      EduGame.move("practice", { kind: current.type, chosen: value, right: ok });
       drawTask();
       if (ok) $("practiceNext").focus();
       spoken();

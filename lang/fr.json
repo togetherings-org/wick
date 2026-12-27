@@ -353,7 +353,7 @@
   "learn.halves.title": "La journée en deux moitiés",
   "learn.halves.text": "Beaucoup d'horloges ne comptent que jusqu'à 12 : elles font donc deux tours de 12 heures par jour.\nEn français, on dit « du matin », « de l'après-midi » ou « du soir ». Certaines horloges montrent AM ou PM : AM va de minuit à midi, et PM va de midi à minuit.\nChaque journée commence par AM, puis vient PM.",
   "learn.to12.title": "De 24 heures à 12",
-  "learn.to12.text": "Jusqu'à 12:59 (sauf juste après minuit), les deux horloges montrent la même heure. À partir de 13:00, enlève 12.\n15:35, c'est 3 h 35 de l'après-midi, car 15 − 12 = 3.\nDéplace le curseur, et regarde les deux horloges.",
+  "learn.to12.text": "De 1:00 à 12:59, les deux horloges montrent la même heure. À partir de 13:00, enlève 12.\n15:35, c'est 3 h 35 de l'après-midi, car 15 − 12 = 3.\nDéplace le curseur, et regarde les deux horloges.",
   "learn.to24.title": "Et dans l'autre sens",
   "learn.to24.text": "Dans l'autre sens, ajoute 12 aux heures de l'après-midi et du soir. 8 h 35 du soir, c'est 20:35, car 8 + 12 = 20.\nLe matin, l'heure ne change pas : 8 h 35 du matin, c'est 08:35.",
   "learn.twelve.title": "Midi et minuit",

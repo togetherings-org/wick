@@ -341,7 +341,7 @@
   "learn.halves.title": "The day in two halves",
   "learn.halves.text": "Many clocks only count to 12, so they go through their 12 hours twice a day.\nThe first half, from midnight to noon, is a.m. The second half, from noon to midnight, is p.m. A digital clock shows AM or PM.\nEvery day starts with a.m., then comes p.m.",
   "learn.to12.title": "From 24 hours to 12",
-  "learn.to12.text": "Up to 12:59, both clocks show the same hour. From 13:00, take away 12, and it's p.m.\n15:35 is 3:35 p.m., because 15 − 12 = 3.\nMove the slider, and watch both clocks.",
+  "learn.to12.text": "From 1:00 to 12:59, both clocks show the same hour. From 13:00, take away 12, and it's p.m.\n15:35 is 3:35 p.m., because 15 − 12 = 3.\nMove the slider, and watch both clocks.",
   "learn.to24.title": "And back again",
   "learn.to24.text": "To go the other way, add 12 to the hours after noon. 8:35 p.m. is 20:35, because 8 + 12 = 20.\nIn the morning, the hour stays the same: 8:35 a.m. is 08:35.",
   "learn.twelve.title": "Noon and midnight",
