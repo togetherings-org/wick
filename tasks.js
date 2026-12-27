@@ -1,7 +1,8 @@
 /* Shows one task from lessons.js, in a Learn page's practice or in a quiz: choose an answer, put things in order, set a
    digital clock, or feel how long some seconds are.
 
-   var task = WickTasks.make(element, {words: EduGame.t, onanswer: function (right) {}});
+   var task = WickTasks.make(element, {words: EduGame.t, onanswer: function (right) {}, help: function () {}});
+   help says whether clocks with hands have clock help.
    task.show(aTask, {retry: true});   // retry: a wrong answer can be tried again (practice); without it, one try (a quiz)
    task.reveal();                     // show the right answer
    task.pick(0);                      // choose the first answer, for the number keys
@@ -43,6 +44,7 @@
       task.choices.forEach(function (c, i) {
         var b = button("choice", row, "", function () { pick(i); });
         el("span", "words", b, say(c.text));
+        if (c.note) el("span", "digits", b, say(c.note));         // a time's digits, under its words
         b.setAttribute("data-number", String(i + 1));
         b.setAttribute("data-value", c.value);
         if (s.tried.indexOf(c.value) >= 0) { b.className += " wrong"; b.disabled = true; }
@@ -111,6 +113,32 @@
       if (!s.done) button("task-check", box, tr("check"), function () { answered(s.time); });
     }
 
+    // ---- Move a clock's hands ---------------------------------------------------------------------------
+
+    var clock = null;
+    function hands(focus) {
+      var s = task.state, holder = el("div", "task-hands", box), check;
+      function note() { holder.setAttribute("data-time", String(s.time)); }     // for tests, and play steps
+      function done() { answered(s.time); }
+      clock = WickClock.make(holder, { words: tr, numerals: task.numerals, ring: task.ring, onenter: done,
+        onchange: function (t, sec) { s.time = task.second ? sec : t; note(); } });
+      note();
+      clock.snap(task.snap);
+      clock.whole(true);
+      clock.help(helping());
+      if (task.second) { clock.seconds(s.time); clock.set(task.time); } else clock.set(s.time);
+      if (s.done) {
+        if (s.time !== task.answer) { if (task.second) clock.ghost(null, task.answer); else clock.ghost(task.answer); }
+        return;
+      }
+      clock.interactive(task.second ? "second" : true);
+      el("p", "muted small-text", box, tr(task.second ? "hint.second" : "set_hint"));
+      check = button("task-check", box, tr("check"), done);
+      if (focus === "check") check.focus();
+      else if (focus) clock.focusHand(focus);
+    }
+    function helping() { return !opts.help || opts.help(); }
+
     // ---- Feel some seconds ------------------------------------------------------------------------------
 
     function feel() {
@@ -138,12 +166,20 @@
     // ---- Any task -----------------------------------------------------------------------------------------
 
     function draw(focus) {
+      // Trying again keeps the keyboard where it was
+      var on = document.activeElement, hand = on && box.contains(on) && task && task.kind === "hands"
+        ? on.getAttribute("data-hand") || "check" : null;
       box.textContent = "";
+      clock = null;
       if (!task) return;
-      if (task.figure) WickFigures.draw(el("div", null, box), task.figure, tr);
+      if (task.figure) {
+        if (task.figure.type === "clock") task.figure.off = !helping();
+        WickFigures.draw(el("div", null, box), task.figure, tr);
+      }
       if (task.kind === "choose") choices();
       else if (task.kind === "order") order(focus);
       else if (task.kind === "set") setting(focus);
+      else if (task.kind === "hands") hands(hand);
       else { var b = feel(); if (focus === "feel") b.focus(); }
     }
 
@@ -157,9 +193,10 @@
       pick: pick,
       reveal: function () {
         task.state.done = true;
-        if (task.kind === "set") task.state.time = task.answer;
+        if (task.kind === "set" || task.kind === "hands") task.state.time = task.answer;
         draw();
       },
+      focusHand: function (which) { if (clock) clock.focusHand(which); },
       feelWords: feelWords,
       redraw: draw
     };

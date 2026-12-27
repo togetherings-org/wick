@@ -14,6 +14,7 @@
      figure   a drawing for figures.js, or null
      choices  [{value, text}], answer: a value (or for "order", the values in order; for "set", a time)
      topic    the lesson it belongs to
+   analog.js adds the lessons with a clock with hands, and one more kind: "hands" (move a clock's hands).
    Words are {w: a word in lang/, v: its variables} or {time: minutes, as: how to say it}, so they can be said again
    when the language changes. */
 (function (root) {
@@ -64,6 +65,8 @@
 
   // ---- Words ----------------------------------------------------------------------------------
 
+  var SAY = {};            // more ways of saying a time, from add()
+
   function w(key, vars) { return { w: key, v: vars }; }
   function at(t, as) { return { time: t, as: as }; }
   function two(n) { return (n < 10 ? "0" : "") + n; }
@@ -77,6 +80,7 @@
         "said"   as people say which half of the day it is: 7:05 a.m., in French "7 h 05 du matin"
         "spoken" the numbers in words: seven oh five */
   function sayTime(t, as, tr) {
+    if (SAY[as]) return SAY[as](t, tr);
     var h = Math.floor(t / 60), m = t % 60, v = { h: h, hh: two(h), mm: two(m), m: m, n: h };
     if (as === "24") return tr("time24", v);
     if (as === "spoken") {
@@ -362,7 +366,7 @@
     if (kind === "measure") return "measuring-time";
     for (var i = 0; i < LESSONS.length; i++) {
       var l = LESSONS[i];
-      if (!l.review && (l.quiz[kind] || l.pages.some(function (p) { return p.practice.indexOf(kind) >= 0; }))) return l.id;
+      if (!l.review && ((l.quiz || {})[kind] || l.pages.some(function (p) { return p.practice.indexOf(kind) >= 0; }))) return l.id;
     }
     return null;
   }
@@ -380,7 +384,7 @@
     }
     if (seen) seen[id] = true;
     q.type = kind;
-    q.topic = topicOf(kind);
+    q.topic = q.topic || topicOf(kind);
     return q;
   }
 
@@ -417,7 +421,16 @@
     return h * 60 + tens * 10 + ones;
   }
 
-  var api = { LESSONS: LESSONS, QUESTIONS: QUESTIONS, KINDS: Object.keys(MAKE), lesson: lesson, quiz: quiz, make: make, right: right, text: text,
+  /** More lessons, kinds of task, and ways of saying a time (analog.js: the lessons with a clock with hands). */
+  function add(more) {
+    more.lessons.forEach(function (l) { LESSONS.push(l); });
+    Object.keys(more.make).forEach(function (k) { MAKE[k] = more.make[k]; KINDS.push(k); });
+    Object.keys(more.say).forEach(function (k) { SAY[k] = more.say[k]; });
+  }
+
+  var KINDS = Object.keys(MAKE);
+  var api = { LESSONS: LESSONS, QUESTIONS: QUESTIONS, KINDS: KINDS, add: add, choose: choose, one: one, between: between, shuffle: shuffle,
+    words: w, numbers: numbers, lesson: lesson, quiz: quiz, make: make, right: right, text: text,
     sayTime: sayTime, feel: feel, turn: turn, random: random, topicOf: topicOf, wrap: wrap, hour12: hour12, two: two };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WickLessons = api;
