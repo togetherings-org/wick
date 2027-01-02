@@ -37,8 +37,11 @@
   never edit them by hand, and show the owner before changing how they look. docs/PICTURES.md has the rules (the pictures
   look north, so the sun rises on the right and sets on the left). `look/` and `menu/pictures/` come from `tools/look_pictures.py` in the same
   way. The lesson plan is issue #26.
-- Every update: add a CHANGELOG entry, run `node tests/times_test.js`, `node tests/lessons_test.js`, `python tools/pictures.py --check`,
-  `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
+- **Every screen** (`tests/screens.js`, Edugame Kit's docs/SCREENS.md): `edugame screens .` opens the game at any screen, and the website has the page at
+  `screens/`. It has five of the lessons (`pages.screens` in `edugame.json`). When a change adds a kind of screen, add it there.
+- Every update: put what it changes in files of its own in `changes/` (`my-change.new.md` in plain words, `my-change.change.md` for the details; never in
+  CHANGELOG.md itself), run `node tests/times_test.js`, `node tests/lessons_test.js`, `python tools/pictures.py --check`,
+  `edugame check .`, `python -m tests.e2e_browser`, and `edugame screens . --check` (it uses the kit's `edugame.testing`). GitHub also plays
   `tests/kolibri_play.py` in a real Kolibri and on the Edugame Hub games page (`game.where` says which).
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
   Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
@@ -49,8 +52,7 @@
   `games-page-screenshots/`).
 - **The version changes only in the first pull request after a release is published** (check the latest release
   first), never again before the next release: a significant update bumps the minor number (0.6.0 to 0.7.0), a
-  smaller one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a
-  plain `## X.Y.Z` heading).
+  smaller one only the patch (0.6.0 to 0.6.1), with `edugame next-version X.Y.Z`. GitHub keeps the next release ready as a draft, from `changes/`.
 - **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
   touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
   pull request.

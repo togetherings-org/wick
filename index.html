@@ -43,7 +43,7 @@
             </div>
             <p id="practicePrompt" class="practice-prompt" tabindex="-1"></p>
             <p id="practiceSubject" class="subject"></p>
-            <div id="practiceTask"></div>
+            <div id="practiceTask" role="group" aria-labelledby="practicePrompt"></div>
             <div class="after">
               <div>
                 <p id="practiceExplain" class="explain"></p>
@@ -68,12 +68,12 @@
         <p id="kind" class="kind"></p>
         <h2 id="prompt" class="question" tabindex="-1"></h2>
         <p id="subject" class="subject" hidden></p>
-        <div id="task" hidden></div>
+        <div id="task" role="group" aria-labelledby="prompt" hidden></div>
         <p id="legend" class="legend" aria-hidden="true">
           <span class="key-hour" data-t="legend.hour"></span>
           <span class="key-minute" data-t="legend.minute"></span>
         </p>
-        <div id="choices" class="choices"></div>
+        <div id="choices" class="choices" role="group" aria-labelledby="prompt"></div>
         <div id="setting" class="setting">
           <p class="hint" id="setHint" data-t="set_hint"></p>
           <button type="button" id="check" class="main" data-t="check">Check</button>

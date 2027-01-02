@@ -21,6 +21,12 @@ we'd like to fix it.
 - **Screen readers:** the clock says where its hands point (the numbers, or how many small marks past a number on the
   any-minute level), never the time itself, which is the learner's to read; each hand is a slider with its value in
   words, and right and wrong answers are read out (`EduGame.say`).
+- **New questions are read out by themselves, once:** the keyboard moves to the question, and what it's about and what its picture shows
+  are read after it (never the answer). On a clock's hand, the screen reader's "where am I" key (NVDA+Tab, or Insert+Tab in JAWS) reads the
+  question again, and each set of answers has the question as its name.
+- **Colour:** nothing is told apart by colour alone. The short hand is thicker, with a wide arrow, and the legend shows both shapes; the right answer's
+  hands are dashed; right and wrong have ✓ and ✗, and words. Checked on the screens page (Edugame Kit's docs/SCREENS.md) as someone who doesn't see
+  red, green, blue, or any colour sees it.
 - **Clocks in the Learn pages:** their hands move with the arrow keys too, and the time under a clock is read out once the hand
   rests. In a task, H, M, and S take a hand. A clock with Roman numerals is described with them ("points to IX"), since reading
   them is the learner's job.
@@ -48,8 +54,8 @@ we'd like to fix it.
 
 ## Not checked yet
 
-- **Screen readers:** whether each new question is read out by itself (Wick Clocks doesn't use `EduGame.prompt` yet).
-- **Colour:** whether the coloured hands and help can be told apart with colour blindness.
+- **With a real screen reader:** whether the questions sound right, and in the right order, in NVDA, JAWS, VoiceOver, or TalkBack. The browser test checks
+  what's given to them, not how they say it.
 
 Edugame Kit's [docs/ACCESSIBILITY.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ACCESSIBILITY.md)
 explains each of these and how to check them.

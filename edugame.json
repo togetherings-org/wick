@@ -75,6 +75,7 @@
     { "id": "review-3", "icon_wide": "art/wide/review-3.svg", "title": "level.review_3", "description": "level.review_3_about", "config": { "level": "review-3", "menu": { "group": "using", "review": true } } }
   ],
   "pages": {
+    "screens": { "packages": ["measuring-time", "any-minute", "review-2", "elapsed-time", "time-zones"] },
     "menu": {
       "page": "menu.html", "files": ["menu/*"], "number_keys": false,
       "groups": [{ "id": "intro" }, { "id": "reading" }, { "id": "using" }]
@@ -83,6 +84,7 @@
   "exclude": [
     "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",
+    "changes/*",
     "CLAUDE.md",
     "tests/*",
     "tools/*",

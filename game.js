@@ -34,6 +34,18 @@
   /** Moves the keyboard, when the learner has just tapped or pressed a key: Kolibri's frame refuses it otherwise. */
   function focus(e) { if (!navigator.userActivation || navigator.userActivation.isActive) e.focus(); }
 
+  /** Reads a new question out. Moving the keyboard to its words makes a screen reader read them, so the rest is only what those
+      leave out: what it's about, and what its picture shows (never the answer). Kolibri's frame can refuse the move: then it's all of it. */
+  function readOut(prompt, subject, box) {
+    focus(prompt);
+    var words = document.activeElement === prompt ? [] : [prompt.textContent];
+    words.push(subject.hidden ? "" : subject.textContent);
+    box.forEach(function (b) {
+      [].forEach.call(b.querySelectorAll("svg[aria-label]"), function (e) { if (e.getClientRects().length) words.push(e.getAttribute("aria-label")); });
+    });
+    EduGame.prompt(prompt, { text: words.join(" ").trim() });
+  }
+
   /** The rooster's face, and what's in its bubble: only how an answer went ("Right!" or "Not quite."). */
   function bird(mood, words) {
     if (EduGame.look) {
@@ -48,7 +60,7 @@
     scene.fit();
   }
 
-  var task = WickTasks.make($("task"), { words: t, help: function () { return helpOn(current.id); },
+  var task = WickTasks.make($("task"), { words: t, prompt: "prompt", help: function () { return helpOn(current.id); },
     stand: function (q) { return q.figure || q.kind === "set" || q.kind === "hands" ? $("stand") : null; },
     onanswer: function (ok, value) { question().chosen = value; answer(ok); } });
   var learning = false, pages = {};      // the Learn page the learner is on, and the page reached in each lesson
@@ -57,6 +69,7 @@
     help: function () { return EduGame.option("help") !== "off"; },
     bird: bird,
     focus: focus,
+    readOut: readOut,
     stand: $("stand"),
     onshelf: function () { return current.unit === "reading"; },
     placed: function (type) { shown(current.unit === "reading" && type === "clock" ? "clock" : "none"); },
@@ -68,7 +81,7 @@
     }
   });
 
-  var clock = WickClock.make($("clock"), { words: t, onenter: function () { check(); } });
+  var clock = WickClock.make($("clock"), { words: t, prompt: "prompt", onenter: function () { check(); } });
 
   // Clock help is about the clock with hands, so a package without one doesn't have the option.
   if (!only || handsOn(T.level(only))) EduGame.addOption({
@@ -218,8 +231,7 @@
     if (current.lesson) {
       showQuestion();
       scene.question(index, T.QUESTIONS);
-      focus($("prompt"));
-      EduGame.say($("prompt").textContent + " " + $("subject").textContent);
+      readOut($("prompt"), $("subject"), [$("stand"), $("task")]);
       return;
     }
     clock.ghost(null);
@@ -227,8 +239,7 @@
     clock.interactive(q.kind === "set");
     showQuestion();
     scene.question(index, T.QUESTIONS);
-    focus($("prompt"));
-    EduGame.say($("prompt").textContent + " " + clock.svg.getAttribute("aria-label"));
+    readOut($("prompt"), $("subject"), [$("clock")]);
   }
 
   function choose(k) {

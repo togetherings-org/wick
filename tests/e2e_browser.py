@@ -13,6 +13,7 @@ Plays Wick Clocks in Chromium on Edugame Kit's test page (as a learning system, 
   * the lessons (lessons.js, analog.js, using-time.js) open on their Learn pages, whose tasks can be tried again after a wrong answer and
     shown, then their quiz; the reviews are quizzes, and say what to look at again; in English and French
   * a clock's hands move in the Learn pages and tasks, with the keyboard and by dragging, the seconds too
+  * a new question is read out once, with what its picture shows, and the pictures are big enough on a tablet
   * a level's own package opens on its first Learn page and plays only that level, and the website's menu lists every level in
     its unit, each at its own page, with the third unit's clock pointing to the lesson the learner is at
   * the first unit's sun, sky, and candle move on with the questions, and don't glide when the device asks for less motion
@@ -377,7 +378,8 @@ def check_lesson(context, level, code, shots):
         for n in range(pages):
             assert game.locator("#learnPage").inner_text() == w["learn.page"].replace("{n}", str(n + 1)).replace("{total}", str(pages))
             assert game.evaluate("document.activeElement.id") == "learnTitle" or n == 0
-            for width in (1000, 390):
+            # A large phone, a phone, and then a tablet held upright and a computer: the test page's column beside the game is 370 px
+            for width in (1000, 390, 768 + 370, 1280 + 370):
                 page.set_viewport_size({"width": width, "height": 1100 if width > 390 else 800})
                 assert testing.fits(game), "%s page %d is wider than %d px" % (level, n + 1, width)
                 if shots:
@@ -552,6 +554,64 @@ def check_hands(context, shots):
             game.locator("#next").click()
         else:
             raise AssertionError("no question set the thin hand")
+        page.close()
+    finally:
+        server.shutdown()
+
+
+def check_read_out(context):
+    """A new question is read out once, by itself: the keyboard moves to its words (so a screen reader reads them), and the rest is said:
+    what it's about, and what its picture shows. The clock's hands are described by the question."""
+    said_now = "() => [...document.querySelectorAll('.eg-say')].map((e) => e.textContent).join(' ')"
+    for package in ("any-minute", "review-3"):
+        server, base = testing.serve(ROOT, package=package)
+        try:
+            page = context.new_page()
+            game = open_game(page, base, "en")
+            if package == "any-minute":
+                game.locator("#learnSkip").click()
+            pictures = 0
+            for n in range(9):
+                if n or package == "any-minute":                                # nothing was pressed before a review's first question
+                    game.wait_for_function("document.activeElement.id === 'prompt'")
+                    for label in game.evaluate("() => [...document.querySelectorAll('#clockArea:not([hidden]) svg.clock, #stand svg[aria-label]')]"
+                                               ".filter((e) => e.getClientRects().length).map((e) => e.getAttribute('aria-label'))"):
+                        game.wait_for_function("(label) => (%s)().includes(label)" % said_now, arg=label, timeout=5000)
+                        pictures += 1
+                    heard, prompt = game.evaluate(said_now), game.locator("#prompt").inner_text()
+                    assert prompt not in heard, (prompt, heard)
+                hands = game.locator("#exhibit [role=slider]:visible")
+                assert all(hands.nth(i).get_attribute("aria-describedby") == "prompt" for i in range(hands.count()))
+                if package == "review-3":
+                    do_task(Steps(game))
+                elif n % 2 == 0:
+                    game.locator("#choices .choice").first.click()
+                else:
+                    game.locator("#check").click()
+                game.locator("#next").click()
+            assert pictures, package
+            page.close()
+        finally:
+            server.shutdown()
+
+
+def check_tablet(context):
+    """On a tablet held upright, the map in the time zones quiz is big enough to read."""
+    server, base = testing.serve(ROOT, package="time-zones")
+    try:
+        page = context.new_page()
+        page.set_viewport_size({"width": 768 + 370, "height": 1100})
+        game = open_game(page, base, "en")
+        game.locator("#learnSkip").click()
+        maps = 0
+        for _ in range(10):
+            if game.locator("body").get_attribute("data-shown") == "map":
+                maps += 1
+                assert game.locator("#stand svg").first.bounding_box()["width"] >= 250
+            assert testing.fits(game)
+            do_task(Steps(game))
+            game.locator("#next").click()
+        assert maps
         page.close()
     finally:
         server.shutdown()
@@ -755,6 +815,10 @@ def main():
         print("explained: OK")
         check_package(context, args.screenshots)
         print("package: OK")
+        check_read_out(context)
+        print("read out: OK")
+        check_tablet(context)
+        print("tablet: OK")
         check_kept(context)
         print("kept: OK")
         check_scene(browser, args.screenshots)

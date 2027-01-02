@@ -2,7 +2,7 @@
    which game.js runs. Any page can be left without doing its tasks, and the quiz can be started from any page.
 
    var learn = WickLearn.make({words: EduGame.t, onquiz: fn(id), onpage: fn(id, page), bird: fn(mood, words), stand: element,
-     onshelf: fn(), placed: fn(), focus: fn(element)});
+     onshelf: fn(), placed: fn(), focus: fn(element), readOut: fn(prompt, subject, [elements with its pictures])});
    bird: the rooster's face, and its bubble. stand: where a clock goes when onshelf() says so (the second unit): the page's
    own clock or, on a page without one, the clock to set. placed: called when that may have changed.
    focus: moves the keyboard to an element, when that's allowed.
@@ -15,7 +15,7 @@
   function make(opts) {
     var tr = opts.words, lesson = null, page = 0, index = 0, current = null, seen = {}, feedback = null, finished = false;
     var figure = null;                         // this page's figure, kept while the page is open
-    var tasks = WickTasks.make($("practiceTask"), { words: tr, onanswer: answered, help: opts.help,
+    var tasks = WickTasks.make($("practiceTask"), { words: tr, prompt: "practicePrompt", onanswer: answered, help: opts.help,
       stand: function (task) { return opts.onshelf() && !figure && (task.kind === "hands" || (task.figure && task.figure.type === "clock")) ? opts.stand : null; } });
 
     function here() { return lesson.pages[page]; }
@@ -127,8 +127,7 @@
       index += 1;
       next();
       drawTask();
-      opts.focus($("practicePrompt"));
-      EduGame.say($("practicePrompt").textContent + " " + $("practiceSubject").textContent);
+      opts.readOut($("practicePrompt"), $("practiceSubject"), figure ? [$("practiceTask")] : [opts.stand, $("practiceTask")]);
     });
     $("learnBack").addEventListener("click", function () { go(page - 1); });
     $("learnNext").addEventListener("click", function () {
