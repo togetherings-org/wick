@@ -1,0 +1,4 @@
+- **Better on tablets held upright:** buttons no longer go off the side of the Learn pages, and the map in "Time around the world" is big enough to read.
+- **Better with a screen reader:** each new question is read once, with what its clock, map, or other picture shows.
+- **Every screen, one button away:** the website has a page that opens the game at any of its screens.
+- **Report a problem** is on the website, under About.

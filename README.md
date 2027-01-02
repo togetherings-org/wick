@@ -9,7 +9,7 @@ Wick stands for Workshops in Clock Knowledge (it was called WICK until version 0
 A game that teaches how to tell the time, made with
 [Edugame Kit](https://github.com/togetherings-org/edugame-kit). It's a Scored Game: each lesson is a zip of its own
 (a package), and each zip works in Kolibri (with Edugame Hub scoreboards), in Moodle and other SCORM 1.2 learning
-systems, and unzipped on RACHEL. The website opens on a menu of the lessons.
+systems. For RACHEL, the standalone zip has all the lessons and their menu. The website opens on a menu of the lessons.
 
 ## How it plays
 
@@ -101,6 +101,7 @@ node tests/times_test.js              # times, rounds, hands, and the words for 
 node tests/lessons_test.js            # the Learn pages, quizzes, and reviews: every kind of question, in each language
 python tools/pictures.py --check      # every lesson has its picture, and it's up to date
 python -m tests.e2e_browser           # plays the lessons in Chromium (needs Playwright; --only lessons for the Learn pages, quizzes, and reviews)
+edugame screens .                     # opens the game at any screen (--check opens every one, at every size)
 edugame build . -o dist               # a zip for each lesson (edugame build . --package hours: just one)
 edugame kolibri-test .                # plays it in a real Kolibri (needs pip install kolibri playwright)
 ```
@@ -122,6 +123,8 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `look/`, `fonts/` | the name without the watch, the mantel clock, and the moon (drawn by `tools/pictures.py`), and the font for titles |
 | `menu.html`, `menu/` | the website's menu: the three units, and each unit's lessons (`menu/units.js`, `menu/look.css`; never in a zip) |
 | `lang/` | every word the game shows |
+| `tests/screens.js` | the list of screens for the [screens page](https://faya.games/wick/screens/) (never in a zip) |
+| `changes/` | what's new since the last release, a file for each change |
 | `art/rooster/` | the rooster, with five faces: `smiling`, `surprised`, `excited`, `confused`, and `winking` (`edugame.json`'s `look` says which face is for what) |
 | `icon.svg` | the icon: a pocket watch just before sunrise |
 | `art/wide.svg` | the wide (16:9) picture for Kolibri, with the name (`icon_wide` in `edugame.json`) |

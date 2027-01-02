@@ -24,15 +24,16 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
-  contents: write      # only used to attach the zips to a release
+  contents: write      # only used to keep the next release's draft ready, and to attach the zips to a release
 
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.11.1
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.12.0
     with:
       tests: node tests/times_test.js && node tests/lessons_test.js && python tools/pictures.py --check      # times and their words; the lessons' pictures
-      browser-tests: python -m tests.e2e_browser --screenshots screenshots   # both levels, in English and French
+      browser-tests: python -m tests.e2e_browser --screenshots screenshots && edugame screens . --check --screenshots screenshots/screens   # plays the lessons, then opens every screen (tests/screens.js)
+      kolibri-jobs: 4                      # 19 lessons, a few in each job
       games-page: true                     # also play it on the Edugame Hub games page
     #   each-language: true                # also one zip per language (for games in several languages)
     #   kolibri: false                     # to skip playing it in a real Kolibri

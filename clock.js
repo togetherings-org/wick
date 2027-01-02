@@ -10,7 +10,7 @@
    clock.since(180);          // clock help shades from a time to the time shown, and shows where the long hand was
    clock.seconds(35);         // a thin hand for the seconds (null hides it)
    clock.interactive("second");   // only that hand moves ("hour", "minute", or "second")
-   opts: numerals "roman" or "roman4" (IIII for 4), hidden (a number to show as "?"), ring: false (clock help without
+   opts: prompt (the id of the question's element, when the hands are its answer), numerals "roman" or "roman4" (IIII for 4), hidden (a number to show as "?"), ring: false (clock help without
    the minutes round the edge, when they'd give the answer), bare: true (a face without hands), and carry: true (the
    thin hand takes the minutes on when it passes 12). */
 (function () {
@@ -38,7 +38,7 @@
     return "M0 0 L" + a.x + " " + a.y + " A100 100 0 " + (deg > 180 ? 1 : 0) + " 1 " + p.x + " " + p.y + " Z";
   }
 
-  function hand(svg, kind, length, width) {
+  function hand(svg, kind, length, width, about) {
     var g = el("g", { "class": "hand " + kind, "data-hand": kind }, svg);
     el("line", { "class": "hand-hit", x1: 0, y1: 0, x2: 0, y2: -length - 8 }, g);
     if (kind === "second") el("line", { "class": "hand-line", x1: 0, y1: 16, x2: 0, y2: -length, "stroke-width": width }, g);
@@ -49,6 +49,7 @@
       el("path", { "class": "hand-tip", d: "M" + -w + " " + (2 - neck) + "L0 " + -length + "L" + w + " " + (2 - neck) + "L0 " + (7 - neck) + "z" }, g);
       el("circle", { "class": "hand-eye", cx: 0, cy: short ? -22 : -44, r: short ? 5 : 4 }, g);
     }
+    if (about) g.setAttribute("aria-describedby", about);     // the question, for a screen reader's "where am I" key
     el("circle", { "class": "hand-knob", cx: 0, cy: 3 - length, r: kind === "second" ? 8 : 10 }, g);
     return g;
   }
@@ -104,9 +105,9 @@
     var ghostMinute = el("line", { x1: 0, y1: 0, x2: 0, y2: -84 }, ghostG);
     var ghostSecond = el("line", { "class": "ghost-second", x1: 0, y1: 0, x2: 0, y2: -88 }, ghostG);
     var was = el("line", { "class": "was", x1: 0, y1: 0, x2: 0, y2: -84, "aria-hidden": "true" }, svg);
-    var hourHand = hand(svg, "hour", 54, 9);
-    var minuteHand = hand(svg, "minute", 90, 5.5);
-    var secondHand = hand(svg, "second", 91, 2.6);
+    var hourHand = hand(svg, "hour", 54, 9, opts.prompt);
+    var minuteHand = hand(svg, "minute", 90, 5.5, opts.prompt);
+    var secondHand = hand(svg, "second", 91, 2.6, opts.prompt);
     el("circle", { "class": "cap", r: 7 }, svg);
     el("circle", { "class": "cap-in", r: 3 }, svg);
     holder.appendChild(svg);

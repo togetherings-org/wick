@@ -2,7 +2,7 @@
    digital clock, or feel how long some seconds are.
 
    var task = WickTasks.make(element, {words: EduGame.t, onanswer: function (right) {}, help: function () {}});
-   help says whether clocks with hands have clock help. stand: a function that gives the element for what a task is about (its
+   prompt: the id of the element with the question's words. help says whether clocks with hands have clock help. stand: a function that gives the element for what a task is about (its
    drawing, or the clock to set), when that isn't in the task's box, or null.
    task.show(aTask, {retry: true});   // retry: a wrong answer can be tried again (practice); without it, one try (a quiz)
    task.reveal();                     // show the right answer
@@ -121,7 +121,7 @@
       var s = task.state, holder = el("div", "task-hands", stand || box), check;
       function note() { holder.setAttribute("data-time", String(s.time)); }     // for tests, and play steps
       function done() { answered(s.time); }
-      clock = WickClock.make(holder, { words: tr, numerals: task.numerals, ring: task.ring, onenter: done,
+      clock = WickClock.make(holder, { words: tr, prompt: opts.prompt, numerals: task.numerals, ring: task.ring, onenter: done,
         onchange: function (t, sec) { s.time = task.second ? sec : t; note(); } });
       note();
       clock.snap(task.snap);
